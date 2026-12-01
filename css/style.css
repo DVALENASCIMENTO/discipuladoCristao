@@ -1,1937 +1,1424 @@
-/*==========================
-RESET
-==========================*/
 
-* {
-
-    margin: 0;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
-}
-
-
-
-/*==========================
-BODY
-==========================*/
-
-body {
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    background: #0F0F0F;
-
-    color: #F5F5F5;
-
-    line-height: 1.7;
-
-}
-
-
-/*==========================
-LINKS
-==========================*/
-
-a {
-
-    text-decoration: none;
-
-    color: #1565c0;
-
-}
-
-
-
-a:hover {
-
-    text-decoration: underline;
-
-}
-
-
-
-/*==========================
-IMAGENS
-==========================*/
-
-img {
-
-    max-width: 100%;
-
-    display: block;
-
-}
-
-
-
-/*==========================
-LISTAS
-==========================*/
-
-ul {
-
-    list-style: none;
-
-}
-
-
-
-/*==========================
-CABEÇALHO
-==========================*/
-
-header {
-
-    background: linear-gradient(
-        135deg,
-        #000000,
-        #2B2B2B
-    );
-
-    border-bottom: 3px solid #D4AF37;
-
-    color: #F5F5F5;
-
-}
-
-
-header h1 {
-
-    font-size: 2.4rem;
-
-    margin-bottom: 15px;
-
-}
-
-
-
-header h2 {
-
-    font-size: 1.2rem;
-
-    font-weight: normal;
-
-}
-
-
-
-/*==========================
-CONTEÚDO
-==========================*/
-
-main {
-
-    width: 95%;
-
-    max-width: 1200px;
-
-    margin: 30px auto;
-
-}
-
-
-
-/*==========================
-APRESENTAÇÃO
-==========================*/
-
-.apresentacao{
-
-    background:#1C1C1C;
-
-    border:1px solid #3B3B3B;
-
-}
-
-
-.apresentacao h2{
-
-    color:#F4D35E;
-
-}
-
-
-.apresentacao p {
-
-    font-size: 1rem;
-
-    text-align: justify;
-
-}
-
-
-
-/*==========================
-LIÇÕES
-==========================*/
-
-.licao{
-
-    background:#1C1C1C;
-
-    border:1px solid #3B3B3B;
-
-}
-
-
-/*==========================
-TÍTULO DA LIÇÃO
-==========================*/
-
-.licao h2{
-
-    background:linear-gradient(
-        90deg,
-        #8C6A16,
-        #D4AF37
-    );
-
-    color:#111111;
-
-}
-
-
-/*==========================
-SUBTÓPICOS
-==========================*/
-
-.subtopico {
-
-    padding: 25px;
-
-    border-bottom: 1px solid #dddddd;
-
-}
-
-
-
-.subtopico:last-child {
-
-    border-bottom: none;
-
-}
-
-
-
-/*==========================
-IMAGEM
-==========================*/
-
-.subtopico img {
-
-    width: 100%;
-
-    max-width: 450px;
-
-    margin: 0 auto 20px;
-
-    border-radius: 10px;
-
-}
-
-
-
-/*==========================
-TÍTULO DO SUBTÓPICO
-==========================*/
-
-.subtopico h3{
-
-    color:#F4D35E;
-
-}
-
-
-/*==========================
-PARÁGRAFOS
-==========================*/
-
-.subtopico p {
-
-    margin-bottom: 15px;
-
-    text-align: justify;
-
-}
-
-
-
-/*==========================
-REFERÊNCIA BÍBLICA
-==========================*/
-
-.subtopico strong{
-
-    color:#FFD700;
-
-}
-
-
-/*==========================
-ÁUDIO
-==========================*/
-
-audio {
-
-    width: 100%;
-
-    margin-top: 20px;
-
-    margin-bottom: 20px;
-
-}
-
-
-
-/*==========================
-BOTÃO PDF
-==========================*/
-
-.subtopico a {
-
-    display: inline-block;
-
-    background: #1565c0;
-
-    color: white;
-
-    padding: 12px 20px;
-
-    border-radius: 8px;
-
-    transition: .3s;
-
-}
-
-
-
-.subtopico a:hover {
-
-    background: #0d47a1;
-
-    text-decoration: none;
-
-}
-
-/*==========================================================
-CARDS DAS LIÇÕES
-==========================================================*/
-
-.licao {
-
-    transition: .30s;
-
-}
-
-
-
-.licao:hover {
-
-    transform: translateY(-4px);
-
-    box-shadow: 0 10px 25px rgba(
-        0,
-        0,
-        0,
-        .18
-    );
-
-}
-
-
-
-/*==========================================================
-SUBTÓPICOS
-==========================================================*/
-
-.subtopico {
-
-    transition: .30s;
-
-}
-
-
-
-.subtopico:hover{
-
-    background:#252525;
-
-}
-
-
-/*==========================================================
-IMAGENS
-==========================================================*/
-
-.subtopico img{
-
-    border:2px solid #D4AF37;
-
-}
-
-
-.subtopico img:hover {
-
-    transform: scale(1.02);
-
-    border-color: #2e7d32;
-
-}
-
-
-
-/*==========================================================
-ÁREA DA REFERÊNCIA
-==========================================================*/
-
-.subtopico strong {
-
-    display: inline-block;
-
-    margin-right: 6px;
-
-}
-
-
-
-/*==========================================================
-DESCRIÇÃO
-==========================================================*/
-
-.subtopico p {
-
-    font-size: 1rem;
-
-}
-
-
-
-/*==========================================================
-PLAYER DE ÁUDIO
-==========================================================*/
-
-audio {
-
-    border-radius: 8px;
-
-}
-
-
-
-audio::-webkit-media-controls-panel{
-
-    background:#E9D8A6;
-
-}
-
-
-/*==========================================================
-BOTÕES
-==========================================================*/
-
-.subtopico a{
-
-    background:linear-gradient(
-        90deg,
-        #8C6A16,
-        #D4AF37
-    );
-
-    color:#111111;
-
-    font-weight:bold;
-
-}
-
-
-.subtopico a:hover{
-
-    background:linear-gradient(
-        90deg,
-        #FFD700,
-        #F4D35E
-    );
-
-}
-
-
-/*==========================================================
-MONOGRAFIA
-==========================================================*/
-
-.monografia,
-.bibliografia{
-
-    background:#1C1C1C;
-
-    border:1px solid #3B3B3B;
-
-}
-
-
-.monografia h2,
-.bibliografia h2{
-
-    color:#F4D35E;
-
-}
-
-
-.monografia p {
-
-    margin-bottom: 25px;
-
-    text-align: justify;
-
-}
-
-
-
-.monografia a {
-
-    display: inline-block;
-
-    background: #2e7d32;
-
-    color: white;
-
-    padding: 12px 24px;
-
-    border-radius: 8px;
-
-    transition: .30s;
-
-}
-
-
-
-.monografia a:hover {
-
-    background: #1b5e20;
-
-    text-decoration: none;
-
-}
-
-
-
-/*==========================================================
-BIBLIOGRAFIA
-==========================================================*/
-
-
-.bibliografia ul {
-
-    list-style: disc;
-
-    padding-left: 30px;
-
-}
-
-
-
-.bibliografia li {
-
-    margin-bottom: 12px;
-
-    line-height: 1.8;
-
-}
-
-
-
-/*==========================================================
-FOOTER
-==========================================================*/
-
-footer{
-
-    background:#000000;
-
-    border-top:3px solid #D4AF37;
-
-    color:#F5F5F5;
-
-}
-
-
-footer p {
-
-    margin: 8px 0;
-
-}
-
-
-
-/*==========================================================
-SCROLLBAR
-==========================================================*/
-
-::-webkit-scrollbar {
-
-    width: 10px;
-
-}
-
-
-
-::-webkit-scrollbar-track {
-
-    background: #eeeeee;
-
-}
-
-
-
-::-webkit-scrollbar-thumb{
-
-    background:#D4AF37;
-
-}
-
-
-::-webkit-scrollbar-thumb:hover {
-
-    background: #1b5e20;
-
-}
-
-
-
-/*==========================================================
-SELEÇÃO DE TEXTO
-==========================================================*/
-
-::selection {
-
-    background: #2e7d32;
-
-    color: white;
-
-}
-
-
-
-/*==========================================================
-TRANSIÇÃO GLOBAL
-==========================================================*/
-
-button,
-a,
-img,
-audio,
-section {
-
-    transition: .30s;
-
-}
-
-/*==========================================================
-RESPONSIVIDADE
-==========================================================*/
-
-@media (max-width: 1024px) {
-
-    main {
-
-        width: 96%;
-
-    }
-
-    header h1 {
-
-        font-size: 2rem;
-
-    }
-
-    .licao h2 {
-
-        font-size: 1.3rem;
-
-    }
-
-}
-
-
-
-@media (max-width: 768px) {
-
-    header {
-
-        padding: 30px 20px;
-
-    }
-
-    header h1 {
-
-        font-size: 1.8rem;
-
-    }
-
-    header h2 {
-
-        font-size: 1rem;
-
-    }
-
-    main {
-
-        width: 95%;
-
-    }
-
-    .apresentacao {
-
-        padding: 20px;
-
-    }
-
-    .licao h2 {
-
-        padding: 15px;
-
-        font-size: 1.2rem;
-
-    }
-
-    .subtopico {
-
-        padding: 20px;
-
-    }
-
-    .subtopico h3 {
-
-        font-size: 1.15rem;
-
-    }
-
-    .subtopico img {
-
-        max-width: 100%;
-
-    }
-
-    .subtopico a {
-
-        width: 100%;
-
-        text-align: center;
-
-    }
-
-}
-
-
-
-@media (max-width: 480px) {
-
-    body {
-
-        font-size: .95rem;
-
-    }
-
-    header {
-
-        padding: 25px 15px;
-
-    }
-
-    header h1 {
-
-        font-size: 1.5rem;
-
-    }
-
-    header h2 {
-
-        font-size: .95rem;
-
-    }
-
-    .licao h2 {
-
-        font-size: 1.1rem;
-
-    }
-
-    .subtopico h3 {
-
-        font-size: 1rem;
-
-    }
-
-}
-
-
-
-/*==========================================================
-ANIMAÇÕES
-==========================================================*/
-
-@keyframes aparecer {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(25px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
-}
-
-
-
-.licao {
-
-    animation: aparecer .6s ease;
-
-}
-
-
-
-.monografia {
-
-    animation: aparecer .6s ease;
-
-}
-
-
-
-.bibliografia {
-
-    animation: aparecer .6s ease;
-
-}
-
-
-
-/*==========================================================
-FOCO
-==========================================================*/
-
-a:focus,
-button:focus,
-audio:focus {
-
-    outline: 3px solid #43a047;
-
-    outline-offset: 3px;
-
-}
-
-
-
-/*==========================================================
-IMPRESSÃO
-==========================================================*/
-
-@media print {
-
-    body {
-
-        background: white;
-
-        color: black;
-
-    }
-
-    header {
-
-        background: white;
-
-        color: black;
-
-        box-shadow: none;
-
-    }
-
-    footer {
-
-        background: white;
-
-        color: black;
-
-    }
-
-    audio {
-
-        display: none;
-
-    }
-
-    a {
-
-        display: none;
-
-    }
-
-    .licao {
-
-        box-shadow: none;
-
-        border: 1px solid #999999;
-
-        page-break-inside: avoid;
-
-        margin-bottom: 20px;
-
-    }
-
-    .subtopico {
-
-        page-break-inside: avoid;
-
-    }
-
-}
-
-
-
-/*==========================================================
-PWA SAFE AREA
-==========================================================*/
-
-body {
-
-    padding-top: env(safe-area-inset-top);
-
-    padding-right: env(safe-area-inset-right);
-
-    padding-bottom: env(safe-area-inset-bottom);
-
-    padding-left: env(safe-area-inset-left);
-
-}
-
-
-
-/*==========================================================
-FIM
-==========================================================*/
-
-/*==========================================================
-BOTÃO DA LIÇÃO
-==========================================================*/
-
-.licao-btn{
-
-    width: 100%;
-
-    background: linear-gradient(
-        90deg,
-        #8C6A16,
-        #D4AF37
-    );
-
-    color: #111;
-
-    font-size: 1rem;
-
-    font-weight: bold;
-
-    text-align: left;
-
-    padding: 16px 20px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    transition: .3s;
-
-}
-
-.licao-btn::before{
-
-    content: "▸";
-
-    font-size: 14px;
-
-    transition: .3s;
-
-}
-
-.licao-btn.ativa::before{
-
-    content: "▾";
-
-}
-
-.licao-btn:hover{
-
-    filter: brightness(1.05);
-
-}
-
-
-
-.hero{
-
-    background:
-    linear-gradient(rgba(0,0,0,.65),
-    rgba(0,0,0,.65)),
-    url("../imagens/banner_discipuladoCristao.png");
-
-    background-size:cover;
-    background-position:center;
-
-    min-height:430px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    text-align:center;
-
-    color:#fff;
-
-    padding:40px 20px;
-
-}
-
-.hero-overlay{
-
-    max-width:900px;
-
-}
-
-.logo{
-
-    width:140px;
-    height:140px;
-
-    border-radius:50%;
-
-    background:#fff;
-
-    padding:8px;
-
-    margin-bottom:20px;
-
-    box-shadow:0 0 25px rgba(0,0,0,.5);
-
-}
-
-.hero h1{
-
-    font-size:3rem;
-
-    margin-bottom:10px;
-
-}
-
-.hero h2{
-
-    color:#d4af37;
-
-    margin-bottom:20px;
-
-    font-weight:400;
-
-}
-
-.hero p{
-
-    max-width:700px;
-
-    margin:auto;
-
-    line-height:1.7;
-
-    font-size:1.1rem;
-
-}
-
-.hero-botoes{
-
-    margin-top:35px;
-
-}
-
-.hero-botoes a{
-
-    text-decoration:none;
-
-    padding:14px 28px;
-
-    border-radius:6px;
-
-    margin:8px;
-
-    display:inline-block;
-
-    font-weight:bold;
-
-}
-
-.btn-principal{
-
-    background:#d4af37;
-
-    color:#000;
-
-}
-
-.btn-principal:hover{
-
-    background:#f0c84d;
-
-}
-
-.btn-secundario{
-
-    border:2px solid #fff;
-
-    color:#fff;
-
-}
-
-.btn-secundario:hover{
-
-    background:#fff;
-
-    color:#000;
-
-}
-
+/* =========================================================
+   DISCIPULADO CRISTÃO
+   IDENTIDADE VISUAL — MINISTÉRIO ATALAIA
+   Paleta: Azul-marinho • Dourado • Creme
+========================================================= */
 
 
 /* =========================================================
-   BOTÕES DE ACESSO — BIBLE 365 + ESCOLA BÍBLICA ATALAIA
-   ========================================================= */
+   1. VARIÁVEIS
+========================================================= */
 
-.botoes-materiais {
-    width: min(1100px, 92%);
-    margin: 28px auto;
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 22px;
-    flex-wrap: wrap;
+:root {
+    --azul-escuro: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294968;
+
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --dourado-forte: #d4af37;
+
+    --creme: #f5f1e8;
+    --creme-claro: #fbfaf7;
+    --branco: #ffffff;
+
+    --texto: #303b49;
+    --texto-suave: #687383;
+
+    --borda: #e5dcc8;
+    --sombra: 0 8px 24px rgba(15, 35, 60, .08);
+
+    --raio: 14px;
 }
 
-.botoes-materiais .botao-material,
-.botoes-materiais .study-card {
-    position: relative;
+
+/* =========================================================
+   2. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-    min-height: 82px;
-    width: min(100%, 420px);
-    padding: 18px 26px;
-    border-radius: 18px;
-    border: 1px solid rgba(255,255,255,.28);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    line-height: 1.75;
+
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+}
+
+button,
+a,
+audio {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--azul-medio);
     text-decoration: none;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: .2px;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* =========================================================
+   3. CABEÇALHO — HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 410px;
+    padding: 75px 22px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+
+    text-align: center;
+    color: var(--branco);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(185, 154, 92, .18),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #0b1b30,
+            #183653 65%,
+            #10243d
+        );
+
+    border-bottom: 5px solid var(--dourado);
+}
+
+.hero-overlay {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 20px;
+    padding: 7px 16px;
+
+    color: var(--dourado-claro);
+    border: 1px solid rgba(229, 212, 174, .4);
+    border-radius: 30px;
+
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-bottom: 12px;
+
+    color: var(--branco);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    margin-bottom: 22px;
+
+    color: var(--dourado-claro);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 0 auto;
+
+    color: #e2e8f0;
+    font-size: 1.04rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   4. BOTÕES DO HERO
+========================================================= */
+
+.hero-botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 32px;
+}
+
+.hero-botoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    font-size: .92rem;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.btn-principal {
+    background: linear-gradient(
+        135deg,
+        var(--dourado),
+        var(--dourado-claro)
+    );
+
+    color: #17263a;
+    border: 1px solid var(--dourado-claro);
+}
+
+.btn-principal:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.btn-secundario {
+    color: var(--branco);
+    border: 1px solid rgba(255, 255, 255, .65);
+}
+
+.btn-secundario:hover {
+    background: var(--branco);
+    color: var(--azul-escuro);
+}
+
+
+/* =========================================================
+   5. CONTEÚDO PRINCIPAL
+========================================================= */
+
+main {
+    width: min(1160px, 94%);
+    margin: 40px auto 65px;
+}
+
+
+/* =========================================================
+   6. APRESENTAÇÃO DO CURSO
+========================================================= */
+
+.apresentacao {
+    position: relative;
+
+    margin-bottom: 38px;
+    padding: 30px 34px;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--dourado);
+
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.apresentacao h2 {
+    margin-bottom: 14px;
+
+    color: var(--azul-escuro);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    line-height: 1.4;
+}
+
+.apresentacao p {
+    color: var(--texto-suave);
+    font-size: 1rem;
+    text-align: justify;
+}
+
+
+/* =========================================================
+   7. MÓDULOS DO CURSO
+========================================================= */
+
+.curso.series {
+    margin: 25px 0;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+    overflow: hidden;
+
+    transition: box-shadow .25s ease;
+}
+
+.curso.series:hover {
+    box-shadow: 0 12px 30px rgba(15, 35, 60, .12);
+}
+
+
+/* =========================================================
+   8. BOTÃO DO MÓDULO
+========================================================= */
+
+.curso-btn.series-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    width: 100%;
+    min-height: 76px;
+    padding: 20px 26px;
+
+    color: var(--branco);
+
+    background: linear-gradient(
+        110deg,
+        var(--azul-escuro),
+        var(--azul-medio)
+    );
+
+    border: none;
+    border-bottom: 3px solid var(--dourado);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+
+    transition: background .25s ease;
+}
+
+.curso-btn.series-header::after {
+    content: "⌄";
+
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: var(--dourado-claro);
+    border: 1px solid rgba(229, 212, 174, .4);
+    border-radius: 50%;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25rem;
+
+    transition: transform .3s ease;
+}
+
+.curso-btn.series-header:hover {
+    background: linear-gradient(
+        110deg,
+        var(--azul-medio),
+        var(--azul-claro)
+    );
+}
+
+.curso.open > .curso-btn.series-header::after {
+    transform: rotate(180deg);
+}
+
+.curso-btn.series-header:focus-visible {
+    outline: 3px solid var(--dourado-forte);
+    outline-offset: -5px;
+}
+
+
+/* =========================================================
+   9. PAINEL DE CONTEÚDO DO MÓDULO
+========================================================= */
+
+.series-content {
+    display: none;
+
+    width: 100%;
+    padding: 22px;
+
+    background: var(--creme-claro);
+}
+
+.curso.open > .series-content {
+    display: block;
+    animation: aparecer .35s ease;
+}
+
+
+/* =========================================================
+   10. CARTÕES DAS MENSAGENS
+========================================================= */
+
+.licao.message {
+    margin: 15px 0;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 11px;
 
     overflow: hidden;
-    isolation: isolate;
 
-    box-shadow:
-        0 12px 28px rgba(0,0,0,.16),
-        inset 0 1px 0 rgba(255,255,255,.28);
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.licao.message:hover {
+    border-color: var(--dourado);
+    box-shadow: 0 5px 16px rgba(15, 35, 60, .07);
+}
+
+
+/* =========================================================
+   11. ACCORDION DAS MENSAGENS
+========================================================= */
+
+.lesson-accordion {
+    width: 100%;
+}
+
+
+/* Remove o marcador padrão do navegador */
+
+.lesson-heading {
+    list-style: none;
+}
+
+.lesson-heading::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Cabeçalho clicável da mensagem */
+
+.lesson-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 70px;
+    padding: 16px 20px;
+
+    background: var(--branco);
+    color: var(--azul-escuro);
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background .25s ease,
+        color .25s ease;
+}
+
+.lesson-heading:hover {
+    background: #f7f3e9;
+}
+
+
+/* Número da mensagem */
+
+.licao-numero {
+    flex: 0 0 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+
+    background: var(--azul-escuro);
+    color: var(--dourado-claro);
+
+    border: 1px solid var(--dourado);
+    border-radius: 8px;
+
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+
+/* Título da mensagem */
+
+.licao-texto {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--azul-escuro);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* Seta do accordion */
+
+.licao-seta {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    color: var(--dourado);
+    border: 1px solid var(--borda);
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+
+    transition: transform .3s ease;
+}
+
+
+/* Estado aberto */
+
+.lesson-accordion[open] > .lesson-heading {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    border-bottom: 2px solid var(--dourado);
+}
+
+.lesson-accordion[open] .licao-texto {
+    color: var(--branco);
+}
+
+.lesson-accordion[open] .licao-numero {
+    background: var(--dourado);
+    color: var(--azul-escuro);
+    border-color: var(--dourado-claro);
+}
+
+.lesson-accordion[open] .licao-seta {
+    color: var(--dourado-claro);
+    border-color: rgba(229, 212, 174, .45);
+    transform: rotate(180deg);
+}
+
+
+/* Foco pelo teclado */
+
+.lesson-heading:focus-visible {
+    outline: 3px solid var(--dourado-forte);
+    outline-offset: -4px;
+}
+
+
+/* =========================================================
+   12. CONTEÚDO INTERNO DA MENSAGEM
+========================================================= */
+
+.lesson-content {
+    padding: 25px 27px 28px;
+
+    background: var(--branco);
+
+    animation: aparecer .3s ease;
+}
+
+.lesson-content p {
+    margin-bottom: 16px;
+
+    color: var(--texto);
+    font-size: .97rem;
+    line-height: 1.85;
+    text-align: justify;
+}
+
+.lesson-content p:last-child {
+    margin-bottom: 12px;
+}
+
+.lesson-content strong {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   13. REFERÊNCIAS BÍBLICAS
+========================================================= */
+
+.lesson-content p strong {
+    color: #8b6a2c;
+}
+
+
+/* =========================================================
+   14. PLAYER DE ÁUDIO
+========================================================= */
+
+.lesson-content audio {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 22px 0;
+
+    border-radius: 10px;
+}
+
+audio::-webkit-media-controls-panel {
+    background: #eee5d2;
+}
+
+
+/* =========================================================
+   15. BOTÕES DE MATERIAIS E PDF
+========================================================= */
+
+.resource-link,
+.licao .pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 45px;
+    margin: 8px 8px 8px 0;
+    padding: 11px 20px;
+
+    color: var(--branco);
+    background: linear-gradient(
+        135deg,
+        var(--azul-medio),
+        var(--azul-escuro)
+    );
+
+    border: 1px solid var(--dourado);
+    border-radius: 8px;
+
+    font-size: .9rem;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.resource-link:hover,
+.licao .pdf:hover {
+    color: var(--azul-escuro);
+    background: linear-gradient(
+        135deg,
+        var(--dourado-claro),
+        var(--dourado)
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(15, 35, 60, .12);
+}
+
+
+/* =========================================================
+   16. RECURSOS DA LIÇÃO
+========================================================= */
+
+.recursos-licao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    width: 100%;
+    margin: 25px 0 8px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--borda);
+}
+
+
+/* Cartão de recurso */
+
+.recursos-licao .recurso-btn {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+    min-height: 88px;
+    padding: 15px 17px;
+
+    color: var(--branco);
+    background: linear-gradient(
+        135deg,
+        #172f4c,
+        #10243d
+    );
+
+    border: 1px solid rgba(185, 154, 92, .65);
+    border-radius: 11px;
+
+    overflow: hidden;
 
     transition:
         transform .25s ease,
         box-shadow .25s ease,
-        filter .25s ease;
+        background .25s ease;
 }
 
 
-/* =========================================================
-   EFEITO DE BRILHO
-   ========================================================= */
+/* Ícone */
 
-.botoes-materiais .botao-material::before,
-.botoes-materiais .study-card::before {
-    content: "";
+.recursos-licao .recurso-icone {
+    flex: 0 0 43px;
 
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        120deg,
-        transparent 20%,
-        rgba(255,255,255,.22) 45%,
-        transparent 70%
-    );
-
-    transform: translateX(-120%);
-    transition: transform .65s ease;
-
-    z-index: -1;
-}
-
-
-/* =========================================================
-   HOVER
-   ========================================================= */
-
-.botoes-materiais .botao-material:hover,
-.botoes-materiais .study-card:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 18px 34px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.35);
-
-    filter: brightness(1.05);
-}
-
-
-.botoes-materiais .botao-material:hover::before,
-.botoes-materiais .study-card:hover::before {
-    transform: translateX(120%);
-}
-
-
-/* =========================================================
-   CLIQUE
-   ========================================================= */
-
-.botoes-materiais .botao-material:active,
-.botoes-materiais .study-card:active {
-    transform: translateY(-1px) scale(.99);
-}
-
-
-/* =========================================================
-   ACESSIBILIDADE — FOCO PELO TECLADO
-   ========================================================= */
-
-.botoes-materiais .botao-material:focus-visible,
-.botoes-materiais .study-card:focus-visible {
-    outline: 3px solid rgba(255,255,255,.9);
-    outline-offset: 4px;
-}
-
-
-/* =========================================================
-   BIBLE 365
-   ========================================================= */
-
-.botoes-materiais .botao-material {
-    color: #fff;
-
-    background: linear-gradient(
-        135deg,
-        #173b73 0%,
-        #2563a8 52%,
-        #3b82c4 100%
-    );
-}
-
-
-/* Círculo 365 */
-
-.botoes-materiais .botao-material::after {
-    content: "365";
-
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
 
     width: 43px;
     height: 43px;
 
-    border-radius: 50%;
+    color: var(--dourado-claro);
+    background: rgba(185, 154, 92, .14);
 
-    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(185, 154, 92, .5);
+    border-radius: 9px;
 
-    border: 1px solid rgba(255,255,255,.35);
-
-    font-size: .78rem;
-    font-weight: 900;
-    letter-spacing: .5px;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.25);
+    font-size: 1.2rem;
 }
 
 
-/* =========================================================
-   ESCOLA BÍBLICA ATALAIA
-   ========================================================= */
-
-.botoes-materiais .study-card {
-    min-height: 100px;
-    padding: 10px 22px;
-
-    color: #fff;
-
-    background: linear-gradient(
-        135deg,
-        #5b160f 0%,
-        #8f2d1f 48%,
-        #b84a2f 100%
-    );
-}
-
-
-/* Imagem da EBA */
-
-.botoes-materiais .study-card img {
-    width: 72px;
-    height: 72px;
-
-    object-fit: cover;
-
-    border-radius: 12px;
-
-    flex: 0 0 72px;
-
-    border: 2px solid rgba(255,255,255,.65);
-
-    box-shadow:
-        0 5px 14px rgba(0,0,0,.22);
-}
-
-
-/* Texto da EBA */
-
-.botoes-materiais .study-card span {
-    display: block;
-
-    text-align: center;
-
-    line-height: 1.25;
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE — CELULAR
-   ========================================================= */
-
-@media (max-width: 600px) {
-
-    .botoes-materiais {
-        width: min(94%, 420px);
-        gap: 14px;
-    }
-
-    .botoes-materiais .botao-material,
-    .botoes-materiais .study-card {
-        width: 100%;
-        min-height: 76px;
-        border-radius: 16px;
-    }
-
-    .botoes-materiais .study-card img {
-        width: 58px;
-        height: 58px;
-        flex-basis: 58px;
-    }
-}
-
-
-
-
-/* ==========================================
-   BOTÕES DAS LIÇÕES
-========================================== */
-
-.licao .pdf {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    margin: 10px 8px 5px 0;
-    padding: 13px 22px;
-
-    min-width: 210px;
-
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-
-    background: linear-gradient(
-        135deg,
-        #1f2937,
-        #111827
-    );
-
-    color: #ffffff;
-    text-decoration: none;
-
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-
-    box-shadow:
-        0 4px 10px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.25s ease;
-}
-
-/* Hover */
-.licao .pdf:hover {
-    transform: translateY(-3px);
-
-    background: linear-gradient(
-        135deg,
-        #374151,
-        #1f2937
-    );
-
-    box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-    color: #ffffff;
-}
-
-/* Clique */
-.licao .pdf:active {
-    transform: translateY(0);
-    box-shadow:
-        0 3px 7px rgba(0, 0, 0, 0.2);
-}
-
-/* ==========================================
-   BOTÃO VISUALIZAR AULA
-========================================== */
-
-.licao .pdf:first-of-type {
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #1d4ed8
-    );
-}
-
-.licao .pdf:first-of-type:hover {
-    background: linear-gradient(
-        135deg,
-        #3b82f6,
-        #2563eb
-    );
-}
-
-/* ==========================================
-   BOTÃO QUESTIONÁRIO
-========================================== */
-
-.licao .pdf + .pdf {
-    background: linear-gradient(
-        135deg,
-        #15803d,
-        #166534
-    );
-}
-
-.licao .pdf + .pdf:hover {
-    background: linear-gradient(
-        135deg,
-        #22c55e,
-        #15803d
-    );
-}
-
-/* ==========================================
-   RESPONSIVO
-========================================== */
-
-@media (max-width: 600px) {
-
-    .licao .pdf {
-        width: 100%;
-        min-width: 0;
-        margin: 7px 0;
-        padding: 14px 18px;
-    }
-
-}
-
-
-
-/* =====================================================
-   MATERIAIS DA LIÇÃO — DISCIPULADO CRISTÃO
-   Layout profissional em grade 2x2
-===================================================== */
-
-.recursos-licao {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    width: 100%;
-    margin: 25px 0 10px;
-}
-
-/* BOTÃO BASE */
-
-.recursos-licao .recurso-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    min-width: 0;
-    min-height: 88px;
-    padding: 16px 18px;
-
-    background: linear-gradient(
-        135deg,
-        #14243b,
-        #0b1728
-    );
-
-    color: #fff;
-    text-decoration: none;
-
-    border: 1px solid rgba(212, 175, 55, .48);
-    border-radius: 12px;
-
-    box-shadow:
-        0 5px 15px rgba(0, 0, 0, .22),
-        inset 0 1px 0 rgba(255,255,255,.07);
-
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        border-color .25s ease,
-        background .25s ease;
-
-    overflow: hidden;
-}
-
-/* REFLEXO DISCRETO */
-
-.recursos-licao .recurso-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        110deg,
-        transparent 20%,
-        rgba(255,255,255,.09) 50%,
-        transparent 80%
-    );
-
-    transform: translateX(-120%);
-    transition: transform .6s ease;
-    pointer-events: none;
-}
-
-/* ÍCONE */
-
-.recursos-licao .recurso-icone {
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 11px;
-
-    background: rgba(212, 175, 55, .13);
-    border: 1px solid rgba(212, 175, 55, .45);
-
-    color: #f0cf70;
-    font-size: 21px;
-}
-
-/* TEXTO */
+/* Texto */
 
 .recursos-licao .recurso-texto {
     display: flex;
     flex-direction: column;
     gap: 4px;
 
-    min-width: 0;
     flex: 1;
+    min-width: 0;
 }
 
 .recursos-licao .recurso-texto strong {
-    color: #f3d98c;
-    font-size: .94rem;
-    line-height: 1.3;
-    font-weight: 700;
+    color: var(--dourado-claro);
+    font-size: .9rem;
+    line-height: 1.4;
 }
 
 .recursos-licao .recurso-texto small {
-    color: #c2cad5;
-    font-size: .76rem;
+    color: #d2dae4;
+    font-size: .75rem;
     line-height: 1.4;
-    font-weight: 400;
 }
 
-/* SETA */
+
+/* Seta */
 
 .recursos-licao .recurso-seta {
     flex: 0 0 auto;
-    color: #d4af37;
-    font-size: 20px;
-    opacity: .8;
+
+    color: var(--dourado-claro);
+    font-size: 1.15rem;
+
     transition: transform .25s ease;
 }
 
-/* INTERAÇÃO */
+
+/* Interação */
 
 .recursos-licao .recurso-btn:hover {
-    transform: translateY(-4px);
-
-    border-color: #e4c45f;
+    color: var(--branco);
 
     background: linear-gradient(
         135deg,
-        #203957,
-        #10243c
+        #294968,
+        #172f4c
     );
 
-    box-shadow:
-        0 10px 24px rgba(0, 0, 0, .32),
-        0 0 0 1px rgba(212, 175, 55, .12);
-}
+    transform: translateY(-3px);
 
-.recursos-licao .recurso-btn:hover::before {
-    transform: translateX(120%);
+    box-shadow: 0 8px 18px rgba(15, 35, 60, .2);
 }
 
 .recursos-licao .recurso-btn:hover .recurso-seta {
     transform: translate(3px, -3px);
 }
 
-.recursos-licao .recurso-btn:active {
-    transform: translateY(-1px);
-}
-
 .recursos-licao .recurso-btn:focus-visible {
-    outline: 3px solid #e4c45f;
+    outline: 3px solid var(--dourado-forte);
     outline-offset: 3px;
 }
 
-/* DESTAQUE SUTIL PARA O YOUTUBE */
+
+/* Destaque para vídeo */
 
 .recursos-licao .recurso-video .recurso-icone {
-    background: rgba(180, 35, 35, .18);
-    border-color: rgba(220, 80, 80, .55);
-    color: #ff9999;
+    color: #ffb2b2;
+    background: rgba(180, 35, 35, .2);
+    border-color: rgba(220, 80, 80, .5);
 }
 
-/* RESPONSIVIDADE */
 
-@media (max-width: 520px) {
+/* =========================================================
+   17. BOTÕES DE ACESSO — MATERIAIS
+========================================================= */
+
+.botoes-materiais {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    width: min(1100px, 94%);
+    margin: 28px auto;
+}
+
+
+/* Botão Bible 365 */
+
+.botoes-materiais .botao-material {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: min(100%, 420px);
+    min-height: 78px;
+    padding: 18px 25px;
+
+    color: var(--branco);
+    background: linear-gradient(
+        135deg,
+        #173b73,
+        #2563a8
+    );
+
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 13px;
+
+    font-weight: 800;
+    font-size: 1rem;
+
+    box-shadow: 0 8px 20px rgba(15, 35, 60, .16);
+
+    transition: .25s ease;
+}
+
+.botoes-materiais .botao-material::after {
+    content: "365";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--branco);
+    background: rgba(255, 255, 255, .14);
+
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 50%;
+
+    font-size: .75rem;
+    font-weight: 900;
+}
+
+.botoes-materiais .botao-material:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 25px rgba(15, 35, 60, .22);
+}
+
+
+/* Escola Bíblica Atalaia */
+
+.botoes-materiais .study-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(100%, 420px);
+    min-height: 78px;
+    padding: 18px 25px;
+
+    color: var(--branco);
+    background: linear-gradient(
+        135deg,
+        #142b49,
+        #294968
+    );
+
+    border: 1px solid var(--dourado);
+    border-radius: 13px;
+
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: center;
+
+    box-shadow: 0 8px 20px rgba(15, 35, 60, .16);
+
+    transition: .25s ease;
+}
+
+.botoes-materiais .study-card:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(
+        135deg,
+        #294968,
+        #365b7d
+    );
+
+    box-shadow: 0 12px 25px rgba(15, 35, 60, .22);
+}
+
+
+/* =========================================================
+   18. SEÇÃO DE MATERIAIS
+========================================================= */
+
+.materiais {
+    width: min(1100px, 94%);
+    margin: 55px auto;
+
+    padding: 35px 30px;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--dourado);
+
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+
+    text-align: center;
+}
+
+.materiais h2 {
+    margin-bottom: 12px;
+
+    color: var(--azul-escuro);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+}
+
+.materiais > p {
+    color: var(--texto-suave);
+    font-size: .98rem;
+}
+
+
+/* =========================================================
+   19. MONOGRAFIA E BIBLIOGRAFIA
+   Compatibilidade com conteúdos existentes
+========================================================= */
+
+.monografia,
+.bibliografia {
+    margin: 30px 0;
+    padding: 28px;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+}
+
+.monografia h2,
+.bibliografia h2 {
+    margin-bottom: 18px;
+    color: var(--azul-escuro);
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.monografia p {
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.monografia a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 22px;
+
+    color: var(--branco);
+    background: var(--azul-medio);
+
+    border: 1px solid var(--dourado);
+    border-radius: 8px;
+
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.monografia a:hover {
+    color: var(--azul-escuro);
+    background: var(--dourado-claro);
+}
+
+.bibliografia ul {
+    padding-left: 25px;
+    list-style: disc;
+}
+
+.bibliografia li {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   20. RODAPÉ
+========================================================= */
+
+footer {
+    padding: 30px 20px;
+
+    color: #e8edf3;
+    background: var(--azul-escuro);
+
+    border-top: 4px solid var(--dourado);
+
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: .9rem;
+}
+
+footer p:first-child {
+    color: var(--dourado-claro);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   21. ANIMAÇÕES
+========================================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   22. FOCO E ACESSIBILIDADE
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--dourado-forte);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--branco);
+    background: var(--azul-medio);
+}
+
+
+/* =========================================================
+   23. SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e9e4d9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dourado);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #96783e;
+}
+
+
+/* =========================================================
+   24. TABLETS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    main {
+        width: 95%;
+    }
+
+    .hero {
+        min-height: 370px;
+    }
+
+    .series-content {
+        padding: 17px;
+    }
+
+    .lesson-content {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   25. CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: .94rem;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+    }
+
+    .hero h2 {
+        font-size: 1.08rem;
+    }
+
+    .hero p {
+        font-size: .94rem;
+    }
+
+    .hero-botoes {
+        flex-direction: column;
+        align-items: stretch;
+        width: min(100%, 320px);
+        margin: 28px auto 0;
+    }
+
+    .hero-botoes a {
+        width: 100%;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto 45px;
+    }
+
+    .apresentacao {
+        padding: 22px 19px;
+    }
+
+    .apresentacao h2 {
+        font-size: 1.35rem;
+    }
+
+    .curso.series {
+        margin: 19px 0;
+    }
+
+    .curso-btn.series-header {
+        min-height: 66px;
+        padding: 16px 17px;
+        font-size: .98rem;
+    }
+
+    .series-content {
+        padding: 11px;
+    }
+
+    .licao.message {
+        margin: 11px 0;
+    }
+
+    .lesson-heading {
+        gap: 10px;
+        min-height: 64px;
+        padding: 13px 12px;
+    }
+
+    .licao-numero {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: .78rem;
+    }
+
+    .licao-texto {
+        font-size: .9rem;
+    }
+
+    .licao-seta {
+        width: 25px;
+        height: 25px;
+        font-size: 1.1rem;
+    }
+
+    .lesson-content {
+        padding: 19px 15px 22px;
+    }
+
+    .lesson-content p {
+        font-size: .92rem;
+        text-align: left;
+    }
+
+    .resource-link,
+    .licao .pdf {
+        display: flex;
+        width: 100%;
+        margin: 10px 0;
+        text-align: center;
+    }
 
     .recursos-licao {
+        grid-template-columns: 1fr;
         gap: 10px;
     }
 
     .recursos-licao .recurso-btn {
-        min-height: 82px;
-        padding: 12px 10px;
-        gap: 9px;
+        min-height: 76px;
+        padding: 12px 14px;
     }
 
     .recursos-licao .recurso-icone {
-        flex-basis: 34px;
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
+        flex-basis: 39px;
+        width: 39px;
+        height: 39px;
     }
 
     .recursos-licao .recurso-texto strong {
-        font-size: .78rem;
+        font-size: .86rem;
     }
 
     .recursos-licao .recurso-texto small {
-        font-size: .66rem;
+        font-size: .72rem;
     }
 
-    .recursos-licao .recurso-seta {
-        font-size: 15px;
-    }
-}
-
-
-
-/* =========================================
-   PAINEL DO CURSO 8
-========================================= */
-
-.curso8-conteudo {
-    display: none;
-    width: 100%;
-    overflow: hidden;
-}
-
-.curso8-container.ativo > .curso8-conteudo {
-    display: block;
-}
-
-
-
-/* =========================================
-   ORGANIZAÇÃO E SEPARAÇÃO DAS LIÇÕES
-   ESCOLA BÍBLICA ATALAIA
-========================================= */
-
-/* Cada lição principal */
-main#curso > section.licao {
-    position: relative;
-    margin: 42px auto;
-    padding: 25px;
-    background: #ffffff;
-    border: 1px solid #e5dcc8;
-    border-radius: 16px;
-    box-shadow: 0 7px 24px rgba(15, 35, 60, 0.07);
-    overflow: hidden;
-}
-
-/* Detalhe dourado superior */
-main#curso > section.licao::before {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 4px;
-    margin-bottom: 20px;
-    background: linear-gradient(
-        90deg,
-        #142b49,
-        #b99a5c,
-        #e5d4ae
-    );
-    border-radius: 10px;
-}
-
-/* Cabeçalho da lição */
-main#curso > section.licao > .licao-btn {
-    display: block;
-    width: 100%;
-    padding: 19px 22px;
-    margin: 0 0 24px;
-
-    background: linear-gradient(
-        110deg,
-        #10243d,
-        #203b5c
-    );
-
-    color: #ffffff;
-    border: 1px solid #b99a5c;
-    border-radius: 10px;
-
-    font-family: 'Cinzel', serif;
-    font-size: 17px;
-    font-weight: 600;
-    text-align: left;
-    line-height: 1.5;
-
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-main#curso > section.licao > .licao-btn:hover {
-    background: linear-gradient(
-        110deg,
-        #1d3859,
-        #294968
-    );
-    border-color: #d3b779;
-    transform: translateY(-2px);
-}
-
-/* Subtópicos de cada lição */
-main#curso > section.licao > article.subtopico {
-    margin: 22px 0;
-    padding: 23px;
-    background: #fbfaf7;
-    border: 1px solid #e9e2d5;
-    border-left: 4px solid #b99a5c;
-    border-radius: 10px;
-}
-
-/* Separação entre os subtópicos */
-main#curso > section.licao > article.subtopico + article.subtopico {
-    margin-top: 25px;
-}
-
-/* Títulos dos subtópicos */
-main#curso > section.licao > article.subtopico h3 {
-    color: #17314f;
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
-    line-height: 1.5;
-    margin: 12px 0 16px;
-}
-
-/* =========================================
-   CURSO 8 — LIÇÕES INTERNAS
-========================================= */
-
-/* Cartão individual de cada aula do módulo */
-main#curso > section.licao > article.licao {
-    position: relative;
-    display: block;
-    margin: 32px 0;
-    padding: 24px;
-
-    background: #ffffff;
-    border: 1px solid #7d5300;
-    border-radius: 14px;
-
-    box-shadow: 0 5px 18px rgba(15, 35, 60, 0.06);
-}
-
-/* Destaque superior dos cartões internos */
-main#curso > section.licao > article.licao::before {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 3px;
-    margin-bottom: 20px;
-    background: #b99a5c;
-    border-radius: 5px;
-}
-
-/* Cabeçalho com banner da aula */
-main#curso > section.licao > article.licao .topo-licao {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    margin-bottom: 22px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #e2d8c5;
-}
-
-main#curso > section.licao > article.licao .topo-licao img {
-    width: 190px;
-    max-width: 38%;
-    height: auto;
-    object-fit: cover;
-    border-radius: 9px;
-    border: 1px solid #d8c49a;
-}
-
-main#curso > section.licao > article.licao .topo-licao h3 {
-    margin: 0 0 7px;
-    color: #b08d4e;
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-main#curso > section.licao > article.licao .topo-licao h4 {
-    margin: 0;
-    color: #142b49;
-    font-family: 'Cinzel', serif;
-    font-size: 21px;
-    line-height: 1.4;
-}
-
-/* Texto de apresentação da aula */
-main#curso > section.licao > article.licao > p {
-    color: #424b56;
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 18px 0;
-}
-
-/* Áudio */
-main#curso > section.licao > article.licao > audio {
-    display: block;
-    width: 100%;
-    margin: 20px 0;
-}
-
-/* Recursos da aula */
-main#curso > section.licao > article.licao .recursos-licao {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid #e2d8c5;
-}
-
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
-
-@media (max-width: 768px) {
-
-    main#curso > section.licao {
-        margin: 28px 8px;
-        padding: 16px;
-        border-radius: 12px;
+    .botoes-materiais {
+        width: 100%;
+        gap: 12px;
     }
 
-    main#curso > section.licao > .licao-btn {
-        padding: 15px;
-        font-size: 14px;
+    .botoes-materiais .botao-material,
+    .botoes-materiais .study-card {
+        width: 100%;
+        min-height: 70px;
+        padding: 14px 18px;
     }
 
-    main#curso > section.licao > article.subtopico {
-        padding: 16px;
+    .materiais {
+        padding: 26px 17px;
     }
 
-    main#curso > section.licao > article.licao {
-        margin: 23px 0;
-        padding: 16px;
+    .materiais h2 {
+        font-size: 1.5rem;
     }
 
-    main#curso > section.licao > article.licao .topo-licao {
-        gap: 13px;
-    }
-
-    main#curso > section.licao > article.licao .topo-licao img {
-        width: 125px;
-    }
-
-    main#curso > section.licao > article.licao .topo-licao h4 {
-        font-size: 16px;
+    .monografia,
+    .bibliografia {
+        padding: 20px;
     }
 }
 
-@media (max-width: 480px) {
 
-    main#curso > section.licao {
-        margin: 22px 4px;
-        padding: 12px;
+/* =========================================================
+   26. TELAS MUITO PEQUENAS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 1.85rem;
     }
 
-    main#curso > section.licao > article.licao .topo-licao {
-        align-items: flex-start;
+    .hero-eyebrow {
+        font-size: .65rem;
+        letter-spacing: 1px;
     }
 
-    main#curso > section.licao > article.licao .topo-licao img {
-        width: 105px;
-        max-width: 36%;
+    .lesson-heading {
+        gap: 8px;
+        padding: 12px 9px;
     }
 
-    main#curso > section.licao > article.licao .topo-licao h4 {
-        font-size: 14px;
+    .licao-numero {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        font-size: .72rem;
+    }
+
+    .licao-texto {
+        font-size: .83rem;
+    }
+
+    .lesson-content {
+        padding: 16px 12px;
     }
 }
+
+
+/* =========================================================
+   27. REDUÇÃO DE MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   28. IMPRESSÃO
+========================================================= */
+
+@media print {
+
+    body {
+        color: #000;
+        background: #fff;
+        font-size: 11pt;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 25px;
+        color: #000;
+        background: #fff;
+        border-bottom: 2px solid #999;
+    }
+
+    .hero h1,
+    .hero h2,
+    .hero p {
+        color: #000;
+    }
+
+    .hero-botoes,
+    .botoes-materiais,
+    audio,
+    footer {
+        display: none !important;
+    }
+
+    main {
+        width: 100%;
+        max-width: none;
+        margin: 15px auto;
+    }
+
+    .curso.series,
+    .licao.message,
+    .apresentacao,
+    .materiais {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .series-content {
+        display: block !important;
+        padding: 10px;
+    }
+
+    .lesson-accordion > .lesson-content {
+        display: block !important;
+    }
+
+    .lesson-heading {
+        color: #000 !important;
+        background: #eee !important;
+        border-bottom: 1px solid #999;
+    }
+
+    .lesson-heading .licao-texto {
+        color: #000 !important;
+    }
+
+    .licao-seta {
+        display: none;
+    }
+
+    .resource-link,
+    .licao .pdf {
+        color: #000;
+        background: #eee;
+        border: 1px solid #999;
+    }
+
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
+
+
+/* =========================================================
+   FIM DO CSS — DISCIPULADO CRISTÃO
+========================================================= */

@@ -1,74 +1,490 @@
-/*==========================================================
-    DISCIPULADO CRISTÃO
-    app.js
-    Parte 1
-==========================================================*/
 
+/* ==========================================================
+   DISCIPULADO CRISTÃO
+   MINISTÉRIO ATALAIA
+   app.js — VERSÃO ATUALIZADA
+========================================================== */
 
 "use strict";
 
 
+/* ==========================================================
+   1. ELEMENTOS PRINCIPAIS
+========================================================== */
 
+const audios = Array.from(document.querySelectorAll("audio"));
 
-/*==========================================================
-    ELEMENTOS
-==========================================================*/
+const modulos = document.querySelectorAll(".curso.series");
 
-const audios = document.querySelectorAll("audio");
+const botoesModulos = document.querySelectorAll(
+    ".curso-btn.series-header"
+);
 
-const linksPdf = document.querySelectorAll(".subtopico a");
-
-const licoes = document.querySelectorAll(".licao");
+const accordions = document.querySelectorAll(
+    ".lesson-accordion"
+);
 
 const body = document.body;
 
 
-/*==========================================================
-    VARIÁVEIS
-==========================================================*/
+/* ==========================================================
+   2. CHAVES DE ARMAZENAMENTO
+========================================================== */
+
+const CHAVES = {
+    audioAtual: "discipulado-audio",
+    progresso: "discipulado-progresso",
+    moduloAberto: "discipulado-modulo-aberto",
+    mensagensAbertas: "discipulado-mensagens-abertas",
+    velocidade: "discipulado-velocidade"
+};
+
+
+/* ==========================================================
+   3. VARIÁVEIS
+========================================================== */
 
 let indiceAtual = 0;
 
 let audioAtual = null;
 
+let velocidade = 1;
 
-/*==========================================================
-    CARREGA PROGRESSO
-==========================================================*/
+let eventoInstalacao = null;
 
-window.addEventListener("load", () => {
+let progresso = {};
 
-    const salvo = localStorage.getItem("discipulado-audio");
+let temposSalvos = {};
 
-    if (salvo !== null) {
+let avancandoAutomaticamente = false;
 
-        indiceAtual = Number(salvo);
+
+/* ==========================================================
+   4. FUNÇÕES DE ARMAZENAMENTO
+========================================================== */
+
+/*
+   Protege o código contra erros de armazenamento.
+*/
+
+function lerStorage(chave, valorPadrao = null) {
+
+    try {
+
+        const valor = localStorage.getItem(chave);
+
+        return valor !== null ? valor : valorPadrao;
+
+    } catch (erro) {
+
+        console.warn("Não foi possível acessar o armazenamento.", erro);
+
+        return valorPadrao;
 
     }
 
-});
+}
 
 
-/*==========================================================
-    SALVA PROGRESSO
-==========================================================*/
+function gravarStorage(chave, valor) {
 
-function salvarIndice() {
+    try {
 
-    localStorage.setItem(
+        localStorage.setItem(chave, valor);
 
-        "discipulado-audio",
+        return true;
 
-        indiceAtual
+    } catch (erro) {
 
+        console.warn("Não foi possível salvar os dados.", erro);
+
+        return false;
+
+    }
+
+}
+
+
+function removerStorage(chave) {
+
+    try {
+
+        localStorage.removeItem(chave);
+
+    } catch (erro) {
+
+        console.warn("Não foi possível remover os dados.", erro);
+
+    }
+
+}
+
+
+/* ==========================================================
+   5. CARREGAR PROGRESSO SALVO
+========================================================== */
+
+function carregarProgresso() {
+
+    try {
+
+        progresso = JSON.parse(
+            lerStorage(CHAVES.progresso, "{}")
+        );
+
+        if (
+            !progresso ||
+            typeof progresso !== "object" ||
+            Array.isArray(progresso)
+        ) {
+
+            progresso = {};
+
+        }
+
+    } catch (erro) {
+
+        progresso = {};
+
+    }
+
+}
+
+
+function carregarIndiceAudio() {
+
+    const salvo = Number(
+        lerStorage(CHAVES.audioAtual, "0")
+    );
+
+    if (
+        Number.isInteger(salvo) &&
+        salvo >= 0 &&
+        salvo < audios.length
+    ) {
+
+        indiceAtual = salvo;
+
+    } else {
+
+        indiceAtual = 0;
+
+    }
+
+}
+
+
+function carregarVelocidade() {
+
+    const salva = Number(
+        lerStorage(CHAVES.velocidade, "1")
+    );
+
+    const velocidadesPermitidas = [
+        1,
+        1.25,
+        1.5,
+        2
+    ];
+
+    velocidade = velocidadesPermitidas.includes(salva)
+        ? salva
+        : 1;
+
+}
+
+
+/* ==========================================================
+   6. SALVAR PROGRESSO
+========================================================== */
+
+function salvarProgresso() {
+
+    gravarStorage(
+        CHAVES.progresso,
+        JSON.stringify(progresso)
     );
 
 }
 
 
-/*==========================================================
-    PARAR TODOS
-==========================================================*/
+function salvarIndiceAudio() {
+
+    gravarStorage(
+        CHAVES.audioAtual,
+        String(indiceAtual)
+    );
+
+}
+
+
+/* ==========================================================
+   7. CONTROLE DOS MÓDULOS
+========================================================== */
+
+/*
+   Cada módulo abre e fecha pelo botão .curso-btn.
+*/
+
+function abrirModulo(modulo) {
+
+    if (!modulo) return;
+
+    modulos.forEach(outroModulo => {
+
+        const botao = outroModulo.querySelector(
+            ".curso-btn.series-header"
+        );
+
+        const conteudo = outroModulo.querySelector(
+            ".series-content"
+        );
+
+        const estaAberto = outroModulo === modulo;
+
+        outroModulo.classList.toggle(
+            "open",
+            estaAberto
+        );
+
+        if (botao) {
+
+            botao.setAttribute(
+                "aria-expanded",
+                String(estaAberto)
+            );
+
+        }
+
+        if (conteudo) {
+
+            conteudo.hidden = !estaAberto;
+
+        }
+
+    });
+
+    gravarStorage(
+        CHAVES.moduloAberto,
+        modulo.id
+    );
+
+}
+
+
+function fecharModulos() {
+
+    modulos.forEach(modulo => {
+
+        const botao = modulo.querySelector(
+            ".curso-btn.series-header"
+        );
+
+        const conteudo = modulo.querySelector(
+            ".series-content"
+        );
+
+        modulo.classList.remove("open");
+
+        if (botao) {
+
+            botao.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+        if (conteudo) {
+
+            conteudo.hidden = true;
+
+        }
+
+    });
+
+    removerStorage(CHAVES.moduloAberto);
+
+}
+
+
+/* ==========================================================
+   8. EVENTOS DOS MÓDULOS
+========================================================== */
+
+botoesModulos.forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        const modulo = botao.closest(".curso.series");
+
+        if (!modulo) return;
+
+        const jaAberto = modulo.classList.contains("open");
+
+        if (jaAberto) {
+
+            fecharModulos();
+
+        } else {
+
+            abrirModulo(modulo);
+
+        }
+
+    });
+
+});
+
+
+/* ==========================================================
+   9. RESTAURAR MÓDULO ABERTO
+========================================================== */
+
+function restaurarModulo() {
+
+    const moduloSalvo = lerStorage(
+        CHAVES.moduloAberto
+    );
+
+    const modulo = moduloSalvo
+        ? document.getElementById(moduloSalvo)
+        : null;
+
+    if (modulo && modulo.classList.contains("curso")) {
+
+        abrirModulo(modulo);
+
+    } else {
+
+        fecharModulos();
+
+    }
+
+}
+
+
+/* ==========================================================
+   10. ACCORDION DAS MENSAGENS
+========================================================== */
+
+/*
+   Cada mensagem utiliza <details> e <summary>.
+   O navegador controla a abertura nativamente.
+   Este código salva e restaura as mensagens abertas.
+*/
+
+function obterMensagensAbertas() {
+
+    try {
+
+        const dados = JSON.parse(
+            lerStorage(CHAVES.mensagensAbertas, "[]")
+        );
+
+        return Array.isArray(dados) ? dados : [];
+
+    } catch (erro) {
+
+        return [];
+
+    }
+
+}
+
+
+function salvarMensagensAbertas() {
+
+    const abertas = [];
+
+    accordions.forEach(accordion => {
+
+        if (!accordion.open) return;
+
+        const artigo = accordion.closest(
+            "[data-lesson-id]"
+        );
+
+        if (artigo) {
+
+            abertas.push(
+                artigo.dataset.lessonId
+            );
+
+        }
+
+    });
+
+    gravarStorage(
+        CHAVES.mensagensAbertas,
+        JSON.stringify(abertas)
+    );
+
+}
+
+
+function restaurarMensagensAbertas() {
+
+    const abertas = obterMensagensAbertas();
+
+    accordions.forEach(accordion => {
+
+        const artigo = accordion.closest(
+            "[data-lesson-id]"
+        );
+
+        if (!artigo) return;
+
+        accordion.open = abertas.includes(
+            artigo.dataset.lessonId
+        );
+
+    });
+
+}
+
+
+/* ==========================================================
+   11. EVENTOS DOS ACCORDIONS
+========================================================== */
+
+accordions.forEach(accordion => {
+
+    accordion.addEventListener("toggle", () => {
+
+        salvarMensagensAbertas();
+
+    });
+
+});
+
+
+/* ==========================================================
+   12. PREPARAÇÃO DOS ÁUDIOS
+========================================================== */
+
+audios.forEach((audio, indice) => {
+
+    audio.dataset.index = String(indice);
+
+    /*
+       Mantém o carregamento econômico.
+    */
+
+    audio.preload = "metadata";
+
+    /*
+       Aplica a velocidade escolhida.
+    */
+
+    audio.playbackRate = velocidade;
+
+});
+
+
+/* ==========================================================
+   13. PARAR TODOS OS ÁUDIOS
+========================================================== */
 
 function pararTodosAudios() {
 
@@ -76,26 +492,22 @@ function pararTodosAudios() {
 
         audio.pause();
 
-        audio.currentTime = 0;
-
     });
 
 }
 
 
-/*==========================================================
-    TOCAR ÁUDIO
-==========================================================*/
+/* ==========================================================
+   14. TOCAR ÁUDIO
+========================================================== */
 
-function tocarAudio(indice) {
+async function tocarAudio(indice) {
 
-    if (indice < 0) {
-
-        return;
-
-    }
-
-    if (indice >= audios.length) {
+    if (
+        !Number.isInteger(indice) ||
+        indice < 0 ||
+        indice >= audios.length
+    ) {
 
         return;
 
@@ -103,77 +515,154 @@ function tocarAudio(indice) {
 
     pararTodosAudios();
 
-    audioAtual = audios[indice];
-
     indiceAtual = indice;
 
-    salvarIndice();
+    audioAtual = audios[indice];
 
-    audioAtual.play();
+    salvarIndiceAudio();
 
-}
+    audioAtual.playbackRate = velocidade;
 
+    prepararMensagemDoAudio(audioAtual);
 
-/*==========================================================
-    ÁUDIO SEGUINTE
-==========================================================*/
+    try {
 
-function proximoAudio() {
+        await audioAtual.play();
 
-    indiceAtual++;
+    } catch (erro) {
 
-    if (indiceAtual >= audios.length) {
-
-        indiceAtual = 0;
+        console.warn(
+            "O navegador não permitiu iniciar o áudio automaticamente.",
+            erro
+        );
 
     }
 
-    tocarAudio(indiceAtual);
+}
+
+
+/* ==========================================================
+   15. IDENTIFICAR MENSAGEM DO ÁUDIO
+========================================================== */
+
+function obterMensagemDoAudio(audio) {
+
+    return audio.closest(
+        "article[data-lesson-id]"
+    );
 
 }
 
 
-/*==========================================================
-    ÁUDIO ANTERIOR
-==========================================================*/
+function prepararMensagemDoAudio(audio) {
+
+    const mensagem = obterMensagemDoAudio(audio);
+
+    if (!mensagem) return;
+
+    const modulo = mensagem.closest(
+        ".curso.series"
+    );
+
+    /*
+       Abre o módulo correspondente.
+    */
+
+    if (modulo) {
+
+        abrirModulo(modulo);
+
+    }
+
+    /*
+       Abre o accordion da mensagem.
+    */
+
+    const accordion = mensagem.querySelector(
+        ".lesson-accordion"
+    );
+
+    if (accordion) {
+
+        accordion.open = true;
+
+    }
+
+    salvarMensagensAbertas();
+
+}
+
+
+/* ==========================================================
+   16. PRÓXIMO ÁUDIO
+========================================================== */
+
+function proximoAudio(automatico = false) {
+
+    if (audios.length === 0) return;
+
+    let proximo = indiceAtual + 1;
+
+    /*
+       Quando o usuário solicita manualmente,
+       permite voltar ao primeiro áudio.
+    */
+
+    if (proximo >= audios.length) {
+
+        if (automatico) {
+
+            finalizarCurso();
+
+            return;
+
+        }
+
+        proximo = 0;
+
+    }
+
+    tocarAudio(proximo);
+
+}
+
+
+/* ==========================================================
+   17. ÁUDIO ANTERIOR
+========================================================== */
 
 function audioAnterior() {
 
-    indiceAtual--;
+    if (audios.length === 0) return;
 
-    if (indiceAtual < 0) {
+    let anterior = indiceAtual - 1;
 
-        indiceAtual = audios.length - 1;
+    if (anterior < 0) {
+
+        anterior = audios.length - 1;
 
     }
 
-    tocarAudio(indiceAtual);
+    tocarAudio(anterior);
 
 }
 
 
-/*==========================================================
-    EVENTOS DOS ÁUDIOS
-==========================================================*/
+/* ==========================================================
+   18. EVENTO PLAY
+========================================================== */
 
 audios.forEach((audio, indice) => {
 
-    audio.dataset.index = indice;
+    audio.addEventListener("play", () => {
 
-});
-
-
-/*==========================================================
-    PLAY
-==========================================================*/
-
-audios.forEach(audio => {
-
-    audio.addEventListener("play", function () {
+        /*
+           Pausa os demais players.
+        */
 
         audios.forEach(outro => {
 
-            if (outro !== this) {
+            if (outro !== audio) {
 
                 outro.pause();
 
@@ -181,448 +670,261 @@ audios.forEach(audio => {
 
         });
 
-        indiceAtual = Number(this.dataset.index);
+        indiceAtual = indice;
 
-        salvarIndice();
+        audioAtual = audio;
 
-    });
+        salvarIndiceAudio();
 
-});
+        audio.playbackRate = velocidade;
 
+        prepararMensagemDoAudio(audio);
 
-/*==========================================================
-    FINAL DO ÁUDIO
-==========================================================*/
-
-audios.forEach(audio => {
-
-    audio.addEventListener("ended", () => {
-
-        proximoAudio();
+        atualizarMediaSession(audio);
 
     });
 
 });
 
 
-/*==========================================================
-    DUPLO CLIQUE NA IMAGEM
-==========================================================*/
-
-const imagens = document.querySelectorAll(".subtopico img");
-
-imagens.forEach(imagem => {
-
-    imagem.addEventListener("dblclick", () => {
-
-        imagem.requestFullscreen();
-
-    });
-
-});
-
-
-/*==========================================================
-    ABRIR PDF
-==========================================================*/
-
-linksPdf.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        console.log(
-
-            "PDF aberto."
-
-        );
-
-    });
-
-});
-
-
-/*==========================================================
-    ROLAGEM SUAVE
-==========================================================*/
-
-document.querySelectorAll("a").forEach(link => {
-
-    const href = link.getAttribute("href");
-
-    if (
-
-        href &&
-
-        href.startsWith("#")
-
-    ) {
-
-        link.addEventListener(
-
-            "click",
-
-            function (e) {
-
-                e.preventDefault();
-
-                document.querySelector(href).scrollIntoView({
-
-                    behavior: "smooth"
-
-                });
-
-            }
-
-        );
-
-    }
-
-});
-
-
-/*==========================================================
-    TECLAS
-==========================================================*/
-
-document.addEventListener(
-
-    "keydown",
-
-    event => {
-
-        switch (event.key) {
-
-            case "ArrowRight":
-
-                proximoAudio();
-
-                break;
-
-            case "ArrowLeft":
-
-                audioAnterior();
-
-                break;
-
-        }
-
-    }
-
-);
-
-
-/*==========================================================
-    PARTE 2
-==========================================================*/
-
-/*==========================================================
-    DISCIPULADO CRISTÃO
-    app.js
-    Parte 2
-==========================================================*/
-
-
-"use strict";
-
-
-/*==========================================================
-    PROGRESSO DAS LIÇÕES
-==========================================================*/
-
-const chaveProgresso = "discipulado-progresso";
-
-let progresso = {};
-
-
-const progressoSalvo = localStorage.getItem(
-
-    chaveProgresso
-
-);
-
-
-if (progressoSalvo) {
-
-    progresso = JSON.parse(
-
-        progressoSalvo
-
-    );
-
-}
-
-
-/*==========================================================
-    SALVAR PROGRESSO
-==========================================================*/
-
-function salvarProgresso() {
-
-    localStorage.setItem(
-
-        chaveProgresso,
-
-        JSON.stringify(
-
-            progresso
-
-        )
-
-    );
-
-}
-
-
-/*==========================================================
-    MARCAR SUBTÓPICO CONCLUÍDO
-==========================================================*/
-
-function concluirSubtopico(indice) {
-
-    progresso[indice] = true;
-
-    salvarProgresso();
-
-    atualizarVisual();
-
-}
-
-
-/*==========================================================
-    VERIFICAR CONCLUSÃO
-==========================================================*/
-
-function concluido(indice) {
-
-    return progresso[indice] === true;
-
-}
-
-
-/*==========================================================
-    ATUALIZA VISUAL
-==========================================================*/
-
-function atualizarVisual() {
-
-    audios.forEach((audio, indice) => {
-
-        const card = audio.closest(
-
-            ".subtopico"
-
-        );
-
-        if (!card) {
-
-            return;
-
-        }
-
-        if (concluido(indice)) {
-
-            card.classList.add(
-
-                "concluido"
-
-            );
-
-        } else {
-
-            card.classList.remove(
-
-                "concluido"
-
-            );
-
-        }
-
-    });
-
-}
-
-
-/*==========================================================
-    QUANDO TERMINA O ÁUDIO
-==========================================================*/
+/* ==========================================================
+   19. FINAL DO ÁUDIO
+========================================================== */
 
 audios.forEach((audio, indice) => {
 
-    audio.addEventListener(
+    audio.addEventListener("ended", () => {
 
-        "ended",
+        concluirAudio(indice);
 
-        () => {
+        /*
+           Avança para o próximo áudio.
+           No último áudio, finaliza o curso.
+        */
 
-            concluirSubtopico(
+        proximoAudio(true);
 
-                indice
-
-            );
-
-        }
-
-    );
+    });
 
 });
 
 
-/*==========================================================
-    BARRA DE PROGRESSO
-==========================================================*/
+/* ==========================================================
+   20. PROGRESSO DAS MENSAGENS
+========================================================== */
 
-function porcentagemCurso() {
+function concluirAudio(indice) {
 
-    const total = audios.length;
+    const audio = audios[indice];
 
-    const feitos = Object.keys(
+    if (!audio) return;
 
-        progresso
+    const mensagem = obterMensagemDoAudio(audio);
 
-    ).length;
+    if (!mensagem) return;
 
-    if (total === 0) {
+    const id = mensagem.dataset.lessonId;
 
-        return 0;
+    if (!id) return;
 
-    }
+    progresso[id] = true;
 
-    return Math.round(
+    salvarProgresso();
 
-        (feitos / total) * 100
-
-    );
+    atualizarVisualProgresso();
 
 }
 
 
-/*==========================================================
-    MOSTRAR PROGRESSO
-==========================================================*/
+/* ==========================================================
+   21. VERIFICAR SE A MENSAGEM FOI CONCLUÍDA
+========================================================== */
+
+function mensagemConcluida(mensagem) {
+
+    if (!mensagem) return false;
+
+    const id = mensagem.dataset.lessonId;
+
+    return Boolean(id && progresso[id] === true);
+
+}
+
+
+/* ==========================================================
+   22. ATUALIZAR VISUAL DO PROGRESSO
+========================================================== */
+
+function atualizarVisualProgresso() {
+
+    document.querySelectorAll(
+        "article[data-lesson-id]"
+    ).forEach(mensagem => {
+
+        const concluida = mensagemConcluida(
+            mensagem
+        );
+
+        mensagem.classList.toggle(
+            "concluido",
+            concluida
+        );
+
+        const resumo = mensagem.querySelector(
+            ".lesson-heading"
+        );
+
+        if (resumo) {
+
+            if (concluida) {
+
+                resumo.setAttribute(
+                    "data-concluido",
+                    "true"
+                );
+
+            } else {
+
+                resumo.removeAttribute(
+                    "data-concluido"
+                );
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================================
+   23. CONTAGEM DO PROGRESSO
+========================================================== */
+
+function totalMensagens() {
+
+    return document.querySelectorAll(
+        "article[data-lesson-id]"
+    ).length;
+
+}
+
+
+function totalMensagensConcluidas() {
+
+    return Object.keys(progresso).filter(id => {
+
+        const mensagem = document.querySelector(
+            `[data-lesson-id="${CSS.escape(id)}"]`
+        );
+
+        return mensagem && progresso[id] === true;
+
+    }).length;
+
+}
+
+
+function porcentagemCurso() {
+
+    const total = totalMensagens();
+
+    if (total === 0) return 0;
+
+    const concluidas = totalMensagensConcluidas();
+
+    return Math.round(
+        (concluidas / total) * 100
+    );
+
+}
+
 
 function mostrarProgresso() {
 
     console.log(
-
-        "Curso:",
-
+        "Progresso do Discipulado:",
         porcentagemCurso() + "%"
+    );
 
+    console.log(
+        "Mensagens concluídas:",
+        totalMensagensConcluidas(),
+        "de",
+        totalMensagens()
     );
 
 }
 
 
-/*==========================================================
-    RESTAURAR ÁUDIO
-==========================================================*/
+/* ==========================================================
+   24. PROGRESSO POR MÓDULO
+========================================================== */
 
-window.addEventListener(
+function progressoModulo(modulo) {
 
-    "load",
+    if (!modulo) return 0;
 
-    () => {
+    const mensagens = modulo.querySelectorAll(
+        "article[data-lesson-id]"
+    );
 
-        atualizarVisual();
+    if (mensagens.length === 0) return 0;
 
-        mostrarProgresso();
+    let concluidas = 0;
 
-    }
+    mensagens.forEach(mensagem => {
 
-);
+        if (mensagemConcluida(mensagem)) {
+
+            concluidas++;
+
+        }
+
+    });
+
+    return Math.round(
+        (concluidas / mensagens.length) * 100
+    );
+
+}
 
 
-/*==========================================================
-    BOTÃO CONTINUAR
-==========================================================*/
+/* ==========================================================
+   25. BOTÃO CONTINUAR
+========================================================== */
 
 const botaoContinuar = document.getElementById(
-
     "continuar"
-
 );
-
 
 if (botaoContinuar) {
 
-    botaoContinuar.addEventListener(
+    botaoContinuar.addEventListener("click", () => {
 
-        "click",
+        if (audios.length === 0) return;
 
-        () => {
+        tocarAudio(indiceAtual);
 
-            tocarAudio(
-
-                indiceAtual
-
-            );
-
-        }
-
-    );
+    });
 
 }
 
 
-/*==========================================================
-    BOTÃO REINICIAR
-==========================================================*/
-
-const botaoReiniciar = document.getElementById(
-
-    "reiniciar"
-
-);
-
-
-if (botaoReiniciar) {
-
-    botaoReiniciar.addEventListener(
-
-        "click",
-
-        () => {
-
-            if (
-
-                confirm(
-
-                    "Deseja apagar todo o progresso?"
-
-                )
-
-            ) {
-
-                localStorage.clear();
-
-                location.reload();
-
-            }
-
-        }
-
-    );
-
-}
-
-
-/*==========================================================
-    ROLAR PARA O ÁUDIO ATUAL
-==========================================================*/
+/* ==========================================================
+   26. ROLAR ATÉ O ÁUDIO ATUAL
+========================================================== */
 
 function rolarAtual() {
 
-    if (
+    const audio = audios[indiceAtual];
 
-        !audios[indiceAtual]
+    if (!audio) return;
 
-    ) {
+    prepararMensagemDoAudio(audio);
 
-        return;
-
-    }
-
-    audios[indiceAtual].scrollIntoView({
+    audio.scrollIntoView({
 
         behavior: "smooth",
 
@@ -633,165 +935,68 @@ function rolarAtual() {
 }
 
 
-/*==========================================================
-    AO INICIAR PLAY
-==========================================================*/
+/* ==========================================================
+   27. BOTÃO REINICIAR
+========================================================== */
 
-audios.forEach((audio) => {
-
-    audio.addEventListener(
-
-        "play",
-
-        () => {
-
-            rolarAtual();
-
-        }
-
-    );
-
-});
-
-
-/*==========================================================
-    PARTE 3
-==========================================================*/
-
-
-"use strict";
-
-
-/*==========================================================
-    INSTALAÇÃO DO PWA
-==========================================================*/
-
-let eventoInstalacao = null;
-
-const botaoInstalar = document.getElementById(
-
-    "instalarApp"
-
+const botaoReiniciar = document.getElementById(
+    "reiniciar"
 );
 
+if (botaoReiniciar) {
 
-window.addEventListener(
+    botaoReiniciar.addEventListener("click", () => {
 
-    "beforeinstallprompt",
+        const confirmar = confirm(
+            "Deseja apagar o progresso do Discipulado Cristão?"
+        );
 
-    (event) => {
+        if (!confirmar) return;
 
-        event.preventDefault();
+        pararTodosAudios();
 
-        eventoInstalacao = event;
+        /*
+           Remove somente os dados deste aplicativo.
+           Não apaga outros dados do navegador.
+        */
 
-        if (botaoInstalar) {
+        removerStorage(CHAVES.audioAtual);
 
-            botaoInstalar.style.display = "inline-block";
+        removerStorage(CHAVES.progresso);
 
-        }
+        removerStorage(CHAVES.moduloAberto);
 
-    }
+        removerStorage(CHAVES.mensagensAbertas);
 
-);
+        removerStorage(CHAVES.velocidade);
 
+        audios.forEach((audio, indice) => {
 
-if (botaoInstalar) {
+            removerStorage("tempo-" + indice);
 
-    botaoInstalar.addEventListener(
+        });
 
-        "click",
+        location.reload();
 
-        async () => {
-
-            if (!eventoInstalacao) {
-
-                return;
-
-            }
-
-            eventoInstalacao.prompt();
-
-            await eventoInstalacao.userChoice;
-
-            eventoInstalacao = null;
-
-            botaoInstalar.style.display = "none";
-
-        }
-
-    );
+    });
 
 }
 
 
-/*==========================================================
-    APP INSTALADO
-==========================================================*/
-
-window.addEventListener(
-
-    "appinstalled",
-
-    () => {
-
-        console.log(
-
-            "Aplicativo instalado."
-
-        );
-
-    }
-
-);
-
-
-/*==========================================================
-    STATUS DA INTERNET
-==========================================================*/
-
-window.addEventListener(
-
-    "online",
-
-    () => {
-
-        console.log(
-
-            "Conectado."
-
-        );
-
-    }
-
-);
-
-
-window.addEventListener(
-
-    "offline",
-
-    () => {
-
-        console.log(
-
-            "Modo Offline."
-
-        );
-
-    }
-
-);
-
-
-/*==========================================================
-    VELOCIDADE DOS ÁUDIOS
-==========================================================*/
-
-let velocidade = 1;
-
+/* ==========================================================
+   28. VELOCIDADE DOS ÁUDIOS
+========================================================== */
 
 function alterarVelocidade(valor) {
+
+    const permitidas = [
+        1,
+        1.25,
+        1.5,
+        2
+    ];
+
+    if (!permitidas.includes(valor)) return;
 
     velocidade = valor;
 
@@ -801,221 +1006,258 @@ function alterarVelocidade(valor) {
 
     });
 
+    gravarStorage(
+        CHAVES.velocidade,
+        String(velocidade)
+    );
+
+    console.log(
+        "Velocidade do áudio:",
+        velocidade + "x"
+    );
+
 }
 
 
-/*==========================================================
-    TECLAS DE VELOCIDADE
-==========================================================*/
+/* ==========================================================
+   29. TECLAS DE ATALHO
+========================================================== */
 
-document.addEventListener(
+document.addEventListener("keydown", event => {
 
-    "keydown",
+    const elemento = event.target;
 
-    event => {
+    const digitando =
+        elemento.matches("input, textarea, select") ||
+        elemento.isContentEditable;
 
-        switch (event.key) {
+    if (digitando) return;
 
-            case "1":
+    /*
+       Não interfere nos controles nativos do player.
+    */
 
-                alterarVelocidade(1);
+    if (elemento.closest("audio")) return;
 
-                break;
-
-            case "2":
-
-                alterarVelocidade(1.25);
-
-                break;
-
-            case "3":
-
-                alterarVelocidade(1.5);
-
-                break;
-
-            case "4":
-
-                alterarVelocidade(2);
-
-                break;
-
-        }
-
+    if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
     }
 
-);
+    switch (event.key) {
 
+        case "ArrowRight":
 
-/*==========================================================
-    SALVAR TEMPO DO ÁUDIO
-==========================================================*/
+            event.preventDefault();
 
-audios.forEach((audio, indice) => {
+            proximoAudio();
 
-    audio.addEventListener(
+            break;
 
-        "timeupdate",
+        case "ArrowLeft":
 
-        () => {
+            event.preventDefault();
 
-            localStorage.setItem(
+            audioAnterior();
 
-                "tempo-" + indice,
+            break;
 
-                audio.currentTime
+        case "1":
 
-            );
+            alterarVelocidade(1);
 
-        }
+            break;
 
-    );
+        case "2":
+
+            alterarVelocidade(1.25);
+
+            break;
+
+        case "3":
+
+            alterarVelocidade(1.5);
+
+            break;
+
+        case "4":
+
+            alterarVelocidade(2);
+
+            break;
+
+    }
 
 });
 
 
-/*==========================================================
-    RESTAURAR TEMPO
-==========================================================*/
+/* ==========================================================
+   30. SALVAR TEMPO DO ÁUDIO
+========================================================== */
 
 audios.forEach((audio, indice) => {
 
-    const tempo = localStorage.getItem(
+    audio.addEventListener("timeupdate", () => {
 
-        "tempo-" + indice
+        if (!Number.isFinite(audio.currentTime)) return;
 
-    );
+        gravarStorage(
+            "tempo-" + indice,
+            String(audio.currentTime)
+        );
 
-    if (tempo) {
+    });
 
-        audio.currentTime = Number(
+});
 
-            tempo
 
+/* ==========================================================
+   31. RESTAURAR TEMPO DO ÁUDIO
+========================================================== */
+
+audios.forEach((audio, indice) => {
+
+    audio.addEventListener("loadedmetadata", () => {
+
+        const salvo = lerStorage(
+            "tempo-" + indice
+        );
+
+        if (salvo === null) return;
+
+        const tempo = Number(salvo);
+
+        if (
+            Number.isFinite(tempo) &&
+            tempo > 0 &&
+            Number.isFinite(audio.duration) &&
+            tempo < audio.duration
+        ) {
+
+            audio.currentTime = tempo;
+
+        }
+
+    }, { once: true });
+
+});
+
+
+/* ==========================================================
+   32. LIMPAR TEMPO QUANDO O ÁUDIO TERMINAR
+========================================================== */
+
+audios.forEach((audio, indice) => {
+
+    audio.addEventListener("ended", () => {
+
+        removerStorage("tempo-" + indice);
+
+    });
+
+});
+
+
+/* ==========================================================
+   33. MEDIA SESSION
+========================================================== */
+
+function configurarMediaSession() {
+
+    if (!("mediaSession" in navigator)) return;
+
+    try {
+
+        navigator.mediaSession.setActionHandler(
+            "play",
+            () => {
+
+                tocarAudio(indiceAtual);
+
+            }
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "pause",
+            () => {
+
+                if (audios[indiceAtual]) {
+
+                    audios[indiceAtual].pause();
+
+                }
+
+            }
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "nexttrack",
+            () => {
+
+                proximoAudio();
+
+            }
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "previoustrack",
+            () => {
+
+                audioAnterior();
+
+            }
+        );
+
+    } catch (erro) {
+
+        console.warn(
+            "Algumas funções do Media Session não estão disponíveis.",
+            erro
         );
 
     }
 
-});
-
-
-/*==========================================================
-    MEDIA SESSION
-==========================================================*/
-
-if ("mediaSession" in navigator) {
-
-    navigator.mediaSession.setActionHandler(
-
-        "play",
-
-        () => {
-
-            tocarAudio(
-
-                indiceAtual
-
-            );
-
-        }
-
-    );
-
-
-
-    navigator.mediaSession.setActionHandler(
-
-        "pause",
-
-        () => {
-
-            audios[indiceAtual].pause();
-
-        }
-
-    );
-
-
-
-    navigator.mediaSession.setActionHandler(
-
-        "nexttrack",
-
-        () => {
-
-            proximoAudio();
-
-        }
-
-    );
-
-
-
-    navigator.mediaSession.setActionHandler(
-
-        "previoustrack",
-
-        () => {
-
-            audioAnterior();
-
-        }
-
-    );
-
 }
 
 
-/*==========================================================
-    ROLAGEM AUTOMÁTICA
-==========================================================*/
+function atualizarMediaSession(audio) {
 
-audios.forEach(audio => {
+    if (!("mediaSession" in navigator)) return;
 
-    audio.addEventListener(
+    const mensagem = obterMensagemDoAudio(audio);
 
-        "play",
+    const titulo = mensagem
+        ?.querySelector(".licao-texto")
+        ?.textContent
+        ?.trim();
 
-        () => {
+    const modulo = mensagem?.closest(".curso.series");
 
-            audio.scrollIntoView({
+    const nomeModulo = modulo
+        ?.querySelector(".curso-btn")
+        ?.textContent
+        ?.trim();
 
-                behavior: "smooth",
+    try {
 
-                block: "center"
+        if ("MediaMetadata" in window) {
+
+            navigator.mediaSession.metadata = new MediaMetadata({
+
+                title: titulo || "Discipulado Cristão",
+
+                artist: "Ministério Atalaia",
+
+                album: nomeModulo || "Formação Cristã"
 
             });
 
         }
 
-    );
+    } catch (erro) {
 
-});
-
-
-/*==========================================================
-    ÚLTIMO ÁUDIO
-==========================================================*/
-
-function ultimoAudio() {
-
-    return indiceAtual === audios.length - 1;
-
-}
-
-
-/*==========================================================
-    CURSO CONCLUÍDO
-==========================================================*/
-
-function cursoConcluido() {
-
-    if (ultimoAudio()) {
-
-        console.log(
-
-            "Parabéns! Curso concluído."
-
+        console.warn(
+            "Não foi possível atualizar os dados da mídia.",
+            erro
         );
 
     }
@@ -1023,177 +1265,231 @@ function cursoConcluido() {
 }
 
 
-/*==========================================================
-    FINAL DO CURSO
-==========================================================*/
+/* ==========================================================
+   34. INSTALAÇÃO DO PWA
+========================================================== */
 
-audios.forEach(audio => {
-
-    audio.addEventListener(
-
-        "ended",
-
-        () => {
-
-            cursoConcluido();
-
-        }
-
-    );
-
-});
-
-
-/*==========================================================
-    PRELOAD DOS ÁUDIOS
-==========================================================*/
-
-audios.forEach(audio => {
-
-    audio.preload = "metadata";
-
-});
-
-
-/*==========================================================
-    DESABILITA MENU DE CONTEXTO NAS IMAGENS
-==========================================================*/
-
-document.querySelectorAll(
-
-    ".subtopico img"
-
-).forEach(img => {
-
-    img.addEventListener(
-
-        "contextmenu",
-
-        event => {
-
-            event.preventDefault();
-
-        }
-
-    );
-
-});
-
-
-/*==========================================================
-    MENSAGEM DE BOAS-VINDAS
-==========================================================*/
-
-window.addEventListener(
-
-    "load",
-
-    () => {
-
-        console.log(
-
-            "Bem-vindo ao Discipulado Cristão."
-
-        );
-
-    }
-
+const botaoInstalar = document.getElementById(
+    "instalarApp"
 );
 
 
-/*==========================================================
-    FIM DO ARQUIVO
-==========================================================*/
+window.addEventListener("beforeinstallprompt", event => {
 
-/*==========================================================
-    ACORDEON DAS LIÇÕES
-==========================================================*/
+    event.preventDefault();
 
-const botoes = document.querySelectorAll(".licao-btn");
+    eventoInstalacao = event;
 
-/* Fechar todas */
+    if (botaoInstalar) {
 
-function fecharTodos() {
+        botaoInstalar.style.display = "inline-flex";
 
-    document.querySelectorAll(".licao").forEach(licao => {
+    }
 
-        licao.querySelectorAll(".subtopico").forEach(sub => {
+});
 
-            sub.style.display = "none";
+
+if (botaoInstalar) {
+
+    botaoInstalar.addEventListener("click", async () => {
+
+        if (!eventoInstalacao) return;
+
+        eventoInstalacao.prompt();
+
+        try {
+
+            await eventoInstalacao.userChoice;
+
+        } catch (erro) {
+
+            console.warn(
+                "Não foi possível concluir a instalação.",
+                erro
+            );
+
+        }
+
+        eventoInstalacao = null;
+
+        botaoInstalar.style.display = "none";
+
+    });
+
+}
+
+
+/* ==========================================================
+   35. APLICATIVO INSTALADO
+========================================================== */
+
+window.addEventListener("appinstalled", () => {
+
+    eventoInstalacao = null;
+
+    if (botaoInstalar) {
+
+        botaoInstalar.style.display = "none";
+
+    }
+
+    console.log(
+        "Discipulado Cristão instalado."
+    );
+
+});
+
+
+/* ==========================================================
+   36. STATUS DA INTERNET
+========================================================== */
+
+window.addEventListener("online", () => {
+
+    console.log(
+        "Conexão com a internet restabelecida."
+    );
+
+});
+
+
+window.addEventListener("offline", () => {
+
+    console.log(
+        "Você está sem conexão com a internet."
+    );
+
+});
+
+
+/* ==========================================================
+   37. ROLAGEM SUAVE DOS LINKS INTERNOS
+========================================================== */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        const href = link.getAttribute("href");
+
+        if (!href || href === "#") return;
+
+        let destino;
+
+        try {
+
+            destino = document.querySelector(href);
+
+        } catch (erro) {
+
+            return;
+
+        }
+
+        if (!destino) return;
+
+        event.preventDefault();
+
+        destino.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
 
         });
 
     });
 
-    botoes.forEach(botao => {
+});
 
-        botao.classList.remove("ativa");
 
-    });
+/* ==========================================================
+   38. FINALIZAÇÃO DO CURSO
+========================================================== */
 
-}
+function finalizarCurso() {
 
-/* Abrir uma lição */
+    pararTodosAudios();
 
-function abrirLicao(indice) {
+    console.log(
+        "Parabéns! Você chegou ao final dos áudios do Discipulado Cristão."
+    );
 
-    fecharTodos();
-
-    const botao = botoes[indice];
-
-    if (!botao) return;
-
-    const secao = botao.closest(".licao");
-
-    secao.querySelectorAll(".subtopico").forEach(sub => {
-
-        sub.style.display = "block";
-
-    });
-
-    botao.classList.add("ativa");
+    mostrarProgresso();
 
 }
 
-/* Restaurar última lição */
 
-const ultimaLicao = localStorage.getItem("licaoAberta");
+/* ==========================================================
+   39. RESTAURAR ESTADO VISUAL
+========================================================== */
 
-if (ultimaLicao !== null) {
+function restaurarEstado() {
 
-    abrirLicao(Number(ultimaLicao));
+    restaurarModulo();
+
+    restaurarMensagensAbertas();
+
+    atualizarVisualProgresso();
+
+    mostrarProgresso();
+
+}
+
+
+/* ==========================================================
+   40. INICIALIZAÇÃO
+========================================================== */
+
+function iniciarAplicacao() {
+
+    carregarProgresso();
+
+    carregarIndiceAudio();
+
+    carregarVelocidade();
+
+    configurarMediaSession();
+
+    restaurarEstado();
+
+    console.log(
+        "Discipulado Cristão — Ministério Atalaia"
+    );
+
+    console.log(
+        "Áudios disponíveis:",
+        audios.length
+    );
+
+    console.log(
+        "Mensagens disponíveis:",
+        totalMensagens()
+    );
+
+}
+
+
+/* ==========================================================
+   EXECUTAR
+========================================================== */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        iniciarAplicacao,
+        { once: true }
+    );
 
 } else {
 
-    abrirLicao(0);
+    iniciarAplicacao();
 
 }
 
-/* Clique */
 
-botoes.forEach((botao, indice) => {
-
-    botao.addEventListener("click", () => {
-
-        const aberta = botao.classList.contains("ativa");
-
-        fecharTodos();
-
-        if (!aberta) {
-
-            abrirLicao(indice);
-
-            localStorage.setItem(
-                "licaoAberta",
-                indice
-            );
-
-        } else {
-
-            localStorage.removeItem("licaoAberta");
-
-        }
-
-    });
-
-});
+/* ==========================================================
+   FIM DO ARQUIVO app.js
+   MINISTÉRIO ATALAIA
+========================================================== */
