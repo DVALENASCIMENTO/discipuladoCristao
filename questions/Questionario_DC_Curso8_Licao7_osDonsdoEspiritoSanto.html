@@ -1,0 +1,1562 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+
+<title>Avaliação — Os Dons do Espírito Santo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294b70;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --papel-escuro: #e9e0d0;
+    --texto: #302d28;
+    --texto-suave: #70695e;
+    --branco: #ffffff;
+    --verde: #286644;
+    --vermelho: #9b3535;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #29415c 0%, #10243d 58%, #091827 100%);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.topo {
+    text-align: center;
+    padding: 30px 15px 20px;
+    color: var(--dourado-claro);
+}
+
+.marca {
+    color: var(--dourado);
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.topo h1 {
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: normal;
+    margin: 12px 0 7px;
+}
+
+.topo p {
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+    color: #d6dce4;
+    margin: 0;
+}
+
+.container {
+    width: min(900px, 94vw);
+    margin: 15px auto 50px;
+}
+
+.painel {
+    background: var(--papel);
+    border: 1px solid rgba(229,212,174,.65);
+    box-shadow: 0 18px 55px rgba(0,0,0,.35);
+    padding: clamp(20px, 4vw, 42px);
+}
+
+.identificacao {
+    border-bottom: 1px solid var(--dourado);
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+}
+
+.identificacao h2 {
+    color: var(--azul);
+    font-weight: normal;
+    font-size: 1.55rem;
+    margin: 0 0 10px;
+}
+
+.identificacao p {
+    color: var(--texto-suave);
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+.campo-label {
+    display: block;
+    color: var(--azul);
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.campo-nome {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #b9ad98;
+    background: #fffdf8;
+    color: var(--texto);
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.campo-nome:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(185,154,92,.17);
+}
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.info {
+    background: var(--azul);
+    color: var(--papel);
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.info strong {
+    display: block;
+    color: var(--dourado-claro);
+    font-size: 1.25rem;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.info span {
+    font-family: Arial, sans-serif;
+    font-size: .7rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.progresso-area {
+    margin: 22px 0 30px;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+}
+
+.progresso {
+    height: 6px;
+    background: #d9d0c1;
+    overflow: hidden;
+}
+
+.progresso-barra {
+    height: 100%;
+    width: 0;
+    background: var(--dourado);
+    transition: width .2s;
+}
+
+.questao {
+    border-bottom: 1px solid rgba(185,154,92,.4);
+    padding: 23px 0;
+}
+
+.questao:first-child {
+    padding-top: 0;
+}
+
+.questao-titulo {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.numero {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--azul);
+    color: var(--dourado-claro);
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+}
+
+.enunciado {
+    color: var(--azul);
+    font-size: 1.03rem;
+    line-height: 1.55;
+    font-weight: bold;
+    padding-top: 4px;
+}
+
+.alternativas {
+    display: grid;
+    gap: 9px;
+    padding-left: 47px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid #ded5c6;
+    cursor: pointer;
+    transition: .18s;
+    line-height: 1.5;
+    font-size: .93rem;
+}
+
+.alternativa:hover {
+    border-color: var(--dourado);
+    background: #fffdf8;
+}
+
+.alternativa input {
+    margin-top: 4px;
+    accent-color: var(--azul);
+    flex: 0 0 auto;
+}
+
+.alternativa.selecionada {
+    background: rgba(185,154,92,.15);
+    border-color: var(--dourado);
+}
+
+.alternativa.correta {
+    border-color: var(--verde);
+    background: rgba(40,102,68,.10);
+}
+
+.alternativa.incorreta {
+    border-color: var(--vermelho);
+    background: rgba(155,53,53,.09);
+}
+
+.feedback-questao {
+    display: none;
+    margin: 12px 0 0 47px;
+    padding: 10px 13px;
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.feedback-questao.mostrar {
+    display: block;
+}
+
+.feedback-questao.certo {
+    color: var(--verde);
+    background: rgba(40,102,68,.08);
+}
+
+.feedback-questao.errado {
+    color: var(--vermelho);
+    background: rgba(155,53,53,.08);
+}
+
+.acoes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.botao {
+    border: 1px solid var(--dourado);
+    background: var(--azul);
+    color: var(--papel);
+    padding: 14px 23px;
+    cursor: pointer;
+    transition: .2s;
+    font-family: Arial, sans-serif;
+    font-size: .88rem;
+}
+
+.botao:hover {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.botao-secundario {
+    background: transparent;
+    color: var(--azul);
+}
+
+.botao:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.mensagem {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid var(--dourado);
+    background: rgba(185,154,92,.10);
+}
+
+.mensagem.mostrar {
+    display: block;
+}
+
+.mensagem h2 {
+    color: var(--azul);
+    font-weight: normal;
+    font-size: 1.6rem;
+    margin: 0 0 12px;
+}
+
+.resultado-numero {
+    color: var(--azul);
+    font-size: 2.8rem;
+    margin: 10px 0;
+}
+
+.mensagem p {
+    line-height: 1.7;
+}
+
+.status-aprovado {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+.status-reprovado {
+    color: var(--vermelho);
+    font-weight: bold;
+}
+
+.certificado {
+    display: none;
+    margin-top: 35px;
+}
+
+.certificado.mostrar {
+    display: block;
+}
+
+.certificado-folha {
+    position: relative;
+    background: var(--papel);
+    border: 9px double var(--dourado);
+    outline: 1px solid var(--dourado-claro);
+    outline-offset: -17px;
+    padding: 48px 35px;
+    text-align: center;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.certificado-marca {
+    color: var(--dourado);
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.certificado-folha h2 {
+    color: var(--azul);
+    font-weight: normal;
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+    margin: 20px 0 10px;
+}
+
+.linha-dourada {
+    width: 90px;
+    height: 2px;
+    background: var(--dourado);
+    margin: 15px auto;
+}
+
+.certificado-texto {
+    max-width: 600px;
+    margin: 15px auto;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--texto);
+}
+
+.nome-certificado {
+    color: var(--azul);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    border-bottom: 1px solid var(--dourado);
+    padding: 7px 15px;
+    display: inline-block;
+    margin: 10px auto;
+}
+
+.certificado-dados {
+    color: var(--azul-medio);
+    line-height: 1.9;
+    font-size: .92rem;
+    margin-top: 12px;
+}
+
+.certificado-assinatura {
+    margin-top: 45px;
+    color: var(--azul);
+    font-size: .9rem;
+}
+
+.certificado-assinatura strong {
+    display: block;
+    border-top: 1px solid var(--dourado);
+    width: 230px;
+    margin: 8px auto;
+    padding-top: 9px;
+}
+
+.certificado-rodape {
+    margin-top: 25px;
+    font-family: Arial, sans-serif;
+    font-size: .65rem;
+    letter-spacing: .12em;
+    color: var(--texto-suave);
+}
+
+.rodape-site {
+    text-align: center;
+    color: #d6dce4;
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    padding: 20px;
+    letter-spacing: .08em;
+}
+
+/* IMPRESSÃO DO CERTIFICADO */
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .topo,
+    #areaAvaliacao,
+    .rodape-site,
+    .acoes-impressao {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .certificado {
+        display: block !important;
+        margin: 0;
+    }
+
+    .certificado-folha {
+        min-height: 175mm;
+        border: 9px double var(--dourado);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+@media (max-width: 600px) {
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .alternativas {
+        padding-left: 0;
+    }
+
+    .feedback-questao {
+        margin-left: 0;
+    }
+
+    .questao-titulo {
+        gap: 9px;
+    }
+
+    .painel {
+        padding: 20px 15px;
+    }
+
+    .certificado-folha {
+        padding: 38px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="marca">Ministério Atalaia</div>
+    <h1>Avaliação Bíblica</h1>
+    <p>Discipulado Cristão • Curso 8 • O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="container">
+
+<section class="painel" id="areaAvaliacao">
+
+    <div class="identificacao">
+        <h2>Lição 7 — Os Dons do Espírito Santo</h2>
+
+        <p>
+            Esta avaliação tem como objetivo verificar a compreensão
+            dos fundamentos bíblicos sobre os dons do Espírito Santo,
+            sua finalidade, diversidade e exercício na Igreja.
+        </p>
+
+        <label class="campo-label" for="nomeAluno">
+            Nome completo do aluno:
+        </label>
+
+        <input
+            type="text"
+            id="nomeAluno"
+            class="campo-nome"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            maxlength="100"
+            required
+        >
+    </div>
+
+    <div class="informacoes">
+        <div class="info">
+            <strong>40</strong>
+            <span>Questões</span>
+        </div>
+
+        <div class="info">
+            <strong>100%</strong>
+            <span>Valor total</span>
+        </div>
+
+        <div class="info">
+            <strong>Acima de 70%</strong>
+            <span>Para aprovação</span>
+        </div>
+    </div>
+
+    <div class="progresso-area">
+        <div class="progresso-texto">
+            <span>Progresso da avaliação</span>
+            <span id="contadorRespondidas">0 de 40 respondidas</span>
+        </div>
+
+        <div class="progresso">
+            <div class="progresso-barra" id="progressoBarra"></div>
+        </div>
+    </div>
+
+    <div id="listaQuestoes"></div>
+
+    <div class="acoes">
+        <button class="botao" id="finalizar" type="button">
+            Finalizar avaliação
+        </button>
+
+        <button class="botao botao-secundario" id="limpar" type="button">
+            Reiniciar
+        </button>
+    </div>
+
+    <div class="mensagem" id="resultado">
+        <h2 id="tituloResultado">Resultado</h2>
+        <div class="resultado-numero" id="notaResultado">0%</div>
+        <p id="detalhesResultado"></p>
+        <p id="statusResultado"></p>
+    </div>
+
+</section>
+
+<!-- CERTIFICADO -->
+
+<section class="certificado" id="areaCertificado">
+
+    <div class="certificado-folha">
+
+        <div class="certificado-marca">Ministério Atalaia</div>
+
+        <div class="linha-dourada"></div>
+
+        <h2>Certificado de Aprovação</h2>
+
+        <p class="certificado-texto">
+            Certificamos que
+        </p>
+
+        <div class="nome-certificado" id="nomeNoCertificado">
+            Nome do aluno
+        </div>
+
+        <p class="certificado-texto">
+            concluiu com aproveitamento a avaliação bíblica da
+            <strong>Lição 7 — Os Dons do Espírito Santo</strong>,
+            integrante do curso
+            <strong>O Espírito Santo na Vida do Discípulo</strong>,
+            demonstrando aproveitamento superior a 70% nas questões
+            propostas.
+        </p>
+
+        <div class="certificado-dados">
+            <strong>Resultado:</strong>
+            <span id="notaCertificado">0%</span>
+            <br>
+
+            <strong>Acertos:</strong>
+            <span id="acertosCertificado">0 de 40</span>
+            <br>
+
+            <strong>Data de emissão:</strong>
+            <span id="dataCertificado"></span>
+        </div>
+
+        <div class="certificado-assinatura">
+            <strong>Ministério Atalaia</strong>
+            Formação Bíblica e Discipulado Cristão
+        </div>
+
+        <div class="certificado-rodape">
+            DISCIPULADO CRISTÃO • CURSO 8 • LIÇÃO 7
+        </div>
+
+    </div>
+
+    <div class="acoes acoes-impressao">
+        <button class="botao" type="button" onclick="imprimirCertificado()">
+            Imprimir / Salvar certificado em PDF
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="rodape-site">
+    MINISTÉRIO ATALAIA • DISCIPULADO CRISTÃO
+</footer>
+
+<script>
+
+/* =====================================================
+   BANCO DE QUESTÕES — 40 QUESTÕES
+   ===================================================== */
+
+const questoes = [
+
+{
+    pergunta: "Segundo 1 Coríntios 12:7, qual é a finalidade da manifestação do Espírito?",
+    opcoes: [
+        "Promover o reconhecimento pessoal de quem possui o dom.",
+        "Conceder autoridade superior a determinados cristãos.",
+        "Visar ao bem comum e à edificação da comunidade.",
+        "Estabelecer uma competição entre os membros da Igreja."
+    ],
+    correta: 2,
+    explicacao: "A manifestação do Espírito é concedida visando ao bem comum."
+},
+
+{
+    pergunta: "A palavra grega frequentemente associada aos dons espirituais é:",
+    opcoes: [
+        "Charismata.",
+        "Logos.",
+        "Basileia.",
+        "Agape."
+    ],
+    correta: 0,
+    explicacao: "Charismata está relacionada aos dons concedidos pela graça."
+},
+
+{
+    pergunta: "De acordo com 1 Coríntios 12:4–6, o que existe em meio à diversidade de dons, ministérios e operações?",
+    opcoes: [
+        "Diferentes deuses para cada manifestação.",
+        "Um mesmo Espírito, um mesmo Senhor e um mesmo Deus em atuação.",
+        "Uma hierarquia obrigatória entre os cristãos.",
+        "Uma única função para todos os membros."
+    ],
+    correta: 1,
+    explicacao: "Paulo destaca a diversidade de manifestações e a unidade de sua origem divina."
+},
+
+{
+    pergunta: "O que significa compreender os dons como manifestações da graça de Deus?",
+    opcoes: [
+        "Que são conquistas obtidas por mérito humano.",
+        "Que devem ser usados para obter prestígio.",
+        "Que pertencem exclusivamente aos líderes.",
+        "Que são concedidos por Deus e devem ser administrados com fidelidade."
+    ],
+    correta: 3,
+    explicacao: "Os dons são recebidos pela graça e devem ser usados para servir."
+},
+
+{
+    pergunta: "Em 1 Pedro 4:10, como cada cristão deve utilizar o dom recebido?",
+    opcoes: [
+        "Como bom administrador da multiforme graça de Deus, servindo aos outros.",
+        "Somente em benefício próprio.",
+        "Para conquistar posição de destaque.",
+        "Sem prestar contas à comunidade."
+    ],
+    correta: 0,
+    explicacao: "Pedro apresenta o cristão como administrador da graça recebida."
+},
+
+{
+    pergunta: "Qual era um dos problemas enfrentados pela Igreja de Corinto?",
+    opcoes: [
+        "A ausência total de manifestações espirituais.",
+        "A inexistência de qualquer atividade comunitária.",
+        "Divisões, conflitos e dificuldades no relacionamento entre os irmãos.",
+        "A falta de conhecimento sobre a existência de Jesus."
+    ],
+    correta: 2,
+    explicacao: "A carta aos Coríntios trata de divisões e problemas que precisavam ser corrigidos."
+},
+
+{
+    pergunta: "Em 1 Coríntios 12:12–27, Paulo compara a Igreja a:",
+    opcoes: [
+        "Um exército sem organização.",
+        "Um corpo com muitos membros e diferentes funções.",
+        "Uma construção sem fundamento.",
+        "Uma sociedade dividida em classes superiores e inferiores."
+    ],
+    correta: 1,
+    explicacao: "A imagem do corpo demonstra unidade na diversidade."
+},
+
+{
+    pergunta: "Qual deve ser a atitude de um cristão em relação aos dons dos outros membros?",
+    opcoes: [
+        "Desprezar aqueles que exercem funções diferentes.",
+        "Competir para demonstrar maior capacidade.",
+        "Buscar reconhecimento acima dos demais.",
+        "Reconhecer a importância dos outros e cooperar para a edificação."
+    ],
+    correta: 3,
+    explicacao: "Todos os membros são importantes e devem cooperar."
+},
+
+{
+    pergunta: "Qual das alternativas apresenta uma lista de dons mencionados em 1 Coríntios 12:8–10?",
+    opcoes: [
+        "Palavra de sabedoria, palavra de conhecimento e fé.",
+        "Riqueza, autoridade política e fama.",
+        "Prosperidade, influência e prestígio.",
+        "Administração financeira, música e arquitetura."
+    ],
+    correta: 0,
+    explicacao: "Sabedoria, conhecimento e fé aparecem entre as manifestações mencionadas por Paulo."
+},
+
+{
+    pergunta: "O que a Bíblia ensina sobre a distribuição dos dons em 1 Coríntios 12:11?",
+    opcoes: [
+        "Todos recebem necessariamente o mesmo dom.",
+        "Os dons são distribuídos conforme a vontade do Espírito.",
+        "Os dons são escolhidos exclusivamente pelos líderes.",
+        "Os dons são conquistados por competição."
+    ],
+    correta: 1,
+    explicacao: "O Espírito distribui as manifestações individualmente conforme sua vontade."
+},
+
+{
+    pergunta: "Segundo Tiago 1:5, o que deve fazer aquele que necessita de sabedoria?",
+    opcoes: [
+        "Buscar reconhecimento público.",
+        "Confiar exclusivamente em sua própria inteligência.",
+        "Pedir sabedoria a Deus.",
+        "Desistir de procurar orientação."
+    ],
+    correta: 2,
+    explicacao: "Tiago orienta que se peça sabedoria a Deus."
+},
+
+{
+    pergunta: "A palavra de sabedoria deve ser compreendida como:",
+    opcoes: [
+        "Uma capacidade de manipular decisões.",
+        "Uma habilidade para impressionar pessoas.",
+        "Uma autorização para agir sem orientação bíblica.",
+        "Uma manifestação de sabedoria concedida pelo Espírito para determinada necessidade."
+    ],
+    correta: 3,
+    explicacao: "É uma manifestação de sabedoria que deve servir à verdade e à edificação."
+},
+
+{
+    pergunta: "Qual é uma orientação importante sobre a palavra de conhecimento?",
+    opcoes: [
+        "O conhecimento deve servir à edificação, e não à exibição pessoal.",
+        "O conhecimento torna alguém superior aos demais.",
+        "O conhecimento dispensa o estudo bíblico.",
+        "O conhecimento deve ser usado para controlar pessoas."
+    ],
+    correta: 0,
+    explicacao: "Toda manifestação deve servir ao próximo e à glória de Deus."
+},
+
+{
+    pergunta: "Como a fé mencionada entre os dons deve ser compreendida?",
+    opcoes: [
+        "Como pensamento positivo capaz de controlar Deus.",
+        "Como uma capacitação especial para confiar em Deus em determinada circunstância.",
+        "Como ausência de qualquer dificuldade na vida.",
+        "Como garantia de que todo desejo pessoal será atendido."
+    ],
+    correta: 1,
+    explicacao: "A fé é confiança em Deus, não uma tentativa de controlar sua vontade."
+},
+
+{
+    pergunta: "De acordo com Hebreus 11:1, a fé está relacionada a:",
+    opcoes: [
+        "Uma posição de autoridade na Igreja.",
+        "Uma experiência emocional passageira.",
+        "Firme confiança naquilo que se espera e convicção do que não se vê.",
+        "Uma capacidade de evitar todas as dificuldades."
+    ],
+    correta: 2,
+    explicacao: "Hebreus 11 apresenta a fé como firme confiança e convicção."
+},
+
+{
+    pergunta: "O que Atos 3:1–10 apresenta?",
+    opcoes: [
+        "A construção do templo de Jerusalém.",
+        "A conversão de Paulo.",
+        "A prisão de Pedro e João.",
+        "A cura de um homem que não podia andar."
+    ],
+    correta: 3,
+    explicacao: "Pedro anuncia a cura do homem junto à porta do templo."
+},
+
+{
+    pergunta: "Qual é a atitude adequada da Igreja diante das pessoas enfermas?",
+    opcoes: [
+        "Orar com fé, compaixão e responsabilidade.",
+        "Culpar o enfermo quando a cura não acontece.",
+        "Prometer resultados como se estivessem sob controle humano.",
+        "Desprezar todo tratamento médico."
+    ],
+    correta: 0,
+    explicacao: "A oração deve ser acompanhada de compaixão e responsabilidade."
+},
+
+{
+    pergunta: "O que Hebreus 2:3–4 menciona como testemunho de Deus?",
+    opcoes: [
+        "A riqueza dos primeiros cristãos.",
+        "Sinais, maravilhas, milagres e distribuições do Espírito Santo.",
+        "A superioridade política da Igreja.",
+        "A ausência de sofrimento entre os discípulos."
+    ],
+    correta: 1,
+    explicacao: "O texto menciona sinais, maravilhas, milagres e distribuições do Espírito."
+},
+
+{
+    pergunta: "Qual é um cuidado importante no ministério de cura?",
+    opcoes: [
+        "Cobrar valores para garantir uma manifestação.",
+        "Prometer cura a todas as pessoas.",
+        "Não explorar a dor dos enfermos nem desprezar o cuidado médico.",
+        "Impedir que os enfermos procurem profissionais de saúde."
+    ],
+    correta: 2,
+    explicacao: "O cuidado cristão rejeita exploração, falsas promessas e negligência."
+},
+
+{
+    pergunta: "Segundo 1 Coríntios 14:3, a profecia está relacionada à:",
+    opcoes: [
+        "Promoção da fama de quem profetiza.",
+        "Conquista de autoridade política.",
+        "Substituição das Escrituras.",
+        "Edificação, exortação e consolação."
+    ],
+    correta: 3,
+    explicacao: "Paulo destaca a edificação, a exortação e a consolação."
+},
+
+{
+    pergunta: "De acordo com 1 Coríntios 14:29, o que deve acontecer com as manifestações proféticas?",
+    opcoes: [
+        "Devem ser avaliadas.",
+        "Devem ser aceitas sem qualquer exame.",
+        "Devem substituir o ensino bíblico.",
+        "Devem ser utilizadas para controlar os membros."
+    ],
+    correta: 0,
+    explicacao: "Paulo ensina que as manifestações proféticas devem ser avaliadas."
+},
+
+{
+    pergunta: "Qual orientação encontramos em 1 Tessalonicenses 5:19–22?",
+    opcoes: [
+        "Aceitar qualquer mensagem religiosa.",
+        "Não desprezar as profecias, examinar todas as coisas e conservar o que é bom.",
+        "Rejeitar todas as manifestações espirituais.",
+        "Seguir apenas experiências pessoais."
+    ],
+    correta: 1,
+    explicacao: "O texto reúne abertura ao agir de Deus e responsabilidade no exame."
+},
+
+{
+    pergunta: "O que significa discernimento de espíritos?",
+    opcoes: [
+        "Julgar todas as pessoas como suspeitas.",
+        "Criar acusações sem evidências.",
+        "Avaliar a origem espiritual das manifestações.",
+        "Desprezar qualquer experiência religiosa."
+    ],
+    correta: 2,
+    explicacao: "O discernimento envolve avaliar a procedência das manifestações."
+},
+
+{
+    pergunta: "Segundo 1 João 4:1, o cristão deve:",
+    opcoes: [
+        "Acreditar em toda mensagem que ouvir.",
+        "Seguir qualquer pessoa que afirme ter autoridade espiritual.",
+        "Ignorar o conteúdo das mensagens.",
+        "Provar os espíritos para verificar se procedem de Deus."
+    ],
+    correta: 3,
+    explicacao: "João orienta a provar os espíritos."
+},
+
+{
+    pergunta: "Na comparação de Mateus 7:15–20, como uma árvore é reconhecida?",
+    opcoes: [
+        "Pelos frutos que produz.",
+        "Pelo tamanho de suas folhas.",
+        "Pela aparência externa somente.",
+        "Pela quantidade de pessoas que a observam."
+    ],
+    correta: 0,
+    explicacao: "Jesus ensina que a árvore é conhecida pelos seus frutos."
+},
+
+{
+    pergunta: "Qual é a finalidade da interpretação de línguas na reunião pública?",
+    opcoes: [
+        "Aumentar a confusão na reunião.",
+        "Tornar compreensível a manifestação para a edificação da Igreja.",
+        "Promover a pessoa que fala.",
+        "Impedir a participação dos demais membros."
+    ],
+    correta: 1,
+    explicacao: "A interpretação permite que a comunidade compreenda e seja edificada."
+},
+
+{
+    pergunta: "O que aconteceu no Pentecostes, conforme Atos 2:1–11?",
+    opcoes: [
+        "Os discípulos abandonaram a missão.",
+        "Os apóstolos foram enviados para o Egito.",
+        "Os discípulos foram cheios do Espírito Santo e falaram em outras línguas.",
+        "A Igreja deixou de anunciar o evangelho."
+    ],
+    correta: 2,
+    explicacao: "Atos 2 relata a descida do Espírito e a manifestação de línguas."
+},
+
+{
+    pergunta: "Em Atos 10:44–48, qual acontecimento é destacado?",
+    opcoes: [
+        "A prisão de Paulo.",
+        "A reconstrução de Jerusalém.",
+        "A escolha de um novo rei.",
+        "O Espírito Santo veio sobre os gentios que ouviam a mensagem."
+    ],
+    correta: 3,
+    explicacao: "O episódio mostra a atuação do Espírito também entre os gentios."
+},
+
+{
+    pergunta: "Segundo 1 Coríntios 14:40, como tudo deve ser feito na Igreja?",
+    opcoes: [
+        "Com decência e ordem.",
+        "Sem qualquer orientação.",
+        "Com competição e rivalidade.",
+        "De maneira confusa e desorganizada."
+    ],
+    correta: 0,
+    explicacao: "Paulo determina que tudo seja feito com decência e ordem."
+},
+
+{
+    pergunta: "Qual é a diferença principal entre dons espirituais e fruto do Espírito?",
+    opcoes: [
+        "São expressões exatamente iguais.",
+        "Os dons capacitam para o serviço; o fruto expressa o caráter transformado.",
+        "O fruto é destinado apenas aos líderes.",
+        "Os dons eliminam a necessidade de caráter cristão."
+    ],
+    correta: 1,
+    explicacao: "Dons e fruto possuem ênfases distintas e devem caminhar juntos."
+},
+
+{
+    pergunta: "Qual passagem apresenta o fruto do Espírito?",
+    opcoes: [
+        "Gênesis 1:1–5.",
+        "Êxodo 20:1–17.",
+        "Gálatas 5:22–23.",
+        "Mateus 1:1–17."
+    ],
+    correta: 2,
+    explicacao: "Gálatas 5:22–23 apresenta as qualidades do fruto do Espírito."
+},
+
+{
+    pergunta: "Qual das alternativas apresenta uma qualidade do fruto do Espírito?",
+    opcoes: [
+        "Orgulho.",
+        "Inveja.",
+        "Vaidade.",
+        "Domínio próprio."
+    ],
+    correta: 3,
+    explicacao: "O domínio próprio está entre as qualidades apresentadas em Gálatas 5."
+},
+
+{
+    pergunta: "O que Paulo ensina em 1 Coríntios 13?",
+    opcoes: [
+        "Sem amor, as manifestações espirituais perdem seu verdadeiro valor.",
+        "Os dons tornam o amor desnecessário.",
+        "O conhecimento é mais importante que o amor.",
+        "A manifestação pública é suficiente para demonstrar maturidade."
+    ],
+    correta: 0,
+    explicacao: "O amor é indispensável para o exercício correto dos dons."
+},
+
+{
+    pergunta: "Segundo João 13:34–35, qual marca identifica os discípulos de Jesus?",
+    opcoes: [
+        "A riqueza material.",
+        "O amor uns pelos outros.",
+        "A posição social.",
+        "A fama pública."
+    ],
+    correta: 1,
+    explicacao: "Jesus ensinou que o amor entre os discípulos seria uma marca de sua identidade."
+},
+
+{
+    pergunta: "Como o cristão deve buscar os dons espirituais?",
+    opcoes: [
+        "Com orgulho e competição.",
+        "Para receber reconhecimento pessoal.",
+        "Com amor, humildade e desejo de edificar a Igreja.",
+        "Para controlar as decisões dos outros."
+    ],
+    correta: 2,
+    explicacao: "O desejo pelos dons deve estar subordinado ao amor e à edificação."
+},
+
+{
+    pergunta: "De acordo com 1 Coríntios 14:12, o zelo pelas manifestações espirituais deve buscar:",
+    opcoes: [
+        "A fama de quem manifesta.",
+        "A superioridade sobre os demais.",
+        "A competição entre os membros.",
+        "A abundância naquilo que edifica a Igreja."
+    ],
+    correta: 3,
+    explicacao: "Paulo orienta que as manifestações contribuam para a edificação."
+},
+
+{
+    pergunta: "Qual atitude deve ser rejeitada no exercício dos dons?",
+    opcoes: [
+        "Utilizar supostas revelações para manipular e controlar pessoas.",
+        "Buscar orientação bíblica.",
+        "Servir com humildade.",
+        "Avaliar manifestações com responsabilidade."
+    ],
+    correta: 0,
+    explicacao: "Manipulação e controle não correspondem ao propósito dos dons."
+},
+
+{
+    pergunta: "Qual é a orientação de 1 Pedro 4:10–11 para quem serve?",
+    opcoes: [
+        "Servir apenas quando houver reconhecimento.",
+        "Servir com a capacidade que Deus concede, para que Ele seja glorificado.",
+        "Servir para obter autoridade sobre todos.",
+        "Servir sem considerar as necessidades do próximo."
+    ],
+    correta: 1,
+    explicacao: "O serviço deve ser realizado com a capacidade concedida por Deus."
+},
+
+{
+    pergunta: "Qual é o propósito da diversidade de funções no Corpo de Cristo?",
+    opcoes: [
+        "Separar os cristãos em grupos superiores e inferiores.",
+        "Criar competição entre ministérios.",
+        "Permitir que os membros cooperem para a edificação do corpo.",
+        "Concentrar todas as atividades em uma única pessoa."
+    ],
+    correta: 2,
+    explicacao: "A diversidade de funções permite a cooperação e o crescimento da Igreja."
+},
+
+{
+    pergunta: "O que Gálatas 1:8 ensina sobre mensagens contrárias ao evangelho?",
+    opcoes: [
+        "Devem ser aceitas quando acompanhadas de sinais.",
+        "Devem ser seguidas quando vêm de alguém famoso.",
+        "Podem substituir o ensino de Cristo.",
+        "Não devem ser aceitas, mesmo quando apresentadas com autoridade extraordinária."
+    ],
+    correta: 3,
+    explicacao: "Paulo rejeita qualquer mensagem que contradiga o evangelho."
+},
+
+{
+    pergunta: "Qual é a finalidade central dos dons do Espírito Santo, segundo o estudo?",
+    opcoes: [
+        "Glorificar a Deus e edificar o Corpo de Cristo.",
+        "Promover a fama de determinados cristãos.",
+        "Estabelecer uma hierarquia de superioridade.",
+        "Substituir o amor e o caráter cristão."
+    ],
+    correta: 0,
+    explicacao: "Os dons devem servir à edificação da Igreja e à glória de Deus."
+}
+
+];
+
+
+/* =====================================================
+   ELEMENTOS E ESTADO DA AVALIAÇÃO
+   ===================================================== */
+
+const listaQuestoes = document.getElementById("listaQuestoes");
+const nomeAluno = document.getElementById("nomeAluno");
+
+const contadorRespondidas =
+    document.getElementById("contadorRespondidas");
+
+const progressoBarra =
+    document.getElementById("progressoBarra");
+
+const resultado =
+    document.getElementById("resultado");
+
+const areaCertificado =
+    document.getElementById("areaCertificado");
+
+let finalizada = false;
+
+
+/* =====================================================
+   RENDERIZAÇÃO DAS QUESTÕES
+   ===================================================== */
+
+function renderizarQuestoes() {
+
+    listaQuestoes.innerHTML = "";
+
+    questoes.forEach((questao, indice) => {
+
+        const bloco = document.createElement("article");
+        bloco.className = "questao";
+        bloco.id = `questao-${indice}`;
+
+        const titulo = document.createElement("div");
+        titulo.className = "questao-titulo";
+
+        const numero = document.createElement("div");
+        numero.className = "numero";
+        numero.textContent = String(indice + 1).padStart(2, "0");
+
+        const enunciado = document.createElement("div");
+        enunciado.className = "enunciado";
+        enunciado.textContent = questao.pergunta;
+
+        titulo.appendChild(numero);
+        titulo.appendChild(enunciado);
+
+        const alternativas = document.createElement("div");
+        alternativas.className = "alternativas";
+
+        questao.opcoes.forEach((opcao, letra) => {
+
+            const label = document.createElement("label");
+            label.className = "alternativa";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `questao${indice}`;
+            input.value = letra;
+
+            const texto = document.createElement("span");
+            texto.textContent =
+                `${String.fromCharCode(65 + letra)}) ${opcao}`;
+
+            input.addEventListener("change", () => {
+
+                alternativas.querySelectorAll(".alternativa")
+                    .forEach(item => {
+                        item.classList.remove("selecionada");
+                    });
+
+                label.classList.add("selecionada");
+
+                atualizarProgresso();
+            });
+
+            label.appendChild(input);
+            label.appendChild(texto);
+
+            alternativas.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback-questao";
+        feedback.id = `feedback-${indice}`;
+
+        bloco.appendChild(titulo);
+        bloco.appendChild(alternativas);
+        bloco.appendChild(feedback);
+
+        listaQuestoes.appendChild(bloco);
+    });
+
+}
+
+
+/* =====================================================
+   PROGRESSO
+   ===================================================== */
+
+function atualizarProgresso() {
+
+    const respondidas =
+        document.querySelectorAll(
+            '#listaQuestoes input[type="radio"]:checked'
+        ).length;
+
+    contadorRespondidas.textContent =
+        `${respondidas} de ${questoes.length} respondidas`;
+
+    progressoBarra.style.width =
+        `${(respondidas / questoes.length) * 100}%`;
+}
+
+
+/* =====================================================
+   CORREÇÃO AUTOMÁTICA
+   ===================================================== */
+
+function finalizarAvaliacao() {
+
+    if (finalizada) {
+        return;
+    }
+
+    const nome = nomeAluno.value.trim();
+
+    if (!nome) {
+        alert("Por favor, informe o nome completo do aluno.");
+        nomeAluno.focus();
+        return;
+    }
+
+    const respondidas =
+        document.querySelectorAll(
+            '#listaQuestoes input[type="radio"]:checked'
+        ).length;
+
+    if (respondidas !== questoes.length) {
+
+        const faltam = questoes.length - respondidas;
+
+        alert(
+            `Você ainda possui ${faltam} questão(ões) sem resposta. ` +
+            "Responda todas antes de finalizar."
+        );
+
+        const primeiraSemResposta =
+            questoes.findIndex((questao, indice) => {
+                return !document.querySelector(
+                    `input[name="questao${indice}"]:checked`
+                );
+            });
+
+        if (primeiraSemResposta >= 0) {
+            document.getElementById(
+                `questao-${primeiraSemResposta}`
+            ).scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+        return;
+    }
+
+    let acertos = 0;
+
+    questoes.forEach((questao, indice) => {
+
+        const resposta = document.querySelector(
+            `input[name="questao${indice}"]:checked`
+        );
+
+        const respostaAluno = Number(resposta.value);
+
+        const bloco = document.getElementById(
+            `questao-${indice}`
+        );
+
+        const alternativas =
+            bloco.querySelectorAll(".alternativa");
+
+        const feedback = document.getElementById(
+            `feedback-${indice}`
+        );
+
+        alternativas.forEach((alternativa, letra) => {
+
+            alternativa.querySelector("input").disabled = true;
+
+            if (letra === questao.correta) {
+                alternativa.classList.add("correta");
+            }
+
+            if (
+                letra === respostaAluno &&
+                respostaAluno !== questao.correta
+            ) {
+                alternativa.classList.add("incorreta");
+            }
+        });
+
+        if (respostaAluno === questao.correta) {
+
+            acertos++;
+
+            feedback.className =
+                "feedback-questao mostrar certo";
+
+            feedback.textContent =
+                "Resposta correta! " + questao.explicacao;
+
+        } else {
+
+            feedback.className =
+                "feedback-questao mostrar errado";
+
+            feedback.textContent =
+                "Resposta incorreta. " + questao.explicacao;
+        }
+    });
+
+    const total = questoes.length;
+
+    const percentual =
+        (acertos / total) * 100;
+
+    /*
+       Critério: APROVAÇÃO SOMENTE ACIMA DE 70%.
+       28 acertos = 70% = reprovado.
+       29 acertos = 72,5% = aprovado.
+    */
+
+    const aprovado = percentual > 70;
+
+    finalizada = true;
+
+    document.querySelectorAll(
+        '#listaQuestoes input[type="radio"]'
+    ).forEach(input => {
+        input.disabled = true;
+    });
+
+    document.getElementById("finalizar").disabled = true;
+
+    document.getElementById("tituloResultado").textContent =
+        aprovado ? "Parabéns! Avaliação concluída." :
+                   "Avaliação concluída.";
+
+    document.getElementById("notaResultado").textContent =
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("detalhesResultado").textContent =
+        `${acertos} acertos de ${total} questões.`;
+
+    const status = document.getElementById("statusResultado");
+
+    if (aprovado) {
+
+        status.textContent =
+            "APROVADO — Você atingiu o aproveitamento necessário.";
+
+        status.className = "status-aprovado";
+
+        emitirCertificado(nome, acertos, percentual);
+
+    } else {
+
+        status.textContent =
+            "NÃO APROVADO — É necessário obter resultado superior a 70%.";
+
+        status.className = "status-reprovado";
+
+        areaCertificado.classList.remove("mostrar");
+    }
+
+    resultado.classList.add("mostrar");
+
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+/* =====================================================
+   EMISSÃO DO CERTIFICADO
+   ===================================================== */
+
+function emitirCertificado(nome, acertos, percentual) {
+
+    document.getElementById("nomeNoCertificado").textContent =
+        nome;
+
+    document.getElementById("notaCertificado").textContent =
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("acertosCertificado").textContent =
+        `${acertos} de ${questoes.length}`;
+
+    const hoje = new Date();
+
+    const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+
+    document.getElementById("dataCertificado").textContent =
+        dataFormatada;
+
+    areaCertificado.classList.add("mostrar");
+}
+
+
+/* =====================================================
+   IMPRESSÃO DO CERTIFICADO
+   ===================================================== */
+
+function imprimirCertificado() {
+
+    if (!areaCertificado.classList.contains("mostrar")) {
+        alert("O certificado ainda não foi emitido.");
+        return;
+    }
+
+    window.print();
+}
+
+
+/* =====================================================
+   REINICIAR A AVALIAÇÃO
+   ===================================================== */
+
+function reiniciarAvaliacao() {
+
+    if (!confirm("Deseja realmente reiniciar a avaliação?")) {
+        return;
+    }
+
+    finalizada = false;
+
+    nomeAluno.value = "";
+
+    resultado.classList.remove("mostrar");
+    areaCertificado.classList.remove("mostrar");
+
+    document.getElementById("finalizar").disabled = false;
+
+    renderizarQuestoes();
+    atualizarProgresso();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =====================================================
+   EVENTOS
+   ===================================================== */
+
+document.getElementById("finalizar")
+    .addEventListener("click", finalizarAvaliacao);
+
+document.getElementById("limpar")
+    .addEventListener("click", reiniciarAvaliacao);
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+   ===================================================== */
+
+renderizarQuestoes();
+atualizarProgresso();
+
+</script>
+
+</body>
+</html>

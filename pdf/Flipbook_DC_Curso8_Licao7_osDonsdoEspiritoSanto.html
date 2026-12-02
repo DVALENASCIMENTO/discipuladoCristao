@@ -1,0 +1,1893 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+<title>Lição 7 — Os Dons do Espírito Santo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294b70;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --papel-escuro: #e9e0d0;
+    --texto: #302d28;
+    --texto-suave: #70695e;
+    --branco: #fff;
+    --sombra: rgba(0,0,0,.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #29415c 0%, #10243d 55%, #091827 100%);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+    font: inherit;
+}
+
+.topo {
+    text-align: center;
+    color: var(--dourado-claro);
+    padding: 22px 12px 12px;
+}
+
+.topo .marca {
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--dourado);
+}
+
+.topo h1 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: normal;
+    margin: 9px 0 4px;
+}
+
+.topo p {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    color: #d6dce4;
+}
+
+.area-livro {
+    width: min(1200px, 96vw);
+    margin: 18px auto 10px;
+}
+
+.livro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 690px;
+    background: var(--papel);
+    box-shadow: 0 22px 65px var(--sombra);
+    border: 1px solid rgba(229,212,174,.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.livro::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.12),
+        rgba(255,255,255,.35),
+        rgba(0,0,0,.10)
+    );
+    pointer-events: none;
+}
+
+.pagina {
+    position: relative;
+    min-width: 0;
+    padding: 54px 55px 65px;
+    background:
+        linear-gradient(90deg, rgba(120,95,55,.035), transparent 15%, transparent 85%, rgba(120,95,55,.035)),
+        var(--papel);
+    overflow: hidden;
+}
+
+.pagina-esquerda {
+    border-right: 1px solid rgba(125,105,70,.16);
+}
+
+.pagina-direita {
+    border-left: 1px solid rgba(125,105,70,.10);
+}
+
+.pagina-cabecalho {
+    border-bottom: 1px solid var(--dourado);
+    padding-bottom: 11px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    color: var(--azul);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.pagina-conteudo h2 {
+    color: var(--azul);
+    font-size: clamp(1.45rem, 2vw, 2rem);
+    line-height: 1.2;
+    font-weight: normal;
+    margin: 0 0 18px;
+}
+
+.pagina-conteudo h3 {
+    color: var(--azul-medio);
+    font-size: 1.1rem;
+    margin: 25px 0 9px;
+}
+
+.pagina-conteudo p {
+    font-size: .98rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0 0 15px;
+}
+
+.pagina-conteudo ul,
+.pagina-conteudo ol {
+    padding-left: 22px;
+    line-height: 1.75;
+    font-size: .94rem;
+}
+
+.pagina-conteudo li {
+    margin-bottom: 7px;
+}
+
+.pagina-rodape {
+    position: absolute;
+    left: 55px;
+    right: 55px;
+    bottom: 24px;
+    border-top: 1px solid rgba(185,154,92,.65);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: .68rem;
+    letter-spacing: .08em;
+}
+
+.numero-pagina {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.capa {
+    background:
+        linear-gradient(rgba(16,36,61,.93), rgba(16,36,61,.97)),
+        var(--azul);
+    color: var(--papel);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 100%;
+    padding: 45px 30px;
+}
+
+.capa .ornamento {
+    width: 85px;
+    height: 2px;
+    background: var(--dourado);
+    margin: 20px auto;
+}
+
+.capa .sobretitulo {
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    font-size: .72rem;
+    color: var(--dourado-claro);
+}
+
+.capa h2 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--papel);
+    margin: 20px 0;
+}
+
+.capa .subtitulo {
+    color: var(--dourado-claro);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.capa .curso {
+    margin-top: 42px;
+    color: #e9e0d0;
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    line-height: 1.9;
+}
+
+.destaque {
+    border-left: 3px solid var(--dourado);
+    background: rgba(185,154,92,.12);
+    padding: 15px 18px;
+    margin: 20px 0;
+}
+
+.destaque p {
+    margin: 0;
+}
+
+.destaque strong {
+    color: var(--azul);
+}
+
+.caixa-azul {
+    background: var(--azul);
+    color: var(--papel);
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.caixa-azul h3 {
+    color: var(--dourado-claro);
+    margin-top: 0;
+}
+
+.caixa-azul p {
+    color: var(--papel);
+}
+
+.ref {
+    display: inline;
+    color: #795b20;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--dourado);
+    font-weight: bold;
+    cursor: pointer;
+    white-space: normal;
+}
+
+.ref:hover,
+.ref:focus {
+    color: var(--azul);
+    background: rgba(185,154,92,.18);
+    outline: none;
+}
+
+.lista-dons {
+    list-style: none;
+    padding: 0 !important;
+    counter-reset: dons;
+}
+
+.lista-dons li {
+    counter-increment: dons;
+    position: relative;
+    padding: 9px 10px 9px 42px;
+    border-bottom: 1px solid rgba(185,154,92,.35);
+}
+
+.lista-dons li::before {
+    content: counter(dons);
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--dourado-claro);
+    text-align: center;
+    line-height: 25px;
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+}
+
+.navegacao {
+    width: min(1200px, 96vw);
+    margin: 18px auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+.nav-btn {
+    border: 1px solid var(--dourado);
+    background: var(--azul-medio);
+    color: var(--papel);
+    padding: 11px 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.indicador {
+    min-width: 120px;
+    text-align: center;
+    font-size: .85rem;
+}
+
+.progresso {
+    width: min(340px, 80vw);
+    height: 4px;
+    background: rgba(255,255,255,.2);
+    border-radius: 5px;
+    overflow: hidden;
+    flex-basis: 100%;
+    margin: 0 auto;
+}
+
+.progresso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--dourado);
+    transition: width .25s;
+}
+
+/* POPUP BÍBLICO */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(3,12,22,.78);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.aberto {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: min(680px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--papel);
+    border: 2px solid var(--dourado);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    padding: 28px 32px;
+    position: relative;
+}
+
+.modal-topo {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--dourado);
+    margin-bottom: 20px;
+}
+
+.modal-topo small {
+    font-family: Arial, sans-serif;
+    letter-spacing: .15em;
+    color: var(--dourado);
+    text-transform: uppercase;
+}
+
+.modal-topo h2 {
+    color: var(--azul);
+    font-size: 1.55rem;
+    font-weight: normal;
+    margin: 8px 35px 0 0;
+}
+
+.modal-texto {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--texto);
+}
+
+.modal-texto p {
+    margin: 0 0 13px;
+}
+
+.modal-texto .versiculo {
+    color: var(--azul);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.modal-aviso {
+    background: rgba(185,154,92,.14);
+    border-left: 3px solid var(--dourado);
+    padding: 11px 14px;
+    margin-top: 22px;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+.fechar-modal {
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--dourado);
+    background: var(--azul);
+    color: var(--papel);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.fechar-modal:hover {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.vazio {
+    visibility: hidden;
+}
+
+@media (max-width: 760px) {
+    .area-livro {
+        width: 94vw;
+        margin-top: 10px;
+    }
+
+    .livro {
+        display: block;
+        min-height: 690px;
+    }
+
+    .livro::before {
+        display: none;
+    }
+
+    .pagina {
+        min-height: 690px;
+        padding: 35px 27px 65px;
+    }
+
+    .pagina-esquerda {
+        display: none;
+    }
+
+    .pagina-direita {
+        border: none;
+    }
+
+    .pagina-rodape {
+        left: 27px;
+        right: 27px;
+    }
+
+    .pagina-conteudo p {
+        font-size: .94rem;
+    }
+
+    .modal-conteudo {
+        padding: 24px 21px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .topo,
+    .navegacao,
+    .modal {
+        display: none !important;
+    }
+
+    .area-livro {
+        width: 100%;
+        margin: 0;
+    }
+
+    .livro {
+        display: block;
+        box-shadow: none;
+        border: none;
+        overflow: visible;
+    }
+
+    .livro::before {
+        display: none;
+    }
+
+    .pagina,
+    .pagina-esquerda,
+    .pagina-direita {
+        display: block !important;
+        min-height: 270mm;
+        page-break-after: always;
+        border: none;
+        overflow: visible;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="marca">Ministério Atalaia</div>
+    <h1>Discipulado Cristão</h1>
+    <p>Curso 8 • O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="area-livro">
+    <div class="livro" id="livro">
+
+        <section class="pagina pagina-esquerda" id="paginaEsquerda">
+            <div class="pagina-cabecalho">
+                <span>Ministério Atalaia</span>
+                <span>Discipulado Cristão</span>
+            </div>
+            <div class="pagina-conteudo" id="conteudoEsquerda"></div>
+            <div class="pagina-rodape">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span class="numero-pagina" id="numeroEsquerda"></span>
+            </div>
+        </section>
+
+        <section class="pagina pagina-direita" id="paginaDireita">
+            <div class="pagina-cabecalho">
+                <span>Curso 8 • Lição 7</span>
+                <span>O Espírito Santo</span>
+            </div>
+            <div class="pagina-conteudo" id="conteudoDireita"></div>
+            <div class="pagina-rodape">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span class="numero-pagina" id="numeroDireita"></span>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<nav class="navegacao" aria-label="Navegação do flipbook">
+    <button class="nav-btn" id="anterior" type="button">← Anterior</button>
+    <span class="indicador" id="indicador">Página 1 de 1</span>
+    <button class="nav-btn" id="proximo" type="button">Próxima →</button>
+    <div class="progresso"><span id="barraProgresso"></span></div>
+</nav>
+
+<!-- JANELA DOS TEXTOS BÍBLICOS -->
+
+<div class="modal" id="modalBiblia" role="dialog" aria-modal="true"
+     aria-labelledby="tituloModal">
+    <div class="modal-conteudo">
+        <button class="fechar-modal" id="fecharModal"
+                type="button" aria-label="Fechar">×</button>
+
+        <div class="modal-topo">
+            <small>Consulta bíblica</small>
+            <h2 id="tituloModal">Referência bíblica</h2>
+        </div>
+
+        <div class="modal-texto" id="textoModal"></div>
+
+        <div class="modal-aviso">
+            Conteúdo apresentado em síntese explicativa da passagem indicada.
+            Não constitui transcrição literal de uma edição bíblica.
+        </div>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   PASSAGENS BÍBLICAS
+   Sínteses explicativas para consulta offline.
+   ===================================================== */
+
+const passagens = {
+
+    "1cor12": {
+        titulo: "1 Coríntios 12:4–11",
+        texto: `
+            <p><span class="versiculo">Versículos 4–6.</span>
+            Existem diferentes dons, ministérios e operações, mas a origem
+            de todos eles está no mesmo Deus, que atua de diversas maneiras.</p>
+
+            <p><span class="versiculo">Versículo 7.</span>
+            A manifestação do Espírito é concedida visando ao bem comum,
+            isto é, à edificação de toda a comunidade.</p>
+
+            <p><span class="versiculo">Versículos 8–10.</span>
+            Paulo apresenta manifestações como palavra de sabedoria,
+            palavra de conhecimento, fé, dons de curar, operações de milagres,
+            profecia, discernimento de espíritos, variedade de línguas
+            e interpretação de línguas.</p>
+
+            <p><span class="versiculo">Versículo 11.</span>
+            Todas essas manifestações são realizadas pelo mesmo Espírito,
+            que distribui a cada pessoa conforme sua vontade.</p>`
+    },
+
+    "1cor12-12": {
+        titulo: "1 Coríntios 12:12–27",
+        texto: `
+            <p>Paulo compara a Igreja ao corpo humano. O corpo possui muitos
+            membros, cada um com uma função, mas todos pertencem a uma única
+            realidade.</p>
+            <p>Assim também acontece com a Igreja: muitos membros, diferentes
+            funções e uma só unidade em Cristo. Nenhum membro deve considerar
+            outro desnecessário. Os membros devem cuidar uns dos outros,
+            participando das alegrias e sofrimentos da comunidade.</p>`
+    },
+
+    "rom12": {
+        titulo: "Romanos 12:3–8",
+        texto: `
+            <p>Paulo ensina que ninguém deve pensar de si mesmo além do que
+            convém. Cada pessoa deve reconhecer sua medida de fé e compreender
+            que faz parte de um corpo com muitos membros.</p>
+            <p>O texto menciona diferentes serviços: profecia, ministério,
+            ensino, exortação, contribuição, liderança e misericórdia.
+            Cada pessoa deve exercer sua função com dedicação e fidelidade.</p>`
+    },
+
+    "ef4": {
+        titulo: "Efésios 4:7–16",
+        texto: `
+            <p>A graça é concedida a cada pessoa segundo a medida do dom de
+            Cristo. O texto apresenta ministérios concedidos à Igreja para
+            preparar os santos para o serviço e para a edificação do corpo.</p>
+            <p>O propósito é que a comunidade alcance maturidade, unidade na fé
+            e conhecimento de Cristo, deixando de ser conduzida por qualquer
+            ensino enganoso.</p>
+            <p>O corpo cresce quando cada parte realiza sua função em amor.</p>`
+    },
+
+    "1pe4": {
+        titulo: "1 Pedro 4:10–11",
+        texto: `
+            <p>Cada pessoa deve servir aos outros com o dom que recebeu,
+            como boa administradora da multiforme graça de Deus.</p>
+            <p>Quem fala deve fazê-lo de acordo com a Palavra de Deus; quem
+            serve deve fazê-lo com a capacidade que Deus concede. Em tudo,
+            Deus deve ser glorificado por meio de Jesus Cristo.</p>`
+    },
+
+    "1cor13": {
+        titulo: "1 Coríntios 13",
+        texto: `
+            <p>Paulo ensina que manifestações espirituais, conhecimento,
+            fé extraordinária e generosidade perdem seu verdadeiro valor
+            quando não são acompanhados pelo amor.</p>
+            <p>O amor é paciente e bondoso; não age com inveja, arrogância
+            ou egoísmo. Não se alegra com a injustiça, mas com a verdade.
+            Suporta, crê, espera e persevera.</p>
+            <p>Os dons são importantes, mas o amor deve orientar o exercício
+            de todos eles. A vida cristã não pode ser reduzida à manifestação
+            de capacidades espirituais.</p>`
+    },
+
+    "1cor14": {
+        titulo: "1 Coríntios 14:1–28",
+        texto: `
+            <p>Paulo orienta a Igreja a buscar o amor e desejar os dons
+            espirituais, especialmente aquilo que contribui para a edificação
+            da comunidade.</p>
+            <p>A profecia é apresentada como uma manifestação que edifica,
+            exorta e consola. A manifestação em línguas na reunião pública
+            precisa ser acompanhada de interpretação para que a Igreja
+            também seja edificada.</p>
+            <p>O ensino central é que a reunião cristã deve favorecer
+            a compreensão, a edificação e o crescimento de todos.</p>`
+    },
+
+    "1cor14-29": {
+        titulo: "1 Coríntios 14:29–40",
+        texto: `
+            <p>As manifestações proféticas devem ser avaliadas. A comunidade
+            não deve abandonar o discernimento, mas examinar o que é
+            apresentado.</p>
+            <p>Deus não é Deus de confusão, mas de paz. Paulo orienta que
+            tudo seja realizado com decência e ordem, para a edificação
+            da Igreja.</p>`
+    },
+
+    "tg1": {
+        titulo: "Tiago 1:5",
+        texto: `
+            <p>Tiago orienta que aquele que necessita de sabedoria peça
+            a Deus. O Senhor concede generosamente e não trata com desprezo
+            quem lhe pede.</p>`
+    },
+
+    "atos6": {
+        titulo: "Atos 6:8–10",
+        texto: `
+            <p>Estêvão é apresentado como homem cheio de fé e poder,
+            realizando sinais e maravilhas. Seus opositores não conseguiam
+            resistir à sabedoria e ao Espírito com que ele falava.</p>`
+    },
+
+    "atos7": {
+        titulo: "Atos 7:10",
+        texto: `
+            <p>Deus concedeu a José favor e sabedoria diante de Faraó,
+            que o colocou em posição de autoridade no Egito.</p>`
+    },
+
+    "2co12": {
+        titulo: "2 Coríntios 12:9",
+        texto: `
+            <p>O Senhor declara a Paulo que sua graça é suficiente e que
+            seu poder se aperfeiçoa na fraqueza. Paulo aprende a reconhecer
+            que a força de Cristo se manifesta mesmo em suas limitações.</p>`
+    },
+
+    "hb11": {
+        titulo: "Hebreus 11:1–6",
+        texto: `
+            <p>A fé é apresentada como confiança firme naquilo que se espera
+            e convicção a respeito do que não se vê.</p>
+            <p>O capítulo recorda pessoas que viveram confiando em Deus.
+            Sem fé é impossível agradar ao Senhor, pois é necessário crer
+            que Ele existe e recompensa aqueles que o buscam.</p>`
+    },
+
+    "atos3": {
+        titulo: "Atos 3:1–10",
+        texto: `
+            <p>Pedro e João encontram um homem que era coxo desde o nascimento,
+            junto à porta do templo. Em nome de Jesus Cristo, Pedro ordena
+            que ele se levante e ande.</p>
+            <p>O homem recebe força nos pés e tornozelos, começa a andar,
+            entra no templo e louva a Deus. O acontecimento leva as pessoas
+            a reconhecerem o milagre.</p>`
+    },
+
+    "atos5": {
+        titulo: "Atos 5:12–16",
+        texto: `
+            <p>Os apóstolos realizavam sinais e maravilhas entre o povo.
+            Pessoas enfermas eram levadas às ruas na esperança de que
+            a presença e a oração dos apóstolos alcançassem os necessitados.
+            O relato destaca o crescimento da comunidade e a atuação
+            poderosa de Deus.</p>`
+    },
+
+    "atos9": {
+        titulo: "Atos 9:32–35",
+        texto: `
+            <p>Pedro visita os santos em Lida e encontra Eneias, que estava
+            acamado havia oito anos. Pedro anuncia que Jesus Cristo o cura
+            e o orienta a levantar-se. Eneias se levanta, e muitos se voltam
+            para o Senhor.</p>`
+    },
+
+    "tg5": {
+        titulo: "Tiago 5:14–16",
+        texto: `
+            <p>O texto orienta que o enfermo chame os presbíteros da Igreja
+            para que orem por ele, ungindo-o em nome do Senhor.</p>
+            <p>Também ensina sobre oração, confissão e cuidado mútuo,
+            destacando a importância da intercessão na comunidade cristã.</p>`
+    },
+
+    "hb2": {
+        titulo: "Hebreus 2:3–4",
+        texto: `
+            <p>A mensagem da salvação foi confirmada por aqueles que ouviram
+            o Senhor. Deus também deu testemunho por sinais, maravilhas,
+            diferentes milagres e distribuições do Espírito Santo,
+            conforme sua vontade.</p>`
+    },
+
+    "1ts5": {
+        titulo: "1 Tessalonicenses 5:19–22",
+        texto: `
+            <p>Paulo orienta os cristãos a não apagarem a atuação do Espírito
+            nem desprezarem as profecias. Ao mesmo tempo, devem examinar
+            todas as coisas, conservar o que é bom e afastar-se de toda
+            forma de mal.</p>`
+    },
+
+    "1jo4": {
+        titulo: "1 João 4:1–3",
+        texto: `
+            <p>João adverte que os cristãos não devem acreditar em todo
+            espírito, mas provar se as manifestações procedem de Deus.
+            O texto apresenta como critério a confissão correta a respeito
+            de Jesus Cristo, que veio em carne.</p>`
+    },
+
+    "mt7": {
+        titulo: "Mateus 7:15–20",
+        texto: `
+            <p>Jesus adverte contra falsos profetas, que podem parecer
+            inofensivos exteriormente, mas são perigosos em sua intenção.</p>
+            <p>O ensino apresenta a imagem da árvore e seus frutos:
+            a natureza de uma árvore é reconhecida pelo fruto que produz.
+            A vida e as obras revelam o caráter.</p>`
+    },
+
+    "hb5": {
+        titulo: "Hebreus 5:14",
+        texto: `
+            <p>O alimento sólido é próprio dos maduros, daqueles que,
+            pelo exercício constante, desenvolveram discernimento
+            para distinguir o bem e o mal.</p>`
+    },
+
+    "atos2": {
+        titulo: "Atos 2:1–11",
+        texto: `
+            <p>No dia de Pentecostes, os discípulos estavam reunidos quando
+            veio do céu um som semelhante a um vento impetuoso. Línguas
+            como de fogo apareceram e repousaram sobre eles.</p>
+            <p>Cheios do Espírito Santo, começaram a falar em outras línguas,
+            conforme o Espírito lhes concedia. Pessoas de diferentes povos
+            ouviam os discípulos anunciar as grandezas de Deus em seus
+            próprios idiomas.</p>`
+    },
+
+    "atos10": {
+        titulo: "Atos 10:44–48",
+        texto: `
+            <p>Enquanto Pedro anunciava a mensagem, o Espírito Santo veio
+            sobre os que ouviam. Os cristãos judeus ficaram admirados porque
+            o dom do Espírito também foi concedido aos gentios.</p>
+            <p>O acontecimento confirma que a graça de Deus alcança pessoas
+            de diferentes povos.</p>`
+    },
+
+    "atos19": {
+        titulo: "Atos 19:1–7",
+        texto: `
+            <p>Paulo encontra discípulos em Éfeso, ensina a respeito de Jesus
+            e os batiza em nome do Senhor. Quando lhes impõe as mãos,
+            o Espírito Santo vem sobre eles, e passam a falar em línguas
+            e profetizar.</p>`
+    },
+
+    "gl5": {
+        titulo: "Gálatas 5:22–23",
+        texto: `
+            <p>Paulo apresenta o fruto do Espírito: amor, alegria, paz,
+            longanimidade, benignidade, bondade, fé, mansidão e domínio
+            próprio. Essas qualidades expressam a transformação do caráter
+            produzida pela atuação do Espírito Santo.</p>`
+    },
+
+    "jo13": {
+        titulo: "João 13:34–35",
+        texto: `
+            <p>Jesus entrega aos discípulos um novo mandamento: que amem
+            uns aos outros assim como Ele os amou. O amor entre os discípulos
+            seria uma marca reconhecível de que pertencem a Jesus.</p>`
+    },
+
+    "col3": {
+        titulo: "Colossenses 3:12–14",
+        texto: `
+            <p>Os cristãos são chamados a vestir-se de misericórdia,
+            bondade, humildade, mansidão e paciência. Devem suportar
+            e perdoar uns aos outros.</p>
+            <p>Acima de tudo, devem revestir-se do amor, que une e aperfeiçoa
+            todas essas virtudes.</p>`
+    },
+
+    "1cor4": {
+        titulo: "1 Coríntios 4:7",
+        texto: `
+            <p>Paulo questiona a arrogância humana: tudo aquilo que alguém
+            possui foi recebido. Portanto, ninguém deve agir como se fosse
+            a fonte independente de seus dons ou capacidades.</p>`
+    },
+
+    "1cor12-31": {
+        titulo: "1 Coríntios 12:31",
+        texto: `
+            <p>Paulo orienta a Igreja a buscar com zelo os melhores dons
+            e prepara o caminho para apresentar o caminho ainda mais
+            excelente: o amor, desenvolvido no capítulo seguinte.</p>`
+    },
+
+    "1cor14-1": {
+        titulo: "1 Coríntios 14:1",
+        texto: `
+            <p>O ensino une duas orientações: seguir o amor e desejar
+            os dons espirituais, especialmente a profecia. O exercício
+            dos dons deve permanecer subordinado ao amor.</p>`
+    },
+
+    "1cor14-12": {
+        titulo: "1 Coríntios 14:12",
+        texto: `
+            <p>Paulo orienta os que desejam manifestações espirituais
+            a buscar abundância naquilo que edifica a Igreja.</p>`
+    },
+
+    "1cor14-26": {
+        titulo: "1 Coríntios 14:26",
+        texto: `
+            <p>Quando a Igreja se reúne, diferentes pessoas podem contribuir
+            com salmo, ensino, revelação, língua ou interpretação.
+            Tudo, porém, deve ser feito para edificação.</p>`
+    },
+
+    "2co13": {
+        titulo: "2 Coríntios 13:13",
+        texto: `
+            <p>Paulo encerra sua carta com uma bênção que invoca a graça
+            do Senhor Jesus Cristo, o amor de Deus e a comunhão do Espírito
+            Santo sobre os irmãos.</p>`
+    },
+
+    "jo7": {
+        titulo: "João 7:37–39",
+        texto: `
+            <p>Jesus convida os que têm sede a irem a Ele e beberem.
+            Aquele que crê nele terá rios de água viva fluindo do seu interior.</p>
+            <p>O evangelista explica que Jesus falava a respeito do Espírito,
+            que seria recebido pelos que nele cressem.</p>`
+    },
+
+    "atos16": {
+        titulo: "Atos 16:16–18",
+        texto: `
+            <p>Paulo encontra uma jovem que tinha um espírito de adivinhação.
+            Depois de discernir a situação, ordena em nome de Jesus Cristo
+            que o espírito saia dela, e a jovem é liberta.</p>`
+    },
+
+    "deut13": {
+        titulo: "Deuteronômio 13:1–4",
+        texto: `
+            <p>O texto adverte Israel a não seguir falsos sinais quando
+            a mensagem conduz à infidelidade contra o Senhor. O povo
+            deveria permanecer fiel a Deus e aos seus mandamentos.</p>`
+    },
+
+    "gl1": {
+        titulo: "Gálatas 1:8",
+        texto: `
+            <p>Paulo declara que nenhuma mensagem deve ser aceita se
+            contradisser o evangelho já anunciado, mesmo que venha
+            apresentada com autoridade extraordinária.</p>`
+    },
+
+    "2co11": {
+        titulo: "2 Coríntios 11:13–15",
+        texto: `
+            <p>Paulo alerta sobre falsos apóstolos e trabalhadores
+            enganadores que se disfarçam como servos de Cristo.
+            A aparência religiosa, por si só, não comprova a autenticidade
+            de uma mensagem ou ministério.</p>`
+    },
+
+    "rm12-6": {
+        titulo: "Romanos 12:6–8",
+        texto: `
+            <p>Paulo menciona diferentes dons e orienta que sejam exercidos
+            com fidelidade: profecia, serviço, ensino, exortação,
+            contribuição, liderança e misericórdia.</p>`
+    },
+
+    "ef6": {
+        titulo: "Efésios 6:10–18",
+        texto: `
+            <p>Paulo chama os cristãos a se fortalecerem no Senhor e na força
+            do seu poder. A passagem apresenta a armadura de Deus:
+            verdade, justiça, preparação do evangelho da paz, fé,
+            salvação e Palavra de Deus.</p>
+            <p>O texto também destaca a oração perseverante em todo tempo.</p>`
+    }
+};
+
+
+/* =====================================================
+   CONTEÚDO DO FLIPBOOK
+   ===================================================== */
+
+const paginas = [
+
+{
+    capa: true,
+    html: `
+        <div class="capa">
+            <div class="sobretitulo">Ministério Atalaia</div>
+            <div class="ornamento"></div>
+            <div class="sobretitulo">Discipulado Cristão</div>
+            <h2>Os Dons do<br>Espírito Santo</h2>
+            <div class="ornamento"></div>
+            <div class="subtitulo">
+                Os dons espirituais e a edificação<br>
+                do Corpo de Cristo
+            </div>
+            <div class="curso">
+                CURSO 8 — O ESPÍRITO SANTO NA VIDA DO DISCÍPULO<br>
+                LIÇÃO 7<br>
+                Texto principal: <a class="ref" data-ref="1cor12">1 Coríntios 12:4–11</a>
+            </div>
+        </div>`
+},
+
+{
+    html: `
+        <h2>Apresentação da lição</h2>
+
+        <p>Os dons do Espírito Santo fazem parte do ensino bíblico sobre
+        a vida e o serviço da Igreja. Eles revelam que Deus capacita
+        os seus filhos para servirem uns aos outros e cooperarem
+        na missão de Cristo.</p>
+
+        <p>O estudo de hoje não tem como objetivo promover competição
+        espiritual, destacar pessoas ou transformar manifestações
+        em espetáculo. Seu propósito é compreender biblicamente
+        os dons e reconhecer que sua finalidade é a edificação
+        do Corpo de Cristo.</p>
+
+        <div class="destaque">
+            <p><strong>Verdade central:</strong> os dons são concedidos
+            pelo Espírito Santo para o bem comum, e devem ser exercidos
+            com amor, humildade, responsabilidade e fidelidade à Palavra.</p>
+        </div>
+
+        <h3>Objetivos de aprendizagem</h3>
+        <ul>
+            <li>Compreender o propósito dos dons espirituais.</li>
+            <li>Reconhecer a diversidade de manifestações apresentadas na Bíblia.</li>
+            <li>Distinguir dons espirituais de maturidade cristã e fruto do Espírito.</li>
+            <li>Aprender princípios bíblicos para exercer os dons com ordem.</li>
+            <li>Desenvolver uma postura de serviço e edificação da Igreja.</li>
+        </ul>
+
+        <h3>Texto principal</h3>
+        <p><a class="ref" data-ref="1cor12">1 Coríntios 12:4–11</a>.</p>
+        <p>Leituras complementares: <a class="ref" data-ref="rom12">Romanos 12:3–8</a>;
+        <a class="ref" data-ref="ef4">Efésios 4:7–16</a>;
+        <a class="ref" data-ref="1pe4">1 Pedro 4:10–11</a>.</p>`
+},
+
+{
+    html: `
+        <h2>1. O que são os dons espirituais?</h2>
+
+        <p>A palavra grega frequentemente associada aos dons espirituais
+        é <em>charismata</em>, relacionada à graça. Essa ligação ajuda
+        a compreender que os dons não são conquistas humanas, mas
+        manifestações da graça de Deus.</p>
+
+        <p>O apóstolo Paulo ensina que há diversidade de dons,
+        ministérios e operações, mas o mesmo Deus está por trás
+        da atuação espiritual. A variedade não deve produzir divisão,
+        pois a origem e o propósito estão unidos.</p>
+
+        <p>Em <a class="ref" data-ref="1cor12">1 Coríntios 12:4–11</a>,
+        Paulo apresenta os dons como manifestações do Espírito
+        distribuídas de maneira diversa.</p>
+
+        <p>Em <a class="ref" data-ref="1pe4">1 Pedro 4:10–11</a>,
+        o ensino é apresentado em termos de administração:
+        cada pessoa deve servir aos outros com aquilo que recebeu.</p>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> o dom recebido não é propriedade
+            para autopromoção; é responsabilidade para servir.</p>
+        </div>
+
+        <h3>O que os dons não significam</h3>
+        <ul>
+            <li>Não significam superioridade espiritual.</li>
+            <li>Não são motivo para orgulho ou competição.</li>
+            <li>Não substituem o caráter cristão.</li>
+            <li>Não autorizam ninguém a agir sem prestação de contas.</li>
+            <li>Não devem ser usados para manipular ou explorar pessoas.</li>
+        </ul>
+
+        <p>Paulo lembra que aquilo que temos foi recebido.
+        Portanto, não existe fundamento para arrogância
+        ou vanglória diante de Deus
+        (<a class="ref" data-ref="1cor4">1 Coríntios 4:7</a>).</p>`
+},
+
+{
+    html: `
+        <h2>2. O contexto dos dons na Igreja</h2>
+
+        <p>O ensino de Paulo sobre os dons aparece em uma carta dirigida
+        a uma comunidade que enfrentava divisões e dificuldades
+        de relacionamento. A Igreja de Corinto possuía manifestações
+        espirituais, mas precisava amadurecer na unidade e no amor.</p>
+
+        <p>O apóstolo já havia tratado das divisões em
+        <a class="ref" data-ref="1cor12">1 Coríntios 12</a> e,
+        ao longo da carta, confrontou comportamentos que prejudicavam
+        a comunhão.</p>
+
+        <p>O problema não era a diversidade de pessoas ou capacidades.
+        O problema era permitir que diferenças se transformassem
+        em orgulho, comparação e desordem.</p>
+
+        <h3>Uma Igreja, muitos membros</h3>
+
+        <p>Em <a class="ref" data-ref="1cor12-12">1 Coríntios 12:12–27</a>,
+        Paulo utiliza a figura do corpo. Um corpo possui muitos membros,
+        mas não deixa de ser um só corpo.</p>
+
+        <p>Da mesma forma, a Igreja não é formada por pessoas idênticas.
+        Existem diferentes funções, experiências e capacidades,
+        mas todos os membros pertencem a Cristo.</p>
+
+        <p><a class="ref" data-ref="rom12">Romanos 12:3–8</a> reforça
+        a necessidade de humildade e serviço, enquanto
+        <a class="ref" data-ref="ef4">Efésios 4:7–16</a> mostra
+        que a diversidade de dons deve contribuir para a maturidade
+        da comunidade.</p>
+
+        <div class="caixa-azul">
+            <h3>Para refletir</h3>
+            <p>Quando a Igreja compreende que os dons existem para
+            o bem comum, deixa de perguntar quem é mais importante
+            e passa a perguntar como cada pessoa pode servir melhor.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>3. Diversidade e unidade</h2>
+
+        <p>O Espírito Santo não distribui necessariamente as mesmas
+        manifestações a todas as pessoas. A Bíblia apresenta diversidade
+        de dons e diferentes formas de serviço.</p>
+
+        <p>Essa diversidade não deve ser confundida com desunião.
+        A unidade cristã não exige que todos exerçam a mesma função.
+        Exige que todos reconheçam Cristo como Senhor e sirvam
+        segundo a graça recebida.</p>
+
+        <p>Leia <a class="ref" data-ref="1cor12-12">1 Coríntios 12:12–27</a>
+        e <a class="ref" data-ref="ef4">Efésios 4:7–16</a>.</p>
+
+        <h3>O bem comum como finalidade</h3>
+
+        <p>Em <a class="ref" data-ref="1cor12">1 Coríntios 12:7</a>,
+        Paulo apresenta a finalidade comunitária das manifestações
+        do Espírito. O dom não deve ser avaliado apenas pela experiência
+        de quem o manifesta, mas também por sua contribuição
+        para a edificação da Igreja.</p>
+
+        <p>O serviço cristão exige responsabilidade. A pessoa que ensina,
+        aconselha, lidera, contribui ou exerce qualquer manifestação
+        deve buscar o benefício espiritual do próximo.</p>
+
+        <h3>O corpo precisa de todos</h3>
+
+        <p>Um membro não pode desprezar outro por possuir uma função
+        diferente. O corpo funciona justamente porque seus membros
+        cooperam. A Igreja deve cultivar honra, cuidado e consideração
+        mútua.</p>
+
+        <div class="destaque">
+            <p><strong>Aplicação:</strong> não compare seu serviço
+            com o de outra pessoa. Procure ser fiel naquilo que Deus
+            colocou diante de você.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>4. Os nove dons mencionados por Paulo</h2>
+
+        <p>Em <a class="ref" data-ref="1cor12">1 Coríntios 12:8–10</a>,
+        encontramos uma relação de nove manifestações do Espírito.
+        A passagem não deve ser transformada em uma classificação
+        rígida que limite a atuação soberana de Deus.</p>
+
+        <ol class="lista-dons">
+            <li><strong>Palavra de sabedoria</strong> — manifestação
+            de sabedoria para uma situação ou necessidade.</li>
+            <li><strong>Palavra de conhecimento</strong> — manifestação
+            de conhecimento concedido pelo Espírito.</li>
+            <li><strong>Fé</strong> — capacitação especial para confiar
+            em Deus em determinada circunstância.</li>
+            <li><strong>Dons de curar</strong> — manifestações
+            relacionadas à cura de enfermidades.</li>
+            <li><strong>Operação de milagres</strong> — ações poderosas
+            que evidenciam a atuação de Deus.</li>
+            <li><strong>Profecia</strong> — mensagem inspirada
+            que deve ser examinada à luz da Palavra.</li>
+            <li><strong>Discernimento de espíritos</strong> — capacidade
+            de avaliar a origem espiritual de manifestações.</li>
+            <li><strong>Variedade de línguas</strong> — manifestação
+            de línguas conforme a atuação do Espírito.</li>
+            <li><strong>Interpretação de línguas</strong> — manifestação
+            que torna compreensível à Igreja aquilo que foi comunicado.</li>
+        </ol>
+
+        <p>As explicações de cada dom podem receber ênfases diferentes
+        entre tradições cristãs. Por isso, é importante estudar
+        o contexto bíblico, evitar definições dogmáticas além do texto
+        e manter Cristo e a edificação da Igreja no centro.</p>`
+},
+
+{
+    html: `
+        <h2>5. Sabedoria, conhecimento e fé</h2>
+
+        <h3>Palavra de sabedoria</h3>
+        <p>É compreendida como uma manifestação de sabedoria concedida
+        pelo Espírito para orientar uma situação, responder a uma
+        necessidade ou aplicar corretamente a verdade de Deus.</p>
+
+        <p>A sabedoria bíblica não deve ser confundida com esperteza,
+        manipulação ou habilidade de impressionar pessoas.
+        O cristão também é orientado a pedir sabedoria ao Senhor
+        (<a class="ref" data-ref="tg1">Tiago 1:5</a>).</p>
+
+        <h3>Palavra de conhecimento</h3>
+        <p>É apresentada por Paulo entre as manifestações do Espírito.
+        O texto não oferece uma definição técnica detalhada, por isso
+        devemos evitar afirmar mais do que a passagem ensina.</p>
+
+        <p>O princípio fundamental é que o conhecimento deve servir
+        à verdade e à edificação, nunca à exibição pessoal.
+        Veja também o exemplo de sabedoria concedida a Estêvão
+        (<a class="ref" data-ref="atos6">Atos 6:8–10</a>).</p>
+
+        <h3>Fé</h3>
+        <p>Todo cristão é chamado a viver pela fé. A manifestação
+        mencionada em <a class="ref" data-ref="1cor12">1 Coríntios 12:9</a>
+        é frequentemente compreendida como uma capacitação especial
+        para confiar em Deus em circunstâncias específicas.</p>
+
+        <p>A fé bíblica não é pensamento positivo nem tentativa
+        de controlar Deus. É confiança no caráter e na vontade
+        do Senhor. Leia <a class="ref" data-ref="hb11">Hebreus 11:1–6</a>
+        e <a class="ref" data-ref="2co12">2 Coríntios 12:9</a>.</p>`
+},
+
+{
+    html: `
+        <h2>6. Curas e operações de milagres</h2>
+
+        <h3>Dons de curar</h3>
+        <p>O Novo Testamento registra situações em que Deus realizou
+        curas por meio do ministério dos apóstolos. Esses relatos
+        demonstram a compaixão e o poder do Senhor.</p>
+
+        <p>Em <a class="ref" data-ref="atos3">Atos 3:1–10</a>,
+        Pedro anuncia a cura de um homem que não podia andar.
+        Em <a class="ref" data-ref="atos9">Atos 9:32–35</a>,
+        encontramos outro relato de cura.</p>
+
+        <p>A Igreja deve orar pelos enfermos com fé e compaixão.
+        <a class="ref" data-ref="tg5">Tiago 5:14–16</a> apresenta
+        a oração da comunidade como parte do cuidado espiritual.</p>
+
+        <h3>Operações de milagres</h3>
+        <p>Os milagres são acontecimentos extraordinários associados
+        à atuação poderosa de Deus. O livro de Atos registra sinais
+        que acompanharam o testemunho apostólico
+        (<a class="ref" data-ref="atos5">Atos 5:12–16</a>).</p>
+
+        <h3>Cuidados importantes</h3>
+        <ul>
+            <li>Não transformar a dor das pessoas em oportunidade de exploração.</li>
+            <li>Não prometer curas em nome de Deus como se o resultado estivesse sob controle humano.</li>
+            <li>Não culpar o enfermo quando a cura não acontece.</li>
+            <li>Não desprezar o cuidado médico e os tratamentos responsáveis.</li>
+            <li>Orar com amor, respeito, humildade e compaixão.</li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> Deus é soberano. A oração
+            cristã confia no Senhor sem transformar a fé em fórmula
+            ou instrumento de pressão.</p>
+        </div>
+
+        <p>Leia também <a class="ref" data-ref="hb2">Hebreus 2:3–4</a>.</p>`
+},
+
+{
+    html: `
+        <h2>7. Profecia</h2>
+
+        <p>A profecia aparece entre os dons mencionados em
+        <a class="ref" data-ref="1cor12">1 Coríntios 12:10</a>.
+        Em <a class="ref" data-ref="1cor14">1 Coríntios 14:1–5</a>,
+        Paulo destaca a edificação, a exortação e a consolação
+        como aspectos importantes da profecia na reunião cristã.</p>
+
+        <h3>Uma manifestação que precisa ser examinada</h3>
+
+        <p>A Bíblia não orienta a Igreja a aceitar automaticamente
+        toda mensagem apresentada como profética. Em
+        <a class="ref" data-ref="1cor14-29">1 Coríntios 14:29–40</a>,
+        Paulo ensina que as manifestações devem ser avaliadas
+        e exercidas com ordem.</p>
+
+        <p><a class="ref" data-ref="1ts5">1 Tessalonicenses 5:19–22</a>
+        reúne duas orientações importantes: não desprezar as profecias
+        e examinar todas as coisas.</p>
+
+        <h3>A Palavra de Deus como referência</h3>
+
+        <p>Nenhuma mensagem pode receber autoridade para contradizer
+        o evangelho. A experiência espiritual deve ser examinada
+        à luz das Escrituras.</p>
+
+        <p>O cristão deve rejeitar mensagens que conduzam à infidelidade
+        a Deus, ao pecado, à manipulação ou à substituição da autoridade
+        bíblica. Leia <a class="ref" data-ref="gl1">Gálatas 1:8</a>.</p>
+
+        <div class="destaque">
+            <p><strong>Aplicação:</strong> uma manifestação não deve
+            produzir dependência de uma personalidade. Deve conduzir
+            à fidelidade a Cristo e à edificação da Igreja.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>8. Discernimento de espíritos</h2>
+
+        <p>O discernimento de espíritos é mencionado em
+        <a class="ref" data-ref="1cor12">1 Coríntios 12:10</a>.
+        Está relacionado à capacidade de avaliar manifestações
+        e reconhecer sua procedência espiritual.</p>
+
+        <p>O discernimento é necessário porque nem toda manifestação
+        religiosa procede de Deus. A própria Escritura orienta
+        os cristãos a provar os espíritos
+        (<a class="ref" data-ref="1jo4">1 João 4:1–3</a>).</p>
+
+        <h3>Discernimento não é suspeita permanente</h3>
+
+        <p>Esse dom não deve ser usado para alimentar acusações,
+        criar medo ou julgar pessoas sem fundamento. Discernir
+        exige submissão à Palavra, equilíbrio e responsabilidade.</p>
+
+        <p>Jesus ensinou que as árvores são reconhecidas por seus frutos
+        (<a class="ref" data-ref="mt7">Mateus 7:15–20</a>).
+        O cristão deve observar o ensino, o caráter, os frutos
+        e a coerência com a verdade bíblica.</p>
+
+        <p>O discernimento também se desenvolve por meio do amadurecimento
+        e do exercício constante da percepção espiritual
+        (<a class="ref" data-ref="hb5">Hebreus 5:14</a>).</p>
+
+        <div class="caixa-azul">
+            <h3>Princípio de segurança</h3>
+            <p>Não aceite como verdade uma mensagem apenas porque
+            foi acompanhada de uma experiência impressionante.
+            Examine seu conteúdo e sua coerência com as Escrituras.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>9. Variedade e interpretação de línguas</h2>
+
+        <h3>Variedade de línguas</h3>
+        <p>Paulo inclui a variedade de línguas entre as manifestações
+        do Espírito em <a class="ref" data-ref="1cor12">1 Coríntios 12:10</a>.
+        O livro de Atos registra manifestações relacionadas ao Pentecostes
+        e a outros momentos da expansão da Igreja.</p>
+
+        <p>Em <a class="ref" data-ref="atos2">Atos 2:1–11</a>,
+        os discípulos falam de modo que pessoas de diferentes povos
+        ouvem as grandezas de Deus em seus próprios idiomas.</p>
+
+        <p>Outros relatos aparecem em <a class="ref" data-ref="atos10">Atos 10:44–48</a>
+        e <a class="ref" data-ref="atos19">Atos 19:1–7</a>.</p>
+
+        <h3>Interpretação de línguas</h3>
+        <p>A interpretação permite que a manifestação seja compreendida
+        pela comunidade. Em uma reunião pública, Paulo enfatiza
+        a importância da edificação e da compreensão
+        (<a class="ref" data-ref="1cor14">1 Coríntios 14:1–28</a>).</p>
+
+        <p>O propósito não é criar confusão ou destacar uma pessoa,
+        mas contribuir para o crescimento espiritual da Igreja.</p>
+
+        <h3>Ordem na reunião</h3>
+        <p>O apóstolo orienta que tudo seja feito com decência e ordem.
+        A liberdade para exercer os dons não elimina a responsabilidade
+        de respeitar a comunidade
+        (<a class="ref" data-ref="1cor14-29">1 Coríntios 14:29–40</a>).</p>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> a manifestação espiritual
+            deve contribuir para a edificação, e não para a desordem.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>10. Os dons e o fruto do Espírito</h2>
+
+        <p>É importante distinguir os dons espirituais do fruto
+        do Espírito. Os dons estão relacionados às capacitações
+        concedidas para o serviço; o fruto está relacionado
+        à transformação do caráter cristão.</p>
+
+        <h3>O fruto do Espírito</h3>
+
+        <p>Em <a class="ref" data-ref="gl5">Gálatas 5:22–23</a>,
+        Paulo apresenta qualidades que devem caracterizar a vida
+        de quem anda no Espírito: amor, alegria, paz, longanimidade,
+        benignidade, bondade, fé, mansidão e domínio próprio.</p>
+
+        <p>O fruto não é uma apresentação pública nem uma demonstração
+        de prestígio. É evidência de uma vida transformada,
+        que aprende a refletir o caráter de Cristo.</p>
+
+        <h3>O amor deve governar os dons</h3>
+
+        <p><a class="ref" data-ref="1cor13">1 Coríntios 13</a>
+        está colocado entre os capítulos que tratam dos dons
+        e de seu exercício na comunidade.</p>
+
+        <p>Paulo mostra que manifestações extraordinárias não compensam
+        a ausência do amor. Sem amor, até mesmo capacidades
+        impressionantes perdem seu verdadeiro valor.</p>
+
+        <p>Jesus ensinou que o amor entre os discípulos seria uma marca
+        de sua identidade (<a class="ref" data-ref="jo13">João 13:34–35</a>).
+        Veja também <a class="ref" data-ref="col3">Colossenses 3:12–14</a>.</p>
+
+        <div class="caixa-azul">
+            <h3>Para guardar</h3>
+            <p>Não basta desejar ser usado por Deus. É necessário
+            permitir que o Espírito transforme nosso caráter
+            e nossa maneira de tratar as pessoas.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>11. Como buscar e exercer os dons</h2>
+
+        <p>A Bíblia orienta os cristãos a desejarem os dons espirituais,
+        mas sempre dentro do caminho do amor e da edificação.</p>
+
+        <p>Leia <a class="ref" data-ref="1cor12-31">1 Coríntios 12:31</a>
+        e <a class="ref" data-ref="1cor14-1">1 Coríntios 14:1</a>.
+        O desejo pelos dons não deve se transformar em competição,
+        ansiedade ou busca por reconhecimento.</p>
+
+        <h3>Princípios para o exercício responsável</h3>
+
+        <ol>
+            <li><strong>Buscar a Deus em oração:</strong> depender
+            do Senhor e reconhecer sua soberania.</li>
+            <li><strong>Conhecer as Escrituras:</strong> examinar
+            ensinamentos e experiências pela Palavra.</li>
+            <li><strong>Servir com humildade:</strong> colocar
+            a capacidade recebida a serviço do próximo.</li>
+            <li><strong>Preservar o amor:</strong> tratar pessoas
+            com respeito, paciência e compaixão.</li>
+            <li><strong>Receber orientação:</strong> caminhar
+            em comunhão e aceitar avaliação responsável.</li>
+            <li><strong>Buscar edificação:</strong> avaliar se
+            a manifestação contribui para o crescimento da Igreja.</li>
+        </ol>
+
+        <p>Em <a class="ref" data-ref="1cor14-12">1 Coríntios 14:12</a>,
+        Paulo orienta que o zelo pelas manifestações espirituais
+        esteja acompanhado do desejo de edificar a Igreja.</p>
+
+        <p>Em <a class="ref" data-ref="1pe4">1 Pedro 4:10–11</a>,
+        o serviço é apresentado como administração fiel da graça
+        recebida de Deus.</p>`
+},
+
+{
+    html: `
+        <h2>12. Ordem, avaliação e proteção da Igreja</h2>
+
+        <p>O exercício dos dons precisa estar acompanhado de maturidade,
+        responsabilidade e cuidado pastoral. A Bíblia não apresenta
+        a liberdade espiritual como autorização para agir sem limites.</p>
+
+        <h3>Examinar todas as coisas</h3>
+
+        <p><a class="ref" data-ref="1ts5">1 Tessalonicenses 5:19–22</a>
+        orienta a não desprezar as profecias, mas examinar todas
+        as coisas e conservar o que é bom.</p>
+
+        <p><a class="ref" data-ref="1jo4">1 João 4:1–3</a> também
+        ensina a provar os espíritos. O discernimento protege
+        a comunidade contra enganos e falsos ensinamentos.</p>
+
+        <h3>Práticas que devem ser rejeitadas</h3>
+        <ul>
+            <li>Usar supostas revelações para controlar decisões pessoais.</li>
+            <li>Exigir dinheiro em troca de bênçãos ou manifestações.</li>
+            <li>Prometer resultados que Deus não prometeu.</li>
+            <li>Impedir perguntas e avaliações bíblicas.</li>
+            <li>Usar medo, ameaça ou constrangimento para obter obediência.</li>
+            <li>Colocar a autoridade de uma pessoa acima das Escrituras.</li>
+        </ul>
+
+        <p>As Escrituras alertam sobre falsos sinais e mensagens
+        que afastam o povo da fidelidade a Deus
+        (<a class="ref" data-ref="deut13">Deuteronômio 13:1–4</a>).</p>
+
+        <p>Paulo também alerta contra falsos trabalhadores que usam
+        aparência religiosa para enganar
+        (<a class="ref" data-ref="2co11">2 Coríntios 11:13–15</a>).</p>
+
+        <div class="destaque">
+            <p><strong>Regra bíblica:</strong> nenhuma manifestação
+            deve contradizer a Palavra de Deus ou retirar de Cristo
+            o lugar central na Igreja.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>13. Aplicação prática</h2>
+
+        <p>O estudo dos dons precisa produzir uma resposta prática.
+        Não basta conhecer os nomes das manifestações; é necessário
+        compreender como a Igreja pode servir melhor por meio
+        da graça que recebeu.</p>
+
+        <h3>Perguntas para reflexão</h3>
+        <ol>
+            <li>Tenho buscado servir ou ser reconhecido?</li>
+            <li>Como posso contribuir para a edificação da minha igreja?</li>
+            <li>Tenho demonstrado amor e humildade no exercício do serviço cristão?</li>
+            <li>Examino ensinamentos e manifestações à luz das Escrituras?</li>
+            <li>Respeito os diferentes membros e funções do Corpo de Cristo?</li>
+            <li>Minha conduta demonstra o fruto do Espírito?</li>
+        </ol>
+
+        <h3>Compromisso pessoal</h3>
+
+        <div class="destaque">
+            <p>Quero servir a Cristo com humildade, reconhecer que
+            toda capacitação vem de Deus, buscar a edificação da Igreja
+            e exercer minhas responsabilidades com amor e fidelidade
+            à Palavra.</p>
+        </div>
+
+        <h3>Leitura para aprofundamento</h3>
+        <ul>
+            <li><a class="ref" data-ref="1cor12">1 Coríntios 12</a> — diversidade e unidade.</li>
+            <li><a class="ref" data-ref="1cor13">1 Coríntios 13</a> — o caminho do amor.</li>
+            <li><a class="ref" data-ref="1cor14">1 Coríntios 14</a> — edificação e ordem.</li>
+            <li><a class="ref" data-ref="rom12">Romanos 12:3–8</a> — serviço e humildade.</li>
+            <li><a class="ref" data-ref="1pe4">1 Pedro 4:10–11</a> — administração da graça.</li>
+        </ul>`
+},
+
+{
+    html: `
+        <h2>14. Conclusão</h2>
+
+        <p>Os dons do Espírito Santo são parte do ensino bíblico
+        sobre a vida da Igreja. Sua diversidade revela que Deus
+        capacita pessoas diferentes para cooperarem na missão
+        de Cristo.</p>
+
+        <p>O propósito dos dons não é estabelecer uma hierarquia
+        de importância entre os cristãos, mas contribuir para
+        a edificação do Corpo de Cristo.</p>
+
+        <p>Por isso, o exercício dos dons deve caminhar junto
+        com o amor, a humildade, o discernimento, a fidelidade
+        às Escrituras e a responsabilidade comunitária.</p>
+
+        <p>Uma Igreja que deseja crescer espiritualmente precisa
+        valorizar o serviço de cada membro, sem desprezar a diversidade
+        e sem permitir que manifestações sejam usadas para promover
+        orgulho, confusão ou manipulação.</p>
+
+        <div class="caixa-azul">
+            <h3>Mensagem final</h3>
+            <p>Os dons são concedidos pela graça, exercidos em amor
+            e direcionados à edificação. Que tudo aquilo que fizermos
+            conduza à glória de Deus por meio de Jesus Cristo.</p>
+        </div>
+
+        <h3>Bênção apostólica</h3>
+        <p>Que a graça do Senhor Jesus Cristo, o amor de Deus
+        e a comunhão do Espírito Santo sejam com todos.</p>
+
+        <p><a class="ref" data-ref="2co13">2 Coríntios 13:13</a>.</p>
+
+        <div class="ornamento"></div>
+        <p style="text-align:center;color:#795b20;font-weight:bold;">
+            MINISTÉRIO ATALAIA
+        </p>
+        <p style="text-align:center;font-size:.85rem;">
+            Discipulado Cristão • Curso 8 • Lição 7
+        </p>`
+},
+
+{
+    html: `
+        <h2>Referências bíblicas para estudo</h2>
+
+        <p>Utilize esta relação para revisar os fundamentos bíblicos
+        apresentados ao longo da lição. Clique em qualquer referência
+        para consultar sua síntese explicativa.</p>
+
+        <h3>Fundamentos dos dons</h3>
+        <ul>
+            <li><a class="ref" data-ref="1cor12">1 Coríntios 12:4–11</a></li>
+            <li><a class="ref" data-ref="1cor12-12">1 Coríntios 12:12–27</a></li>
+            <li><a class="ref" data-ref="rom12">Romanos 12:3–8</a></li>
+            <li><a class="ref" data-ref="ef4">Efésios 4:7–16</a></li>
+            <li><a class="ref" data-ref="1pe4">1 Pedro 4:10–11</a></li>
+        </ul>
+
+        <h3>Amor e caráter cristão</h3>
+        <ul>
+            <li><a class="ref" data-ref="1cor13">1 Coríntios 13</a></li>
+            <li><a class="ref" data-ref="gl5">Gálatas 5:22–23</a></li>
+            <li><a class="ref" data-ref="jo13">João 13:34–35</a></li>
+            <li><a class="ref" data-ref="col3">Colossenses 3:12–14</a></li>
+        </ul>
+
+        <h3>Discernimento e ordem</h3>
+        <ul>
+            <li><a class="ref" data-ref="1cor14">1 Coríntios 14:1–28</a></li>
+            <li><a class="ref" data-ref="1cor14-29">1 Coríntios 14:29–40</a></li>
+            <li><a class="ref" data-ref="1ts5">1 Tessalonicenses 5:19–22</a></li>
+            <li><a class="ref" data-ref="1jo4">1 João 4:1–3</a></li>
+            <li><a class="ref" data-ref="mt7">Mateus 7:15–20</a></li>
+        </ul>
+
+        <h3>Atuação do Espírito em Atos</h3>
+        <ul>
+            <li><a class="ref" data-ref="atos2">Atos 2:1–11</a></li>
+            <li><a class="ref" data-ref="atos3">Atos 3:1–10</a></li>
+            <li><a class="ref" data-ref="atos10">Atos 10:44–48</a></li>
+            <li><a class="ref" data-ref="atos19">Atos 19:1–7</a></li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Continue estudando:</strong> leia os capítulos
+            completos em sua Bíblia e observe o contexto de cada passagem.</p>
+        </div>`
+}
+
+];
+
+
+/* =====================================================
+   MOTOR DO FLIPBOOK
+   ===================================================== */
+
+const esquerda = document.getElementById("conteudoEsquerda");
+const direita = document.getElementById("conteudoDireita");
+const numeroEsquerda = document.getElementById("numeroEsquerda");
+const numeroDireita = document.getElementById("numeroDireita");
+
+const btnAnterior = document.getElementById("anterior");
+const btnProximo = document.getElementById("proximo");
+const indicador = document.getElementById("indicador");
+const barraProgresso = document.getElementById("barraProgresso");
+
+let indice = 0;
+
+function ehMobile() {
+    return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function renderizarPagina(elemento, numeroElemento, pagina, numero) {
+    if (!pagina) {
+        elemento.innerHTML = "";
+        numeroElemento.textContent = "";
+        return;
+    }
+
+    elemento.innerHTML = pagina.html;
+    numeroElemento.textContent = numero;
+}
+
+function renderizar() {
+    const mobile = ehMobile();
+
+    if (mobile) {
+        renderizarPagina(
+            direita,
+            numeroDireita,
+            paginas[indice],
+            indice + 1
+        );
+
+        esquerda.innerHTML = "";
+        numeroEsquerda.textContent = "";
+        document.getElementById("paginaEsquerda").classList.add("vazio");
+
+        indicador.textContent =
+            `Página ${indice + 1} de ${paginas.length}`;
+
+        barraProgresso.style.width =
+            `${((indice + 1) / paginas.length) * 100}%`;
+
+    } else {
+        document.getElementById("paginaEsquerda").classList.remove("vazio");
+
+        const paginaEsquerda = indice > 0
+            ? paginas[indice - 1]
+            : null;
+
+        const paginaDireita = paginas[indice];
+
+        renderizarPagina(
+            esquerda,
+            numeroEsquerda,
+            paginaEsquerda,
+            indice
+        );
+
+        renderizarPagina(
+            direita,
+            numeroDireita,
+            paginaDireita,
+            indice + 1
+        );
+
+        indicador.textContent =
+            `Páginas ${indice === 0 ? 1 : indice}–${indice + 1} de ${paginas.length}`;
+
+        barraProgresso.style.width =
+            `${((indice + 1) / paginas.length) * 100}%`;
+    }
+
+    btnAnterior.disabled = indice === 0;
+    btnProximo.disabled = indice >= paginas.length - 1;
+
+    document.querySelectorAll(".ref").forEach(link => {
+        link.setAttribute("role", "button");
+        link.setAttribute("tabindex", "0");
+        link.setAttribute("aria-haspopup", "dialog");
+    });
+}
+
+function avancar() {
+    if (indice < paginas.length - 1) {
+        indice++;
+        renderizar();
+    }
+}
+
+function voltar() {
+    if (indice > 0) {
+        indice--;
+        renderizar();
+    }
+}
+
+btnAnterior.addEventListener("click", voltar);
+btnProximo.addEventListener("click", avancar);
+
+window.addEventListener("resize", renderizar);
+
+document.addEventListener("keydown", event => {
+    const modalAberto =
+        document.getElementById("modalBiblia").classList.contains("aberto");
+
+    if (modalAberto) {
+        if (event.key === "Escape") fecharBiblia();
+        return;
+    }
+
+    if (event.key === "ArrowRight") avancar();
+    if (event.key === "ArrowLeft") voltar();
+});
+
+
+/* =====================================================
+   POPUP DAS REFERÊNCIAS BÍBLICAS
+   ===================================================== */
+
+const modal = document.getElementById("modalBiblia");
+const tituloModal = document.getElementById("tituloModal");
+const textoModal = document.getElementById("textoModal");
+const fecharModal = document.getElementById("fecharModal");
+
+let elementoAnterior = null;
+
+function abrirBiblia(chave) {
+    const passagem = passagens[chave];
+
+    if (!passagem) {
+        tituloModal.textContent = "Referência não cadastrada";
+        textoModal.innerHTML =
+            "<p>O conteúdo desta referência ainda não foi incluído neste arquivo.</p>";
+    } else {
+        tituloModal.textContent = passagem.titulo;
+        textoModal.innerHTML = passagem.texto;
+    }
+
+    elementoAnterior = document.activeElement;
+    modal.classList.add("aberto");
+    document.body.style.overflow = "hidden";
+    fecharModal.focus();
+}
+
+function fecharBiblia() {
+    modal.classList.remove("aberto");
+    document.body.style.overflow = "";
+
+    if (elementoAnterior) {
+        elementoAnterior.focus();
+    }
+}
+
+document.addEventListener("click", event => {
+    const link = event.target.closest(".ref");
+
+    if (link) {
+        event.preventDefault();
+        abrirBiblia(link.dataset.ref);
+    }
+});
+
+document.addEventListener("keydown", event => {
+    const link = event.target.closest(".ref");
+
+    if (link && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        abrirBiblia(link.dataset.ref);
+    }
+});
+
+fecharModal.addEventListener("click", fecharBiblia);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        fecharBiblia();
+    }
+});
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+   ===================================================== */
+
+renderizar();
+</script>
+
+</body>
+</html>
