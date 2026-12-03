@@ -1,0 +1,2472 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+<title>Lição 8 — Ser Cheio do Espírito Santo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294b70;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --papel-escuro: #e9e0d0;
+    --texto: #302d28;
+    --texto-suave: #70695e;
+    --branco: #fff;
+    --sombra: rgba(0,0,0,.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #29415c 0%, #10243d 55%, #091827 100%);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+    font: inherit;
+}
+
+.topo {
+    text-align: center;
+    color: var(--dourado-claro);
+    padding: 22px 12px 12px;
+}
+
+.topo .marca {
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--dourado);
+}
+
+.topo h1 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: normal;
+    margin: 9px 0 4px;
+}
+
+.topo p {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    color: #d6dce4;
+}
+
+.area-livro {
+    width: min(1200px, 96vw);
+    margin: 18px auto 10px;
+}
+
+.livro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 690px;
+    background: var(--papel);
+    box-shadow: 0 22px 65px var(--sombra);
+    border: 1px solid rgba(229,212,174,.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.livro::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.12),
+        rgba(255,255,255,.35),
+        rgba(0,0,0,.10)
+    );
+    pointer-events: none;
+}
+
+.pagina {
+    position: relative;
+    min-width: 0;
+    padding: 54px 55px 65px;
+    background:
+        linear-gradient(90deg, rgba(120,95,55,.035), transparent 15%, transparent 85%, rgba(120,95,55,.035)),
+        var(--papel);
+    overflow: hidden;
+}
+
+.pagina-esquerda {
+    border-right: 1px solid rgba(125,105,70,.16);
+}
+
+.pagina-direita {
+    border-left: 1px solid rgba(125,105,70,.10);
+}
+
+.pagina-cabecalho {
+    border-bottom: 1px solid var(--dourado);
+    padding-bottom: 11px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    color: var(--azul);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.pagina-conteudo h2 {
+    color: var(--azul);
+    font-size: clamp(1.45rem, 2vw, 2rem);
+    line-height: 1.2;
+    font-weight: normal;
+    margin: 0 0 18px;
+}
+
+.pagina-conteudo h3 {
+    color: var(--azul-medio);
+    font-size: 1.1rem;
+    margin: 25px 0 9px;
+}
+
+.pagina-conteudo p {
+    font-size: .98rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0 0 15px;
+}
+
+.pagina-conteudo ul,
+.pagina-conteudo ol {
+    padding-left: 22px;
+    line-height: 1.75;
+    font-size: .94rem;
+}
+
+.pagina-conteudo li {
+    margin-bottom: 7px;
+}
+
+.pagina-rodape {
+    position: absolute;
+    left: 55px;
+    right: 55px;
+    bottom: 24px;
+    border-top: 1px solid rgba(185,154,92,.65);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: .68rem;
+    letter-spacing: .08em;
+}
+
+.numero-pagina {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.capa {
+    background:
+        linear-gradient(rgba(16,36,61,.93), rgba(16,36,61,.97)),
+        var(--azul);
+    color: var(--papel);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 100%;
+    padding: 45px 30px;
+}
+
+.capa .ornamento {
+    width: 85px;
+    height: 2px;
+    background: var(--dourado);
+    margin: 20px auto;
+}
+
+.capa .sobretitulo {
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    font-size: .72rem;
+    color: var(--dourado-claro);
+}
+
+.capa h2 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--papel);
+    margin: 20px 0;
+}
+
+.capa .subtitulo {
+    color: var(--dourado-claro);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.capa .curso {
+    margin-top: 42px;
+    color: #e9e0d0;
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    line-height: 1.9;
+}
+
+.destaque {
+    border-left: 3px solid var(--dourado);
+    background: rgba(185,154,92,.12);
+    padding: 15px 18px;
+    margin: 20px 0;
+}
+
+.destaque p {
+    margin: 0;
+}
+
+.destaque strong {
+    color: var(--azul);
+}
+
+.caixa-azul {
+    background: var(--azul);
+    color: var(--papel);
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.caixa-azul h3 {
+    color: var(--dourado-claro);
+    margin-top: 0;
+}
+
+.caixa-azul p {
+    color: var(--papel);
+}
+
+.ref {
+    display: inline;
+    color: #795b20;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--dourado);
+    font-weight: bold;
+    cursor: pointer;
+    white-space: normal;
+}
+
+.ref:hover,
+.ref:focus {
+    color: var(--azul);
+    background: rgba(185,154,92,.18);
+    outline: none;
+}
+
+.lista-principios {
+    list-style: none;
+    padding: 0 !important;
+    counter-reset: principio;
+}
+
+.lista-principios li {
+    counter-increment: principio;
+    position: relative;
+    padding: 9px 10px 9px 42px;
+    border-bottom: 1px solid rgba(185,154,92,.35);
+}
+
+.lista-principios li::before {
+    content: counter(principio);
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--dourado-claro);
+    text-align: center;
+    line-height: 25px;
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+}
+
+.navegacao {
+    width: min(1200px, 96vw);
+    margin: 18px auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+.nav-btn {
+    border: 1px solid var(--dourado);
+    background: var(--azul-medio);
+    color: var(--papel);
+    padding: 11px 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.indicador {
+    min-width: 150px;
+    text-align: center;
+    font-size: .85rem;
+}
+
+.progresso {
+    width: min(340px, 80vw);
+    height: 4px;
+    background: rgba(255,255,255,.2);
+    border-radius: 5px;
+    overflow: hidden;
+    flex-basis: 100%;
+    margin: 0 auto;
+}
+
+.progresso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--dourado);
+    transition: width .25s;
+}
+
+/* POPUP BÍBLICO */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(3,12,22,.78);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.aberto {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: min(680px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--papel);
+    border: 2px solid var(--dourado);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    padding: 28px 32px;
+    position: relative;
+}
+
+.modal-topo {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--dourado);
+    margin-bottom: 20px;
+}
+
+.modal-topo small {
+    font-family: Arial, sans-serif;
+    letter-spacing: .15em;
+    color: var(--dourado);
+    text-transform: uppercase;
+}
+
+.modal-topo h2 {
+    color: var(--azul);
+    font-size: 1.55rem;
+    font-weight: normal;
+    margin: 8px 35px 0 0;
+}
+
+.modal-texto {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--texto);
+}
+
+.modal-texto p {
+    margin: 0 0 13px;
+}
+
+.modal-texto .versiculo {
+    color: var(--azul);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.modal-aviso {
+    background: rgba(185,154,92,.14);
+    border-left: 3px solid var(--dourado);
+    padding: 11px 14px;
+    margin-top: 22px;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+.fechar-modal {
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--dourado);
+    background: var(--azul);
+    color: var(--papel);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.fechar-modal:hover {
+    background: var(--dourado);
+    color: var(--azul);
+}
+
+.vazio {
+    visibility: hidden;
+}
+
+@media (max-width: 760px) {
+    .area-livro {
+        width: 94vw;
+        margin-top: 10px;
+    }
+
+    .livro {
+        display: block;
+        min-height: 690px;
+    }
+
+    .livro::before {
+        display: none;
+    }
+
+    .pagina {
+        min-height: 690px;
+        padding: 35px 27px 65px;
+    }
+
+    .pagina-esquerda {
+        display: none;
+    }
+
+    .pagina-direita {
+        border: none;
+    }
+
+    .pagina-rodape {
+        left: 27px;
+        right: 27px;
+    }
+
+    .pagina-conteudo p {
+        font-size: .94rem;
+    }
+
+    .modal-conteudo {
+        padding: 24px 21px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .topo,
+    .navegacao,
+    .modal {
+        display: none !important;
+    }
+
+    .area-livro {
+        width: 100%;
+        margin: 0;
+    }
+
+    .livro {
+        display: block;
+        box-shadow: none;
+        border: none;
+        overflow: visible;
+    }
+
+    .livro::before {
+        display: none;
+    }
+
+    .pagina,
+    .pagina-esquerda,
+    .pagina-direita {
+        display: block !important;
+        min-height: 270mm;
+        page-break-after: always;
+        border: none;
+        overflow: visible;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="marca">Ministério Atalaia</div>
+    <h1>Discipulado Cristão</h1>
+    <p>Curso 8 • O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="area-livro">
+    <div class="livro" id="livro">
+
+        <section class="pagina pagina-esquerda" id="paginaEsquerda">
+            <div class="pagina-cabecalho">
+                <span>Ministério Atalaia</span>
+                <span>Discipulado Cristão</span>
+            </div>
+            <div class="pagina-conteudo" id="conteudoEsquerda"></div>
+            <div class="pagina-rodape">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span class="numero-pagina" id="numeroEsquerda"></span>
+            </div>
+        </section>
+
+        <section class="pagina pagina-direita" id="paginaDireita">
+            <div class="pagina-cabecalho">
+                <span>Curso 8 • Lição 8</span>
+                <span>O Espírito Santo</span>
+            </div>
+            <div class="pagina-conteudo" id="conteudoDireita"></div>
+            <div class="pagina-rodape">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span class="numero-pagina" id="numeroDireita"></span>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<nav class="navegacao" aria-label="Navegação do flipbook">
+    <button class="nav-btn" id="anterior" type="button">← Anterior</button>
+    <span class="indicador" id="indicador">Página 1 de 1</span>
+    <button class="nav-btn" id="proximo" type="button">Próxima →</button>
+    <div class="progresso"><span id="barraProgresso"></span></div>
+</nav>
+
+<!-- JANELA DOS TEXTOS BÍBLICOS -->
+
+<div class="modal" id="modalBiblia" role="dialog" aria-modal="true"
+     aria-labelledby="tituloModal">
+    <div class="modal-conteudo">
+        <button class="fechar-modal" id="fecharModal"
+                type="button" aria-label="Fechar">×</button>
+
+        <div class="modal-topo">
+            <small>Consulta bíblica</small>
+            <h2 id="tituloModal">Referência bíblica</h2>
+        </div>
+
+        <div class="modal-texto" id="textoModal"></div>
+
+        <div class="modal-aviso">
+            Conteúdo apresentado em síntese explicativa da passagem indicada.
+            Não constitui transcrição literal de uma edição bíblica.
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* =====================================================
+   PASSAGENS BÍBLICAS
+   Sínteses explicativas para consulta offline.
+   ===================================================== */
+
+const passagens = {
+
+    ef518: {
+        titulo: "Efésios 5:15–21",
+        texto: `
+            <p><span class="versiculo">Versículos 15–17.</span>
+            Paulo orienta os cristãos a viverem cuidadosamente, com sabedoria,
+            aproveitando bem o tempo e procurando compreender a vontade do Senhor.</p>
+            <p><span class="versiculo">Versículo 18.</span>
+            O apóstolo contrasta a embriaguez com a orientação para ser cheio
+            do Espírito Santo.</p>
+            <p><span class="versículos">Versículos 19–21.</span>
+            A plenitude é relacionada a cânticos, gratidão, louvor e submissão
+            mútua no temor de Cristo.</p>`
+    },
+
+    jo14: {
+        titulo: "João 14:16–27",
+        texto: `
+            <p>Jesus promete pedir ao Pai outro Consolador, que permaneceria
+            com os discípulos. O Espírito da verdade estaria com eles e neles.</p>
+            <p>Jesus também ensina que o Espírito Santo ensinaria todas as coisas
+            e faria os discípulos lembrarem de seus ensinamentos.</p>
+            <p>A passagem relaciona a presença do Espírito com a continuidade
+            da obra de Cristo e com a paz que Jesus concede aos seus seguidores.</p>`
+    },
+
+    jo15: {
+        titulo: "João 15:26–27",
+        texto: `
+            <p>Jesus apresenta o Consolador como o Espírito da verdade,
+            que procede do Pai e testifica a respeito de Cristo.</p>
+            <p>Os discípulos também são chamados a testemunhar, pois estiveram
+            com Jesus desde o princípio de seu ministério.</p>`
+    },
+
+    jo16: {
+        titulo: "João 16:7–15",
+        texto: `
+            <p>Jesus explica que a vinda do Consolador está relacionada
+            à continuidade da obra divina entre os discípulos.</p>
+            <p>O Espírito convence o mundo acerca do pecado, da justiça
+            e do juízo. Também conduz os discípulos à verdade e glorifica
+            Jesus Cristo.</p>`
+    },
+
+    atos1: {
+        titulo: "Atos 1:4–8",
+        texto: `
+            <p>Jesus orienta os discípulos a permanecerem em Jerusalém,
+            aguardando a promessa do Pai.</p>
+            <p>Ele anuncia que seriam batizados com o Espírito Santo
+            e receberiam poder para serem suas testemunhas em Jerusalém,
+            Judeia, Samaria e até os confins da terra.</p>`
+    },
+
+    atos2: {
+        titulo: "Atos 2:1–21",
+        texto: `
+            <p>No dia de Pentecostes, os discípulos estavam reunidos quando
+            veio do céu um som semelhante a um vento impetuoso. Línguas
+            como de fogo apareceram e repousaram sobre eles.</p>
+            <p>Cheios do Espírito Santo, começaram a falar em outras línguas,
+            conforme o Espírito lhes concedia.</p>
+            <p>Pessoas de diferentes povos ouviram as grandezas de Deus
+            em seus próprios idiomas. Pedro explicou o acontecimento
+            à luz da profecia de Joel.</p>`
+    },
+
+    atos4: {
+        titulo: "Atos 4:23–31",
+        texto: `
+            <p>Depois de enfrentarem ameaças, os discípulos se reuniram
+            e buscaram a Deus em oração.</p>
+            <p>Não pediram apenas que as dificuldades desaparecessem.
+            Pediram ousadia para continuar anunciando a Palavra.</p>
+            <p>Depois da oração, o lugar tremeu, todos foram cheios
+            do Espírito Santo e anunciavam a Palavra com ousadia.</p>`
+    },
+
+    atos6: {
+        titulo: "Atos 6:3–10",
+        texto: `
+            <p>A Igreja recebe orientação para escolher homens de boa reputação,
+            cheios do Espírito Santo e de sabedoria, para uma responsabilidade
+            importante na comunidade.</p>
+            <p>Estêvão é apresentado como homem cheio de fé e poder.
+            Seus opositores não conseguiam resistir à sabedoria e ao Espírito
+            com que ele falava.</p>`
+    },
+
+    atos11: {
+        titulo: "Atos 11:19–26",
+        texto: `
+            <p>Barnabé é enviado para acompanhar a obra em Antioquia.
+            Ao chegar, alegra-se ao perceber a graça de Deus e incentiva
+            os discípulos a permanecerem firmes no Senhor.</p>
+            <p>Ele é descrito como homem bom, cheio do Espírito Santo
+            e de fé. A passagem destaca seu caráter e seu serviço
+            na edificação da Igreja.</p>`
+    },
+
+    atos13: {
+        titulo: "Atos 13:1–12",
+        texto: `
+            <p>A Igreja em Antioquia estava envolvida em adoração e jejum
+            quando o Espírito Santo orientou a separação de Barnabé e Saulo
+            para uma missão.</p>
+            <p>O texto também relata Paulo cheio do Espírito Santo
+            diante de oposição ao Evangelho. A missão é apresentada
+            como obra conduzida por Deus.</p>`
+    },
+
+    rom8: {
+        titulo: "Romanos 8:1–17",
+        texto: `
+            <p>Paulo apresenta a vida no Espírito em contraste com a vida
+            dominada pela carne. Os que pertencem a Cristo não vivem
+            mais sob condenação.</p>
+            <p>O Espírito habita nos cristãos, dá vida, auxilia na luta
+            contra o pecado e testemunha que pertencem a Deus.</p>
+            <p>Os filhos de Deus são guiados pelo Espírito e recebem
+            a adoção, podendo clamar: Aba, Pai.</p>`
+    },
+
+    cor1: {
+        titulo: "1 Coríntios 6:18–20",
+        texto: `
+            <p>Paulo ensina que o corpo do cristão é templo do Espírito Santo,
+            que habita nele. A vida não deve ser conduzida como se o corpo
+            não tivesse relação com Deus.</p>
+            <p>O discípulo é chamado a glorificar a Deus também por meio
+            de sua conduta corporal.</p>`
+    },
+
+    cor3: {
+        titulo: "1 Coríntios 3:16–17",
+        texto: `
+            <p>Paulo lembra à comunidade que ela é santuário de Deus
+            e que o Espírito de Deus habita nela.</p>
+            <p>O ensino também adverte contra atitudes que destroem
+            a comunidade que pertence ao Senhor.</p>`
+    },
+
+    ef113: {
+        titulo: "Efésios 1:13–14",
+        texto: `
+            <p>Depois de ouvirem a mensagem da verdade e crerem em Cristo,
+            os cristãos são selados com o Espírito Santo da promessa.</p>
+            <p>O Espírito é apresentado como garantia da herança
+            até a redenção completa daqueles que pertencem a Deus.</p>`
+    },
+
+    gl516: {
+        titulo: "Gálatas 5:16–25",
+        texto: `
+            <p>Paulo apresenta a oposição entre a carne e o Espírito.
+            O cristão é chamado a andar no Espírito e não satisfazer
+            os desejos pecaminosos.</p>
+            <p>O texto apresenta as obras da carne e, em contraste,
+            o fruto do Espírito: amor, alegria, paz, longanimidade,
+            benignidade, bondade, fé, mansidão e domínio próprio.</p>
+            <p>O encerramento orienta aqueles que vivem pelo Espírito
+            a também andarem de acordo com Ele.</p>`
+    },
+
+    gl525: {
+        titulo: "Gálatas 5:25",
+        texto: `
+            <p>Paulo apresenta uma relação entre a vida recebida pelo Espírito
+            e a maneira de conduzir a existência. Quem vive pelo Espírito
+            deve também andar segundo a direção do Espírito.</p>`
+    },
+
+    cl316: {
+        titulo: "Colossenses 3:12–17",
+        texto: `
+            <p>Os cristãos são chamados a vestir-se de misericórdia,
+            bondade, humildade, mansidão e paciência. Devem suportar
+            e perdoar uns aos outros.</p>
+            <p>O amor deve unir essas virtudes. A Palavra de Cristo
+            deve habitar abundantemente na comunidade, produzindo ensino,
+            admoestação, cânticos, gratidão e uma vida orientada pelo Senhor.</p>`
+    },
+
+    pv201: {
+        titulo: "Provérbios 20:1",
+        texto: `
+            <p>O texto adverte que o vinho pode levar à zombaria
+            e a bebida forte pode provocar descontrole. A passagem
+            destaca o perigo de permitir que a bebida domine
+            o comportamento humano.</p>`
+    },
+
+    pv23: {
+        titulo: "Provérbios 23:29–35",
+        texto: `
+            <p>O texto descreve as consequências da embriaguez:
+            conflitos, ferimentos, confusão e perda de discernimento.</p>
+            <p>A advertência mostra como a bebida pode dominar
+            a pessoa e comprometer sua capacidade de agir com sabedoria.</p>`
+    },
+
+    rm12: {
+        titulo: "Romanos 12:1–2",
+        texto: `
+            <p>Paulo chama os cristãos a apresentarem o corpo como sacrifício
+            vivo, santo e agradável a Deus.</p>
+            <p>O texto também orienta a não se conformar com o padrão
+            deste mundo, mas a experimentar transformação pela renovação
+            da mente, para discernir a vontade de Deus.</p>`
+    },
+
+    cor14: {
+        titulo: "1 Coríntios 14:26–40",
+        texto: `
+            <p>Paulo ensina que as contribuições na reunião cristã devem
+            ter como finalidade a edificação da Igreja.</p>
+            <p>As manifestações precisam respeitar orientações e critérios
+            de avaliação. O apóstolo conclui que tudo deve ser feito
+            com decência e ordem, pois Deus não é Deus de confusão,
+            mas de paz.</p>`
+    },
+
+    tm17: {
+        titulo: "2 Timóteo 1:7",
+        texto: `
+            <p>Paulo lembra que Deus não concedeu um espírito de covardia,
+            mas de poder, amor e moderação.</p>
+            <p>O texto incentiva Timóteo a permanecer firme no testemunho
+            do Senhor, mesmo diante das dificuldades.</p>`
+    },
+
+    ts517: {
+        titulo: "1 Tessalonicenses 5:16–22",
+        texto: `
+            <p>Paulo orienta os cristãos a viverem com alegria,
+            oração constante e gratidão.</p>
+            <p>Também ensina a não apagar o Espírito nem desprezar
+            as profecias. Ao mesmo tempo, devem examinar todas as coisas,
+            conservar o que é bom e afastar-se de toda forma de mal.</p>`
+    },
+
+    ef430: {
+        titulo: "Efésios 4:25–32",
+        texto: `
+            <p>Paulo orienta a abandonar a mentira, a ira pecaminosa,
+            o furto, as palavras corruptas, a amargura e a malícia.</p>
+            <p>Em lugar dessas atitudes, o cristão deve falar a verdade,
+            trabalhar honestamente, edificar com suas palavras,
+            demonstrar bondade, misericórdia e perdão.</p>
+            <p>O apóstolo adverte que não se deve entristecer
+            o Espírito Santo de Deus.</p>`
+    },
+
+    atos7: {
+        titulo: "Atos 7:51–53",
+        texto: `
+            <p>Estêvão confronta a resistência persistente de seus ouvintes
+            à ação de Deus. Ele denuncia a rejeição dos mensageiros
+            e da verdade anunciada pelo Senhor.</p>
+            <p>A passagem alerta contra o endurecimento do coração
+            diante da Palavra e da vontade divina.</p>`
+    },
+
+    hb3: {
+        titulo: "Hebreus 3:7–14",
+        texto: `
+            <p>O texto recorda a desobediência de Israel no deserto
+            e adverte os cristãos a não endurecerem o coração.</p>
+            <p>A comunidade é chamada a encorajar-se diariamente
+            e permanecer firme na confiança em Cristo.</p>`
+    },
+
+    jo7: {
+        titulo: "João 7:37–39",
+        texto: `
+            <p>Jesus convida os que têm sede a irem a Ele e beberem.
+            Aquele que crê terá rios de água viva fluindo do seu interior.</p>
+            <p>O evangelista explica que Jesus falava a respeito do Espírito,
+            que seria recebido pelos que nele cressem.</p>`
+    },
+
+    jo13: {
+        titulo: "João 13:34–35",
+        texto: `
+            <p>Jesus entrega aos discípulos um novo mandamento:
+            que amem uns aos outros assim como Ele os amou.</p>
+            <p>O amor entre os discípulos seria uma marca reconhecível
+            de que pertencem a Jesus.</p>`
+    },
+
+    co1: {
+        titulo: "Colossenses 1:9–10",
+        texto: `
+            <p>Paulo ora para que os cristãos sejam cheios do conhecimento
+            da vontade de Deus, com sabedoria e entendimento espiritual.</p>
+            <p>O propósito é que vivam de maneira digna do Senhor,
+            agradando-lhe em tudo, frutificando em boas obras
+            e crescendo no conhecimento de Deus.</p>`
+    },
+
+    pe1: {
+        titulo: "1 Pedro 1:13–16",
+        texto: `
+            <p>Pedro chama os cristãos a viverem com esperança,
+            sobriedade e obediência. Não devem moldar sua conduta
+            segundo os antigos desejos.</p>
+            <p>O chamado à santidade alcança toda a maneira de viver,
+            porque Deus é santo.</p>`
+    },
+
+    ts43: {
+        titulo: "1 Tessalonicenses 4:1–8",
+        texto: `
+            <p>Paulo orienta os cristãos a viverem para agradar a Deus
+            e crescerem cada vez mais nessa caminhada.</p>
+            <p>A santificação é apresentada como vontade de Deus,
+            incluindo pureza, domínio do próprio corpo e respeito
+            ao próximo.</p>`
+    },
+
+    rm6: {
+        titulo: "Romanos 6:11–14",
+        texto: `
+            <p>Paulo ensina que os cristãos devem considerar-se mortos
+            para o pecado e vivos para Deus em Cristo Jesus.</p>
+            <p>O pecado não deve dominar a vida. O corpo e suas capacidades
+            devem ser apresentados a Deus como instrumentos de justiça.</p>`
+    },
+
+    cor13: {
+        titulo: "2 Coríntios 3:17–18",
+        texto: `
+            <p>Paulo ensina que onde está o Espírito do Senhor há liberdade.</p>
+            <p>Os cristãos contemplam a glória do Senhor e são transformados
+            progressivamente à sua imagem, pelo Espírito.</p>`
+    },
+
+    cor12: {
+        titulo: "1 Coríntios 12:4–11",
+        texto: `
+            <p>Existem diferentes dons, ministérios e operações,
+            mas a origem de todos eles está no mesmo Deus.</p>
+            <p>A manifestação do Espírito é concedida visando ao bem comum.
+            Paulo menciona manifestações como sabedoria, conhecimento,
+            fé, curas, milagres, profecia, discernimento de espíritos,
+            línguas e interpretação.</p>
+            <p>Todas são realizadas pelo mesmo Espírito,
+            que distribui a cada pessoa conforme sua vontade.</p>`
+    },
+
+    cor1212: {
+        titulo: "1 Coríntios 12:12–27",
+        texto: `
+            <p>Paulo compara a Igreja ao corpo humano. O corpo possui muitos
+            membros, cada um com uma função, mas todos pertencem
+            a uma única realidade.</p>
+            <p>Assim também acontece com a Igreja: muitos membros,
+            diferentes funções e uma só unidade em Cristo.
+            Nenhum membro deve considerar outro desnecessário.</p>`
+    },
+
+    cor1313: {
+        titulo: "1 Coríntios 13:1–13",
+        texto: `
+            <p>Paulo ensina que manifestações espirituais, conhecimento,
+            fé extraordinária e generosidade perdem seu verdadeiro valor
+            quando não são acompanhados pelo amor.</p>
+            <p>O amor é paciente e bondoso; não age com inveja,
+            arrogância ou egoísmo. Não se alegra com a injustiça,
+            mas com a verdade.</p>
+            <p>Os dons são importantes, mas o amor deve orientar
+            o exercício de todos eles.</p>`
+    },
+
+    rom814: {
+        titulo: "Romanos 8:14",
+        texto: `
+            <p>Paulo ensina que os que são guiados pelo Espírito de Deus
+            são filhos de Deus. A direção do Espírito está relacionada
+            à identidade e à vida daqueles que pertencem ao Senhor.</p>`
+    },
+
+    ef618: {
+        titulo: "Efésios 6:18",
+        texto: `
+            <p>Depois de apresentar a armadura de Deus, Paulo orienta
+            os cristãos a orarem em todo tempo no Espírito,
+            com perseverança e súplica por todos os santos.</p>`
+    },
+
+    jud20: {
+        titulo: "Judas 20–21",
+        texto: `
+            <p>Judas orienta os cristãos a edificarem-se na fé,
+            orarem no Espírito Santo, conservarem-se no amor de Deus
+            e aguardarem a misericórdia de Jesus Cristo para a vida eterna.</p>`
+    },
+
+    tm316: {
+        titulo: "2 Timóteo 3:16–17",
+        texto: `
+            <p>As Escrituras são apresentadas como inspiradas por Deus
+            e úteis para ensinar, repreender, corrigir e instruir em justiça.</p>
+            <p>Seu propósito é preparar o servo de Deus para toda boa obra.</p>`
+    },
+
+    hb412: {
+        titulo: "Hebreus 4:12",
+        texto: `
+            <p>A Palavra de Deus é apresentada como viva e eficaz,
+            capaz de discernir pensamentos e intenções do coração.</p>
+            <p>O texto destaca a profundidade com que a Palavra alcança
+            a vida humana.</p>`
+    },
+
+    at17: {
+        titulo: "Atos 17:10–12",
+        texto: `
+            <p>Os bereanos receberam a mensagem com interesse,
+            mas examinavam diariamente as Escrituras para verificar
+            se o ensino anunciado estava de acordo com elas.</p>
+            <p>O exemplo demonstra a importância de ouvir com disposição
+            e examinar com responsabilidade.</p>`
+    },
+
+    jo1614: {
+        titulo: "João 16:13–14",
+        texto: `
+            <p>Jesus ensina que o Espírito da verdade conduziria
+            os discípulos à verdade e glorificaria o próprio Cristo.</p>
+            <p>O Espírito não atua para promover a vaidade humana,
+            mas para revelar e honrar a obra de Jesus.</p>`
+    },
+
+    pe410: {
+        titulo: "1 Pedro 4:10–11",
+        texto: `
+            <p>Cada pessoa deve servir aos outros com o dom que recebeu,
+            como boa administradora da multiforme graça de Deus.</p>
+            <p>Quem fala deve fazê-lo de acordo com a Palavra de Deus;
+            quem serve deve fazê-lo com a capacidade que Deus concede.
+            Em tudo, Deus deve ser glorificado por meio de Jesus Cristo.</p>`
+    },
+
+    ef4: {
+        titulo: "Efésios 4:1–16",
+        texto: `
+            <p>Paulo chama a Igreja à unidade, humildade, mansidão,
+            paciência e amor. Cristo concede diferentes ministérios
+            para preparar os santos para o serviço.</p>
+            <p>O propósito é a edificação do corpo, a maturidade
+            e a unidade da fé. A comunidade cresce quando cada parte
+            realiza sua função em amor.</p>`
+    },
+
+    mt5: {
+        titulo: "Mateus 5:13–16",
+        texto: `
+            <p>Jesus compara seus discípulos ao sal da terra
+            e à luz do mundo.</p>
+            <p>As boas obras devem ser vistas de maneira que as pessoas
+            glorifiquem o Pai que está nos céus.</p>`
+    },
+
+    fm4: {
+        titulo: "Filipenses 4:4–8",
+        texto: `
+            <p>Paulo orienta os cristãos a se alegrarem no Senhor,
+            demonstrarem moderação e apresentarem suas necessidades
+            a Deus em oração e gratidão.</p>
+            <p>A paz de Deus guarda o coração e os pensamentos.
+            O apóstolo também orienta a ocupar a mente com aquilo
+            que é verdadeiro, honesto, justo, puro e digno de louvor.</p>`
+    },
+
+    tg1: {
+        titulo: "Tiago 1:22–25",
+        texto: `
+            <p>Tiago adverte que não basta ouvir a Palavra;
+            é necessário praticá-la.</p>
+            <p>Quem apenas ouve e não pratica engana a si mesmo.
+            A verdadeira resposta à Palavra envolve obediência.</p>`
+    },
+
+    jo15: {
+        titulo: "João 15:4–8",
+        texto: `
+            <p>Jesus utiliza a imagem da videira e dos ramos para ensinar
+            a necessidade de permanecer nele.</p>
+            <p>O ramo não produz fruto por si mesmo. Da mesma maneira,
+            os discípulos precisam permanecer em Cristo para frutificar.
+            O Pai é glorificado quando produzem muito fruto.</p>`
+    },
+
+    rm5: {
+        titulo: "Romanos 5:1–5",
+        texto: `
+            <p>Paulo ensina que, justificados pela fé, os cristãos
+            têm paz com Deus por meio de Jesus Cristo.</p>
+            <p>O amor de Deus é derramado no coração pelo Espírito Santo,
+            que foi concedido aos que creem.</p>`
+    },
+
+    tg3: {
+        titulo: "Tiago 3:1–12",
+        texto: `
+            <p>Tiago apresenta a língua como um pequeno membro capaz
+            de produzir grandes consequências.</p>
+            <p>O texto adverte contra o uso destrutivo das palavras
+            e chama o cristão a demonstrar coerência entre sua fé
+            e aquilo que fala.</p>`
+    },
+
+    pe2: {
+        titulo: "1 Pedro 2:11–12",
+        texto: `
+            <p>Pedro chama os cristãos a manterem uma conduta honesta
+            diante da sociedade.</p>
+            <p>Mesmo diante de acusações, as boas obras devem ser
+            evidentes, de maneira que Deus seja glorificado.</p>`
+    }
+
+};
+
+
+/* =====================================================
+   CONTEÚDO DO FLIPBOOK
+   ===================================================== */
+
+const paginas = [
+
+{
+    capa: true,
+    html: `
+        <div class="capa">
+            <div class="sobretitulo">Ministério Atalaia</div>
+            <div class="ornamento"></div>
+            <div class="sobretitulo">Discipulado Cristão</div>
+            <h2>Ser Cheio do<br>Espírito Santo</h2>
+            <div class="ornamento"></div>
+            <div class="subtitulo">
+                Uma vida de comunhão, submissão,<br>
+                santificação e poder espiritual
+            </div>
+            <div class="curso">
+                CURSO 8 — O ESPÍRITO SANTO NA VIDA DO DISCÍPULO<br>
+                LIÇÃO 8<br>
+                Texto-chave: <a class="ref" data-ref="ef518">Efésios 5:18</a>
+            </div>
+        </div>`
+},
+
+{
+    html: `
+        <h2>Apresentação da lição</h2>
+
+        <p>A vida cristã não foi estabelecida para ser vivida exclusivamente
+        por meio da capacidade humana. Deus não espera que seus discípulos
+        enfrentem as lutas espirituais, desenvolvam o caráter de Cristo
+        e cumpram a missão da Igreja dependendo apenas de força de vontade
+        ou habilidades pessoais.</p>
+
+        <p>A vida cristã exige dependência do Espírito Santo. Jesus prometeu
+        aos discípulos outro Consolador, que permaneceria com eles,
+        ensinaria e os conduziria à verdade
+        (<a class="ref" data-ref="jo14">João 14:16–27</a>;
+        <a class="ref" data-ref="jo16">João 16:7–15</a>).</p>
+
+        <div class="destaque">
+            <p><strong>Verdade central:</strong> ser cheio do Espírito Santo
+            significa viver em contínua dependência da presença e da direção
+            de Deus, permitindo que sua vontade transforme nosso caráter,
+            nossas decisões e nosso serviço cristão.</p>
+        </div>
+
+        <h3>Objetivos de aprendizagem</h3>
+        <ul>
+            <li>Compreender o significado bíblico de ser cheio do Espírito.</li>
+            <li>Distinguir a habitação do Espírito da plenitude espiritual.</li>
+            <li>Reconhecer a importância da oração e da Palavra.</li>
+            <li>Entender a relação entre plenitude, santificação e obediência.</li>
+            <li>Identificar evidências de uma vida conduzida pelo Espírito.</li>
+            <li>Compreender a relação entre dons espirituais e fruto do Espírito.</li>
+        </ul>
+
+        <h3>Textos principais</h3>
+        <p><a class="ref" data-ref="ef518">Efésios 5:18</a>;
+        <a class="ref" data-ref="atos1">Atos 1:4–8</a>;
+        <a class="ref" data-ref="gl516">Gálatas 5:16–25</a>.</p>`
+},
+
+{
+    html: `
+        <h2>Introdução — O chamado para uma vida cheia do Espírito</h2>
+
+        <p>O Espírito Santo não é uma energia impessoal ou simplesmente
+        uma manifestação emocional. As Escrituras o apresentam como aquele
+        que ensina, testifica, guia, intercede e distribui dons.</p>
+
+        <p>Jesus prometeu que o Consolador estaria com seus discípulos
+        e neles. Ele os ensinaria e faria lembrar as palavras de Cristo
+        (<a class="ref" data-ref="jo14">João 14:16–27</a>).
+        O Espírito também testificaria de Jesus
+        (<a class="ref" data-ref="jo15">João 15:26–27</a>)
+        e conduziria os discípulos à verdade
+        (<a class="ref" data-ref="jo16">João 16:7–15</a>).</p>
+
+        <p>Por isso, estudar a plenitude do Espírito é estudar uma dimensão
+        essencial da vida cristã: a comunhão e a submissão do discípulo
+        à presença e à direção de Deus.</p>
+
+        <div class="caixa-azul">
+            <h3>O mandamento apostólico</h3>
+            <p>Em <a class="ref" data-ref="ef518">Efésios 5:18</a>,
+            Paulo orienta a Igreja a não se entregar à embriaguez,
+            mas a ser cheia do Espírito Santo. Essa instrução não é
+            reservada exclusivamente aos líderes ou pregadores.
+            Ela faz parte da orientação à comunidade cristã.</p>
+        </div>
+
+        <p>A pergunta que orienta esta lição é: como o discípulo de Jesus
+        pode desenvolver uma vida continuamente cheia e conduzida
+        pelo Espírito Santo?</p>`
+},
+
+{
+    html: `
+        <h2>1. O mandamento de ser cheio do Espírito Santo</h2>
+
+        <h3>1.1. O contexto de Efésios 5:18</h3>
+
+        <p>Para compreender corretamente o mandamento, precisamos observar
+        os versículos anteriores. Em <a class="ref" data-ref="ef518">Efésios 5:15–21</a>,
+        Paulo orienta os cristãos a viverem cuidadosamente, não como
+        insensatos, mas como sábios, aproveitando bem o tempo e procurando
+        compreender a vontade do Senhor.</p>
+
+        <p>Em seguida, apresenta o contraste entre a embriaguez
+        e a plenitude do Espírito. A comparação mostra duas formas
+        diferentes de influência sobre a vida humana.</p>
+
+        <p>A embriaguez compromete o discernimento e pode levar à perda
+        do domínio próprio. Em contraste, a plenitude do Espírito deve
+        produzir uma vida orientada pela vontade de Deus.</p>
+
+        <p>Leia também <a class="ref" data-ref="pv201">Provérbios 20:1</a>,
+        <a class="ref" data-ref="pv23">Provérbios 23:29–35</a>
+        e <a class="ref" data-ref="tm17">2 Timóteo 1:7</a>.</p>
+
+        <h3>1.2. Uma orientação para toda a Igreja</h3>
+
+        <p>Paulo não apresenta a plenitude do Espírito como experiência
+        reservada a uma categoria especial de cristãos. O mandamento
+        é dirigido à comunidade.</p>
+
+        <p>A vida cheia do Espírito não deve ser considerada assunto
+        secundário, destinado somente àqueles que exercem funções
+        ministeriais. Todo discípulo precisa desenvolver uma vida
+        de dependência do Senhor.</p>
+
+        <p>Veja os exemplos de <a class="ref" data-ref="atos6">Atos 6:3–10</a>,
+        <a class="ref" data-ref="atos11">Atos 11:19–26</a>
+        e <a class="ref" data-ref="atos13">Atos 13:1–12</a>.</p>`
+},
+
+{
+    html: `
+        <h2>1.3. Uma vida sob a direção do Espírito</h2>
+
+        <p>A expressão traduzida como "enchei-vos do Espírito" apresenta
+        uma orientação para a vida da comunidade cristã. No texto grego,
+        o verbo está no imperativo e possui forma passiva. Sua construção
+        é tradicionalmente compreendida como uma orientação de caráter
+        contínuo.</p>
+
+        <p>A ênfase não é simplesmente alcançar uma experiência isolada,
+        mas viver em constante dependência da ação do Espírito Santo.</p>
+
+        <p>Ser cheio do Espírito significa permitir que a presença
+        e a direção de Deus influenciem todas as dimensões da existência.</p>
+
+        <ul>
+            <li>Pensamentos — <a class="ref" data-ref="fm4">Filipenses 4:4–8</a>.</li>
+            <li>Palavras — <a class="ref" data-ref="ef430">Efésios 4:25–32</a>.</li>
+            <li>Decisões — <a class="ref" data-ref="rm12">Romanos 12:1–2</a>.</li>
+            <li>Relacionamentos — <a class="ref" data-ref="jo13">João 13:34–35</a>.</li>
+            <li>Serviço cristão — <a class="ref" data-ref="pe410">1 Pedro 4:10–11</a>.</li>
+            <li>Conduta diária — <a class="ref" data-ref="cl316">Colossenses 3:12–17</a>.</li>
+        </ul>
+
+        <h3>1.4. A plenitude não elimina a responsabilidade</h3>
+
+        <p>Estar cheio do Espírito não significa agir sem consciência,
+        sem equilíbrio ou sem responsabilidade. O Espírito Santo produz
+        domínio próprio e conduz o cristão a uma vida de sabedoria.</p>
+
+        <p>Leia <a class="ref" data-ref="gl516">Gálatas 5:16–25</a>,
+        <a class="ref" data-ref="tm17">2 Timóteo 1:7</a>
+        e <a class="ref" data-ref="cor14">1 Coríntios 14:26–40</a>.</p>
+
+        <div class="destaque">
+            <p><strong>Aplicação:</strong> o discípulo cheio do Espírito
+            não abandona o equilíbrio. Sua vida está sendo transformada
+            pela direção de Deus.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>2. A habitação do Espírito e a plenitude</h2>
+
+        <h3>2.1. O Espírito Santo habita naquele que pertence a Cristo</h3>
+
+        <p>A Bíblia ensina que o Espírito Santo habita nos que pertencem
+        a Jesus. Em <a class="ref" data-ref="rom8">Romanos 8:1–17</a>,
+        Paulo afirma que aquele que não tem o Espírito de Cristo
+        não pertence a Cristo.</p>
+
+        <p>Em <a class="ref" data-ref="cor1">1 Coríntios 6:18–20</a>,
+        o corpo do cristão é apresentado como templo do Espírito Santo.
+        Em <a class="ref" data-ref="ef113">Efésios 1:13–14</a>,
+        os que creem são selados com o Espírito Santo da promessa.</p>
+
+        <p>Essas passagens demonstram que a presença do Espírito
+        não é privilégio reservado a uma elite ministerial.</p>
+
+        <h3>2.2. A plenitude deve ser cultivada</h3>
+
+        <p>Embora o Espírito habite no cristão, Paulo continua apresentando
+        o mandamento de ser cheio do Espírito
+        (<a class="ref" data-ref="ef518">Efésios 5:18</a>).</p>
+
+        <p>Não devemos confundir a realidade da habitação do Espírito
+        com a responsabilidade de viver em submissão à sua direção.</p>
+
+        <p>O cristão não deve se acomodar à ideia de que, por já ter
+        recebido o Espírito, não precisa buscar comunhão, santificação
+        e crescimento espiritual.</p>
+
+        <p>Leia <a class="ref" data-ref="gl525">Gálatas 5:25</a>,
+        <a class="ref" data-ref="co1">Colossenses 1:9–10</a>
+        e <a class="ref" data-ref="pe1">1 Pedro 1:13–16</a>.</p>`
+},
+
+{
+    html: `
+        <h2>2.3. A plenitude e o revestimento de poder</h2>
+
+        <p>Em <a class="ref" data-ref="atos1">Atos 1:4–8</a>,
+        Jesus promete aos discípulos que receberiam poder ao descer
+        sobre eles o Espírito Santo. Esse poder estava relacionado
+        à missão de testemunhar de Cristo.</p>
+
+        <p>A promessa foi cumprida de maneira marcante no dia de Pentecostes,
+        conforme <a class="ref" data-ref="atos2">Atos 2:1–21</a>.</p>
+
+        <p>É importante perceber que a ação do Espírito Santo não se limita
+        ao fortalecimento individual. Ela também capacita a Igreja
+        para cumprir a missão recebida de Jesus.</p>
+
+        <ul>
+            <li><a class="ref" data-ref="atos1">Atos 1:4–8</a> — Poder para testemunhar.</li>
+            <li><a class="ref" data-ref="atos2">Atos 2:1–21</a> — O derramamento no Pentecostes.</li>
+            <li><a class="ref" data-ref="atos4">Atos 4:23–31</a> — Ousadia para anunciar a Palavra.</li>
+            <li><a class="ref" data-ref="atos13">Atos 13:1–12</a> — Direção do Espírito na missão.</li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> a plenitude do Espírito deve
+            ser compreendida dentro do propósito de Deus: formar discípulos
+            semelhantes a Cristo e capacitar a Igreja para testemunhar
+            do Evangelho.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>3. Ser cheio do Espírito é uma experiência contínua</h2>
+
+        <h3>3.1. Pentecostes: o derramamento prometido</h3>
+
+        <p><a class="ref" data-ref="atos2">Atos 2:1–21</a> relata um dos
+        acontecimentos mais importantes da história da Igreja.
+        Os discípulos estavam reunidos em Jerusalém, aguardando
+        o cumprimento da promessa de Jesus.</p>
+
+        <p>Então veio do céu um som semelhante a um vento impetuoso,
+        apareceram línguas repartidas como que de fogo, e todos foram
+        cheios do Espírito Santo.</p>
+
+        <p>Pedro explicou o acontecimento à luz da profecia de Joel
+        (<a class="ref" data-ref="atos2">Atos 2:14–21</a>).
+        O Pentecostes demonstra que Deus cumpre suas promessas
+        e capacita seu povo para a missão.</p>
+
+        <h3>3.2. Atos 4: uma nova manifestação de plenitude</h3>
+
+        <p>Em <a class="ref" data-ref="atos4">Atos 4:23–31</a>,
+        os discípulos enfrentam ameaças por causa da pregação do Evangelho.
+        Em vez de abandonar a missão, reúnem-se em oração e pedem
+        ousadia para anunciar a Palavra.</p>
+
+        <p>Depois da oração, o lugar tremeu, todos foram cheios do Espírito
+        Santo e anunciavam a Palavra de Deus com ousadia.</p>`
+},
+
+{
+    html: `
+        <h2>3.3. Não viver apenas das experiências do passado</h2>
+
+        <p>Esse episódio mostra que a experiência da plenitude não deve
+        ser tratada como algo restrito ao primeiro momento de Pentecostes.
+        Os discípulos precisavam continuar dependendo de Deus
+        diante de novos desafios.</p>
+
+        <p>A vida espiritual não pode depender exclusivamente das experiências
+        que alguém teve anos atrás. Um testemunho antigo pode fortalecer
+        a fé, mas não substitui a comunhão presente com Deus.</p>
+
+        <p>Assim como o corpo precisa de alimento diariamente,
+        a vida espiritual necessita de uma relação contínua com o Senhor.</p>
+
+        <ul>
+            <li><a class="ref" data-ref="atos4">Atos 4:23–31</a> — Oração e ousadia.</li>
+            <li><a class="ref" data-ref="atos13">Atos 13:9–12</a> — Paulo cheio do Espírito.</li>
+            <li><a class="ref" data-ref="jud20">Judas 20–21</a> — Edificação e oração.</li>
+            <li><a class="ref" data-ref="ts517">1 Tessalonicenses 5:16–22</a> — Perseverança espiritual.</li>
+        </ul>
+
+        <div class="caixa-azul">
+            <h3>Princípio espiritual</h3>
+            <p>Uma experiência de ontem não substitui a comunhão de hoje.
+            O discípulo deve cultivar diariamente sua dependência de Deus.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>4. Como cultivar uma vida cheia do Espírito?</h2>
+
+        <h3>4.1. Cultivar uma vida de oração</h3>
+
+        <p>A oração é indispensável à vida cristã. Por meio dela,
+        o discípulo expressa dependência de Deus, apresenta suas necessidades,
+        intercede por outras pessoas, confessa seus pecados e busca direção.</p>
+
+        <p><a class="ref" data-ref="jud20">Judas 20–21</a> orienta os cristãos
+        a edificarem-se na fé e orarem no Espírito Santo.
+        Em <a class="ref" data-ref="ef618">Efésios 6:18</a>,
+        Paulo também ensina a orar em todo tempo no Espírito,
+        com perseverança e súplica por todos os santos.</p>
+
+        <p>A oração não deve ser apenas uma reação diante das crises.
+        Deve fazer parte da rotina do discípulo.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li><a class="ref" data-ref="jo14">Mateus 6:5–13</a> — Jesus ensina sobre a oração.</li>
+            <li><a class="ref" data-ref="atos2">Atos 2:42</a> — Perseverança na oração e comunhão.</li>
+            <li><a class="ref" data-ref="atos4">Atos 4:23–31</a> — Oração diante das ameaças.</li>
+            <li><a class="ref" data-ref="ef618">Efésios 6:18</a> — Oração em todo tempo.</li>
+            <li><a class="ref" data-ref="jud20">Judas 20–21</a> — Orar no Espírito Santo.</li>
+        </ul>`
+},
+
+{
+    html: `
+        <h2>4.2. Alimentar-se da Palavra de Deus</h2>
+
+        <p>O Espírito Santo não conduz o cristão contra a Palavra de Deus.
+        As Escrituras são fundamentais para o discernimento, a correção
+        e a formação do caráter.</p>
+
+        <p><a class="ref" data-ref="cl316">Colossenses 3:12–17</a> orienta
+        que a Palavra de Cristo habite abundantemente nos cristãos.
+        <a class="ref" data-ref="ef518">Efésios 5:18–21</a> apresenta
+        semelhanças importantes: ambos os textos relacionam a vida orientada
+        por Deus com cânticos, gratidão e atitudes que alcançam
+        a comunidade cristã.</p>
+
+        <p>Essa relação demonstra que uma vida cheia do Espírito
+        não pode ser separada de uma vida fundamentada na Palavra.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Salmo 1:1–3 — O prazer na lei do Senhor.</li>
+            <li>Salmo 119:9–11 — Guardar a Palavra no coração.</li>
+            <li>Salmo 119:105 — A Palavra como lâmpada e luz.</li>
+            <li>João 17:17 — A Palavra de Deus é a verdade.</li>
+            <li><a class="ref" data-ref="tm316">2 Timóteo 3:16–17</a> — A inspiração e utilidade das Escrituras.</li>
+            <li><a class="ref" data-ref="hb412">Hebreus 4:12</a> — A Palavra viva e eficaz.</li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Aplicação:</strong> o discípulo deve ler, estudar,
+            memorizar, meditar e praticar a Palavra. Não basta acumular
+            informações bíblicas; é necessário permitir que as Escrituras
+            corrijam pensamentos e atitudes.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>4.3. Abandonar o pecado e buscar a santificação</h2>
+
+        <p>Uma vida de plenitude espiritual não combina com uma postura
+        deliberada de resistência à vontade de Deus. A santificação
+        é apresentada nas Escrituras como vontade de Deus para seu povo.</p>
+
+        <p>Em <a class="ref" data-ref="ts43">1 Tessalonicenses 4:1–8</a>,
+        Paulo ensina que a vontade de Deus é a santificação dos cristãos.</p>
+
+        <p>Isso não significa que o discípulo nunca enfrentará tentações.
+        Significa que não deve tratar o pecado como algo normal,
+        aceitável ou inofensivo.</p>
+
+        <p>A vida cristã exige arrependimento, confissão, renúncia
+        e transformação.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Salmo 51:1–12 — A oração de arrependimento de Davi.</li>
+            <li>Provérbios 28:13 — Confessar e deixar o pecado.</li>
+            <li><a class="ref" data-ref="rm6">Romanos 6:11–14</a> — Não permitir que o pecado reine.</li>
+            <li><a class="ref" data-ref="rm12">Romanos 12:1–2</a> — Renovação da mente.</li>
+            <li><a class="ref" data-ref="ts43">1 Tessalonicenses 4:1–8</a> — Santificação na conduta.</li>
+            <li><a class="ref" data-ref="pe1">1 Pedro 1:13–16</a> — Ser santo em toda maneira de viver.</li>
+        </ul>`
+},
+
+{
+    html: `
+        <h2>4.4. Obedecer à direção do Espírito Santo</h2>
+
+        <p><a class="ref" data-ref="gl525">Gálatas 5:25</a> declara que,
+        se vivemos em Espírito, devemos também andar em Espírito.</p>
+
+        <p>O texto apresenta uma relação entre a nova vida recebida de Deus
+        e a maneira de conduzir a existência. O discípulo não deve apenas
+        falar sobre o Espírito Santo. Precisa demonstrar, em sua conduta,
+        que deseja obedecer à vontade de Deus.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li><a class="ref" data-ref="jo14">João 14:15–17</a> — Amor por Cristo e promessa do Consolador.</li>
+            <li><a class="ref" data-ref="jo16">João 16:13</a> — O Espírito da verdade.</li>
+            <li><a class="ref" data-ref="rom814">Romanos 8:14</a> — Ser guiado pelo Espírito.</li>
+            <li><a class="ref" data-ref="gl516">Gálatas 5:16</a> — Andar no Espírito.</li>
+            <li><a class="ref" data-ref="ef4">Efésios 4:1–3</a> — Andar de maneira digna da vocação.</li>
+        </ul>
+
+        <h3>Como discernir a direção do Espírito?</h3>
+
+        <p>O cristão precisa examinar suas decisões à luz de princípios
+        bíblicos. Uma impressão pessoal, uma emoção intensa ou uma experiência
+        extraordinária não deve ser considerada automaticamente
+        uma orientação divina.</p>`
+},
+
+{
+    html: `
+        <h2>4.5. Discernir a direção espiritual</h2>
+
+        <p>A direção atribuída ao Espírito deve ser examinada pelas Escrituras
+        e produzir resultados coerentes com a verdade de Deus.</p>
+
+        <p>Os bereanos são um exemplo importante. Eles receberam a mensagem
+        com disposição, mas examinavam diariamente as Escrituras
+        para verificar o ensino anunciado
+        (<a class="ref" data-ref="at17">Atos 17:10–12</a>).</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Isaías 8:20 — A importância da lei e do testemunho.</li>
+            <li><a class="ref" data-ref="jo1614">João 16:13–14</a> — O Espírito glorifica Cristo.</li>
+            <li><a class="ref" data-ref="at17">Atos 17:10–12</a> — Examinar as Escrituras.</li>
+            <li><a class="ref" data-ref="rm12">Romanos 12:2</a> — Discernir a vontade de Deus.</li>
+            <li><a class="ref" data-ref="ts517">1 Tessalonicenses 5:19–22</a> — Examinar tudo e reter o que é bom.</li>
+            <li>1 João 4:1 — Provar os espíritos.</li>
+        </ul>
+
+        <div class="caixa-azul">
+            <h3>Princípio de discernimento</h3>
+            <p>Não aceite uma mensagem apenas porque foi acompanhada
+            de uma experiência impressionante. Examine seu conteúdo,
+            sua coerência com as Escrituras e os frutos que produz.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>5. Evidências de uma vida cheia do Espírito</h2>
+
+        <h3>5.1. O fruto do Espírito</h3>
+
+        <p>Em <a class="ref" data-ref="gl516">Gálatas 5:22–23</a>,
+        Paulo apresenta o fruto do Espírito: amor, alegria, paz,
+        longanimidade, benignidade, bondade, fé, mansidão
+        e domínio próprio.</p>
+
+        <p>Essas características revelam a atuação do Espírito
+        na formação do caráter cristão. O fruto não é uma lista
+        de habilidades para exibição pública. Ele demonstra
+        a transformação que deve alcançar o comportamento cotidiano.</p>
+
+        <h3>Amor</h3>
+        <p>O amor é uma das marcas fundamentais do discípulo de Jesus.
+        <a class="ref" data-ref="jo13">João 13:34–35</a> apresenta
+        o amor entre os discípulos como sinal de que pertencem a Cristo.
+        Veja também <a class="ref" data-ref="cor1313">1 Coríntios 13</a>.</p>
+
+        <h3>Alegria e paz</h3>
+        <p>A alegria cristã não depende exclusivamente de circunstâncias
+        favoráveis. A paz está relacionada à reconciliação com Deus
+        e à confiança em sua presença
+        (<a class="ref" data-ref="rm5">Romanos 5:1–5</a>;
+        <a class="ref" data-ref="fm4">Filipenses 4:4–8</a>).</p>`
+},
+
+{
+    html: `
+        <h2>5.2. As demais características do fruto</h2>
+
+        <h3>Longanimidade</h3>
+        <p>É a capacidade de suportar dificuldades e tratar outras pessoas
+        com paciência. Leia Efésios 4:2 e Colossenses 3:12–13.</p>
+
+        <h3>Benignidade e bondade</h3>
+        <p>Demonstram uma disposição para agir com generosidade,
+        misericórdia e retidão. Leia Efésios 4:32 e Colossenses 3:12.</p>
+
+        <h3>Fé e fidelidade</h3>
+        <p>A vida conduzida pelo Espírito deve demonstrar confiança em Deus
+        e fidelidade nos compromissos. Leia Romanos 1:17 e Hebreus 11:1–6.</p>
+
+        <h3>Mansidão</h3>
+        <p>Mansidão não significa fraqueza, mas uma postura de humildade,
+        equilíbrio e submissão a Deus. Leia Mateus 5:5 e Gálatas 6:1.</p>
+
+        <h3>Temperança ou domínio próprio</h3>
+        <p>É a capacidade de controlar desejos, impulsos e atitudes.
+        Leia Provérbios 16:32, Gálatas 5:23 e 2 Timóteo 1:7.</p>
+
+        <div class="destaque">
+            <p><strong>Aplicação:</strong> o fruto do Espírito deve ser
+            percebido na maneira como o discípulo reage às dificuldades,
+            trata as pessoas, administra suas emoções e toma decisões.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>5.3. Transformação à imagem de Cristo</h2>
+
+        <p>Em <a class="ref" data-ref="cor13">2 Coríntios 3:17–18</a>,
+        Paulo ensina que os cristãos são transformados progressivamente
+        à imagem do Senhor, pelo Espírito.</p>
+
+        <p>A atuação do Espírito não está limitada ao ambiente do culto.
+        Ele deseja transformar a vida familiar, os relacionamentos,
+        a maneira de falar, as decisões, a administração dos recursos
+        e o comportamento diante das dificuldades.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Romanos 8:29 — Ser conformado à imagem de Cristo.</li>
+            <li><a class="ref" data-ref="cor13">2 Coríntios 3:17–18</a> — Transformação pelo Espírito.</li>
+            <li><a class="ref" data-ref="ef4">Efésios 4:13–15</a> — Crescimento em maturidade.</li>
+            <li><a class="ref" data-ref="cl316">Colossenses 3:12–17</a> — Revestir-se de virtudes cristãs.</li>
+            <li>1 Pedro 2:21 — Seguir as pisadas de Cristo.</li>
+        </ul>
+
+        <p>Uma pessoa pode conhecer muitos textos bíblicos, exercer atividades
+        ministeriais e demonstrar habilidades espirituais. Entretanto,
+        precisa também apresentar o caráter de Cristo.</p>`
+},
+
+{
+    html: `
+        <h2>5.4. O caráter deve acompanhar o serviço espiritual</h2>
+
+        <p>A Bíblia não apresenta dons e manifestações espirituais
+        como substitutos do amor e da maturidade.</p>
+
+        <p>Em <a class="ref" data-ref="cor1313">1 Coríntios 13:1–13</a>,
+        Paulo ensina que, mesmo que alguém fale línguas, profetize,
+        conheça mistérios ou demonstre fé extraordinária,
+        sem amor nada disso aproveita.</p>
+
+        <p>Esse ensino é fundamental para evitar uma espiritualidade
+        baseada apenas em manifestações externas.</p>
+
+        <ul>
+            <li><a class="ref" data-ref="cor12">1 Coríntios 12:4–11</a> — Diversidade de dons.</li>
+            <li><a class="ref" data-ref="cor1313">1 Coríntios 13:1–13</a> — A superioridade do amor.</li>
+            <li><a class="ref" data-ref="cor14">1 Coríntios 14:26–40</a> — Edificação e ordem.</li>
+            <li><a class="ref" data-ref="gl516">Gálatas 5:16–25</a> — O fruto do Espírito.</li>
+            <li><a class="ref" data-ref="cl316">Colossenses 3:12–17</a> — Virtudes cristãs.</li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> dons e manifestações não substituem
+            o caráter. O serviço cristão precisa ser acompanhado
+            de amor e maturidade.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>6. Plenitude e dons espirituais</h2>
+
+        <h3>6.1. Os dons são distribuídos pelo Espírito</h3>
+
+        <p>A plenitude do Espírito também está relacionada à capacitação
+        para o serviço cristão. O Espírito Santo distribui dons à Igreja
+        para a edificação do corpo de Cristo e o cumprimento da missão.</p>
+
+        <p>Em <a class="ref" data-ref="cor12">1 Coríntios 12:4–11</a>,
+        Paulo apresenta a diversidade das operações do Espírito
+        e ensina que a manifestação é concedida visando ao que é útil.</p>
+
+        <p>Os dons não são conquistas pessoais que tornam alguém superior
+        aos outros. O Espírito Santo distribui os dons conforme sua vontade.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Romanos 12:3–8 — Diferentes dons e funções.</li>
+            <li><a class="ref" data-ref="cor12">1 Coríntios 12:4–11</a> — A distribuição dos dons.</li>
+            <li><a class="ref" data-ref="cor1212">1 Coríntios 12:12–27</a> — A Igreja como corpo.</li>
+            <li>Efésios 4:7–13 — Dons ministeriais e edificação.</li>
+            <li><a class="ref" data-ref="pe410">1 Pedro 4:10–11</a> — Servir com os dons recebidos.</li>
+        </ul>`
+},
+
+{
+    html: `
+        <h2>6.2. Os dons não substituem o caráter</h2>
+
+        <p>Uma pessoa pode exercer uma função ministerial e ainda precisar
+        crescer em áreas do caráter cristão. Por isso, Paulo não separa
+        o ensino sobre os dons do ensino sobre o amor.</p>
+
+        <p>A Igreja precisa de dons espirituais exercidos com responsabilidade,
+        humildade, amor e ordem.</p>
+
+        <p>Leia <a class="ref" data-ref="cor1313">1 Coríntios 13:1–13</a>,
+        <a class="ref" data-ref="cor14">1 Coríntios 14:26–40</a>
+        e <a class="ref" data-ref="gl516">Gálatas 5:16–25</a>.</p>
+
+        <h3>6.3. O Espírito capacita para testemunhar</h3>
+
+        <p>Em <a class="ref" data-ref="atos1">Atos 1:8</a>,
+        Jesus relaciona a vinda do Espírito Santo com o poder
+        para testemunhar.</p>
+
+        <p>O objetivo da capacitação espiritual não é promover
+        a fama pessoal, mas glorificar a Cristo e anunciar o Evangelho.</p>
+
+        <ul>
+            <li>Mateus 28:18–20 — A Grande Comissão.</li>
+            <li>Marcos 16:15 — A ordem de pregar o Evangelho.</li>
+            <li><a class="ref" data-ref="atos1">Atos 1:8</a> — Poder para testemunhar.</li>
+            <li><a class="ref" data-ref="atos4">Atos 4:29–31</a> — Ousadia para anunciar a Palavra.</li>
+        </ul>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> os dons devem servir à edificação
+            da Igreja; o fruto deve revelar o caráter de Cristo
+            na vida do discípulo.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>7. Não apagueis o Espírito</h2>
+
+        <p>Em <a class="ref" data-ref="ts517">1 Tessalonicenses 5:19–22</a>,
+        Paulo apresenta uma advertência direta: não extinguir o Espírito.</p>
+
+        <p>Essa orientação aparece em um contexto no qual o apóstolo também
+        ensina sobre profecias, discernimento e rejeição do mal.</p>
+
+        <p>Observe a sequência do texto:</p>
+
+        <ol>
+            <li>Não apagar o Espírito.</li>
+            <li>Não desprezar as profecias.</li>
+            <li>Examinar tudo.</li>
+            <li>Reter o que é bom.</li>
+            <li>Abster-se de toda forma de mal.</li>
+        </ol>
+
+        <p>Portanto, o texto não ensina aceitação indiscriminada
+        de qualquer manifestação espiritual. A Igreja deve manter abertura
+        para a atuação do Espírito e, ao mesmo tempo, exercer discernimento.</p>
+
+        <h3>7.1. Não entristecer o Espírito Santo</h3>
+
+        <p><a class="ref" data-ref="ef430">Efésios 4:25–32</a> apresenta
+        atitudes que devem ser abandonadas, como mentira, ira pecaminosa,
+        palavras corruptas, amargura, gritaria e malícia.</p>`
+},
+
+{
+    html: `
+        <h2>7.2. A conduta que entristece o Espírito</h2>
+
+        <p>Em lugar das atitudes destrutivas, Paulo orienta a verdade,
+        o trabalho honesto, as palavras que edificam, a bondade,
+        a misericórdia e o perdão.</p>
+
+        <p>Isso mostra que a maneira como tratamos as pessoas também
+        está relacionada à nossa vida espiritual.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li><a class="ref" data-ref="ef430">Efésios 4:25–32</a> — Conduta que entristece o Espírito.</li>
+            <li><a class="ref" data-ref="cl316">Colossenses 3:12–17</a> — Abandonar práticas antigas.</li>
+            <li><a class="ref" data-ref="tg3">Tiago 3:1–12</a> — O cuidado com a língua.</li>
+            <li><a class="ref" data-ref="pe2">1 Pedro 2:11–12</a> — Conduta diante da sociedade.</li>
+        </ul>
+
+        <h3>7.3. Não resistir à atuação de Deus</h3>
+
+        <p>Em <a class="ref" data-ref="atos7">Atos 7:51–53</a>,
+        Estêvão acusa seus ouvintes de resistirem ao Espírito Santo.
+        O contexto apresenta a resistência persistente à mensagem
+        e à ação de Deus, demonstrada na rejeição dos mensageiros
+        e da verdade anunciada.</p>
+
+        <p>Essa passagem alerta contra uma postura endurecida
+        diante da vontade do Senhor. Leia também
+        <a class="ref" data-ref="hb3">Hebreus 3:7–14</a>.</p>`
+},
+
+{
+    html: `
+        <h2>7.4. Não desprezar as manifestações espirituais</h2>
+
+        <p>Paulo não ensina que a Igreja deve rejeitar tudo aquilo
+        que não compreende imediatamente. Ele orienta a não desprezar
+        as profecias, mas também a examinar tudo.</p>
+
+        <p>O equilíbrio bíblico exige abertura, discernimento
+        e fidelidade às Escrituras.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li><a class="ref" data-ref="cor12">1 Coríntios 12:4–11</a> — As manifestações do Espírito.</li>
+            <li><a class="ref" data-ref="cor14">1 Coríntios 14:26–40</a> — Ordem e discernimento.</li>
+            <li><a class="ref" data-ref="ts517">1 Tessalonicenses 5:19–22</a> — Examinar e reter o que é bom.</li>
+            <li>1 João 4:1 — Provar os espíritos.</li>
+        </ul>
+
+        <div class="caixa-azul">
+            <h3>Equilíbrio bíblico</h3>
+            <p>Não devemos apagar a atuação do Espírito nem aceitar
+            indiscriminadamente toda manifestação. A Palavra de Deus
+            deve orientar o discernimento da Igreja.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>8. O Espírito Santo glorifica Jesus Cristo</h2>
+
+        <p>Uma das verdades fundamentais para discernir a atuação
+        do Espírito Santo encontra-se em
+        <a class="ref" data-ref="jo1614">João 16:13–14</a>.</p>
+
+        <p>Jesus ensina que o Espírito da verdade conduziria os discípulos
+        à verdade e o glorificaria. Isso significa que a atuação genuína
+        do Espírito não deve conduzir à exaltação humana, à promoção
+        da vaidade ou ao afastamento da mensagem de Cristo.</p>
+
+        <p>O Espírito Santo aponta para Jesus.</p>
+
+        <h3>8.1. O Espírito testifica de Cristo</h3>
+
+        <p>Em <a class="ref" data-ref="jo15">João 15:26–27</a>,
+        Jesus declara que o Consolador testificaria dele.
+        Em <a class="ref" data-ref="atos1">Atos 1:8</a>,
+        o Espírito capacitaria os discípulos para serem testemunhas
+        de Cristo.</p>
+
+        <p>Leia também 1 Coríntios 12:3 e 1 João 4:2–3.</p>`
+},
+
+{
+    html: `
+        <h2>8.2. O Espírito conduz à verdade</h2>
+
+        <p>O Espírito Santo não é apresentado nas Escrituras como aquele
+        que conduz a Igreja ao erro. Por isso, experiências, mensagens,
+        revelações e ensinamentos precisam ser examinados à luz
+        da Palavra de Deus.</p>
+
+        <h3>Referências para aprofundamento</h3>
+
+        <ul>
+            <li>Salmo 119:160 — A verdade da Palavra.</li>
+            <li>João 17:17 — A Palavra é a verdade.</li>
+            <li><a class="ref" data-ref="jo1614">João 16:13–14</a> — O Espírito da verdade.</li>
+            <li><a class="ref" data-ref="at17">Atos 17:10–12</a> — Examinar as Escrituras.</li>
+            <li>Gálatas 1:8–9 — Não aceitar outro evangelho.</li>
+            <li><a class="ref" data-ref="tm316">2 Timóteo 3:16–17</a> — A autoridade das Escrituras.</li>
+        </ul>
+
+        <h3>8.3. Uma vida que glorifica a Deus</h3>
+
+        <p>O propósito da vida cristã não é construir a reputação
+        de uma pessoa, mas glorificar o Senhor.</p>
+
+        <p>Leia Mateus 5:16, João 15:8, 1 Coríntios 10:31
+        e <a class="ref" data-ref="pe410">1 Pedro 4:10–11</a>.</p>
+
+        <div class="destaque">
+            <p><strong>Princípio:</strong> a atuação do Espírito deve
+            conduzir a Igreja à verdade, à obediência e à glorificação
+            de Jesus Cristo.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>9. Uma vida cheia do Espírito no lar</h2>
+
+        <p>A plenitude do Espírito não pode ser limitada ao ambiente
+        dos cultos. <a class="ref" data-ref="ef518">Efésios 5:18–21</a>
+        apresenta resultados que alcançam a vida comunitária.
+        Os versículos seguintes continuam tratando de relacionamentos
+        familiares e responsabilidades cotidianas.</p>
+
+        <p>Isso demonstra que a espiritualidade bíblica precisa alcançar
+        todas as áreas da vida.</p>
+
+        <h3>9.1. Na vida familiar</h3>
+
+        <p>O discípulo precisa demonstrar amor, paciência, respeito,
+        perdão e responsabilidade no ambiente familiar.</p>
+
+        <ul>
+            <li>Efésios 5:21–33 — Relacionamentos conjugais.</li>
+            <li>Efésios 6:1–4 — Pais e filhos.</li>
+            <li>Colossenses 3:18–21 — Relacionamentos no lar.</li>
+            <li>1 Pedro 3:1–7 — Responsabilidades no casamento.</li>
+            <li>Provérbios 15:1 — A resposta branda.</li>
+        </ul>
+
+        <h3>Aplicação</h3>
+
+        <p>Uma espiritualidade verdadeira deve produzir atitudes
+        de respeito, paciência e amor dentro de casa. Não é coerente
+        demonstrar religiosidade em público e agir com agressividade
+        ou desprezo no ambiente familiar.</p>`
+},
+
+{
+    html: `
+        <h2>9.2. Na vida da Igreja</h2>
+
+        <p>Uma comunidade cheia do Espírito deve buscar unidade,
+        serviço, edificação e amor fraternal.</p>
+
+        <ul>
+            <li>Atos 2:42–47 — A comunhão da Igreja primitiva.</li>
+            <li>Atos 4:32–35 — Unidade e generosidade.</li>
+            <li>Romanos 12:4–10 — Os membros do corpo.</li>
+            <li><a class="ref" data-ref="cor1212">1 Coríntios 12:12–27</a> — A unidade do corpo de Cristo.</li>
+            <li><a class="ref" data-ref="ef4">Efésios 4:1–16</a> — Unidade e maturidade.</li>
+            <li>Hebreus 10:24–25 — Estímulo ao amor e às boas obras.</li>
+        </ul>
+
+        <h3>9.3. No trabalho e na sociedade</h3>
+
+        <p>A vida cheia do Espírito também se manifesta na honestidade,
+        no compromisso, na responsabilidade e na maneira de tratar
+        o próximo.</p>
+
+        <ul>
+            <li><a class="ref" data-ref="mt5">Mateus 5:13–16</a> — Sal e luz.</li>
+            <li>Efésios 4:28 — Trabalhar honestamente.</li>
+            <li><a class="ref" data-ref="cl316">Colossenses 3:12–17</a> — Fazer tudo em nome do Senhor.</li>
+            <li><a class="ref" data-ref="pe2">1 Pedro 2:11–12</a> — Boa conduta diante da sociedade.</li>
+        </ul>
+
+        <p>A verdadeira espiritualidade não se manifesta apenas naquilo
+        que alguém diz durante uma reunião. Ela também aparece na maneira
+        como vive quando ninguém está observando.</p>`
+},
+
+{
+    html: `
+        <h2>10. Princípios para uma vida cheia do Espírito</h2>
+
+        <p>A partir do ensino bíblico estudado, podemos reunir
+        princípios fundamentais para a caminhada cristã.</p>
+
+        <ol class="lista-principios">
+            <li><strong>Dependência:</strong> reconhecer que precisamos
+            de Deus diariamente. João 15:4–5; Romanos 8:26.</li>
+
+            <li><strong>Oração:</strong> desenvolver uma vida constante
+            de comunhão com o Senhor. Efésios 6:18; Judas 20–21.</li>
+
+            <li><strong>Palavra:</strong> permitir que as Escrituras
+            orientem pensamentos e decisões. Colossenses 3:16;
+            2 Timóteo 3:16–17.</li>
+
+            <li><strong>Santificação:</strong> abandonar práticas
+            contrárias à vontade de Deus. Romanos 6:11–14;
+            1 Tessalonicenses 4:3.</li>
+
+            <li><strong>Obediência:</strong> viver de acordo com
+            os princípios do Senhor. João 14:15; Gálatas 5:25.</li>
+
+            <li><strong>Amor:</strong> demonstrar o caráter de Cristo
+            nos relacionamentos. João 13:34–35; 1 Coríntios 13.</li>
+        </ol>`
+},
+
+{
+    html: `
+        <h2>10. Princípios para uma vida cheia do Espírito</h2>
+
+        <ol class="lista-principios" start="7">
+            <li><strong>Discernimento:</strong> examinar experiências
+            e ensinamentos à luz da Palavra. Atos 17:11;
+            1 Tessalonicenses 5:19–22.</li>
+
+            <li><strong>Serviço:</strong> utilizar dons e capacidades
+            para edificar outras pessoas. Romanos 12:6–8;
+            1 Pedro 4:10–11.</li>
+        </ol>
+
+        <div class="destaque">
+            <p><strong>Resumo:</strong> a plenitude espiritual não é
+            uma técnica para controlar Deus. É uma vida de comunhão,
+            submissão, obediência e crescimento na graça.</p>
+        </div>
+
+        <h3>Exame da caminhada cristã</h3>
+
+        <p>Minha vida de oração é constante? Tenho permitido que a Palavra
+        corrija minhas atitudes? Existem práticas que preciso abandonar?
+        Minhas palavras edificam ou ferem? Tenho demonstrado o fruto
+        do Espírito em meus relacionamentos?</p>
+
+        <p>Busco os dons espirituais com o propósito de edificar a Igreja?
+        Minha maneira de viver glorifica Jesus Cristo?</p>`
+},
+
+{
+    html: `
+        <h2>Conclusão — Uma vida de contínua dependência</h2>
+
+        <p>Ser cheio do Espírito Santo é um chamado para uma vida
+        de comunhão, submissão e transformação. A plenitude do Espírito
+        não deve ser reduzida a uma experiência emocional, a uma manifestação
+        isolada ou a um momento especial de culto.</p>
+
+        <p>As Escrituras nos apresentam uma realidade mais profunda:
+        uma vida continuamente orientada por Deus.</p>
+
+        <ul>
+            <li>O Espírito Santo habita naquele que pertence a Cristo.</li>
+            <li>A Igreja é chamada a viver cheia do Espírito.</li>
+            <li>A oração fortalece nossa comunhão com Deus.</li>
+            <li>A Palavra orienta nossa fé e nosso discernimento.</li>
+            <li>A santificação deve marcar nossa conduta.</li>
+            <li>O fruto do Espírito revela a transformação do caráter.</li>
+            <li>Os dons devem ser exercidos para a edificação da Igreja.</li>
+            <li>O Espírito Santo glorifica Jesus Cristo.</li>
+        </ul>
+
+        <p>O discípulo não deve viver apenas das experiências que teve
+        no passado. Deve cultivar hoje uma vida de comunhão com Deus.</p>
+
+        <div class="caixa-azul">
+            <h3>Verdade final</h3>
+            <p>Não basta conhecer a respeito do Espírito Santo.
+            É necessário desenvolver uma vida que demonstre sua influência
+            e direção. Uma vida cheia do Espírito Santo é uma vida
+            entregue à vontade de Deus.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>Aplicação pessoal</h2>
+
+        <p>Reserve um momento para examinar sua caminhada cristã diante
+        de Deus. Considere honestamente as perguntas abaixo:</p>
+
+        <ol>
+            <li>Minha vida de oração é constante ou procuro a Deus somente nas dificuldades?</li>
+            <li>Tenho permitido que a Palavra de Deus corrija minhas atitudes?</li>
+            <li>Existem práticas que preciso abandonar?</li>
+            <li>Minhas palavras edificam ou ferem as pessoas?</li>
+            <li>Tenho demonstrado o fruto do Espírito em meus relacionamentos?</li>
+            <li>Busco os dons espirituais com o propósito de edificar a Igreja?</li>
+            <li>Tenho discernimento para examinar ensinamentos e experiências?</li>
+            <li>Minha maneira de viver glorifica Jesus Cristo?</li>
+        </ol>
+
+        <p>A plenitude espiritual precisa produzir transformação prática.
+        A comunhão com Deus deve alcançar pensamentos, palavras,
+        decisões, relacionamentos e serviço cristão.</p>
+
+        <div class="destaque">
+            <p><strong>Para meditar:</strong> Gálatas 5:25.
+            Se vivemos em Espírito, devemos também andar em Espírito.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>Perguntas para reflexão e discussão</h2>
+
+        <ol>
+            <li>Qual é o significado do mandamento apresentado em Efésios 5:18?</li>
+            <li>Por que Paulo compara a embriaguez com a plenitude do Espírito?</li>
+            <li>Qual é a diferença entre a habitação do Espírito e o mandamento de ser cheio do Espírito?</li>
+            <li>O que Atos 2:1–4 ensina sobre o derramamento do Espírito Santo?</li>
+            <li>O que aprendemos com Atos 4:23–31?</li>
+            <li>Por que uma experiência espiritual passada não substitui a comunhão diária com Deus?</li>
+            <li>Qual é a relação entre oração e plenitude espiritual?</li>
+            <li>Como Colossenses 3:16 se relaciona com Efésios 5:18?</li>
+            <li>Por que a santificação é indispensável à vida cristã?</li>
+            <li>Quais são as características do fruto do Espírito?</li>
+        </ol>`
+},
+
+{
+    html: `
+        <h2>Perguntas para reflexão e discussão</h2>
+
+        <ol start="11">
+            <li>Por que não devemos avaliar a espiritualidade de alguém somente pelas manifestações externas?</li>
+            <li>Qual é a relação entre dons espirituais e amor, conforme 1 Coríntios 13?</li>
+            <li>O que significa não apagar o Espírito?</li>
+            <li>Como uma pessoa pode entristecer o Espírito Santo?</li>
+            <li>Por que as experiências espirituais precisam ser examinadas à luz das Escrituras?</li>
+            <li>De que maneira o Espírito Santo glorifica Jesus?</li>
+            <li>Como a plenitude do Espírito deve influenciar a vida familiar?</li>
+            <li>Como o discípulo pode demonstrar a direção do Espírito em seu trabalho e na sociedade?</li>
+            <li>Qual é a importância do domínio próprio na vida cheia do Espírito?</li>
+            <li>Que mudanças práticas você precisa desenvolver para viver em maior dependência de Deus?</li>
+        </ol>
+
+        <div class="destaque">
+            <p><strong>Orientação ao aluno:</strong> utilize as perguntas
+            para estudo individual, discussão em grupo ou revisão
+            do conteúdo ministrado.</p>
+        </div>`
+},
+
+{
+    html: `
+        <h2>Leituras bíblicas complementares</h2>
+
+        <h3>A promessa e a pessoa do Espírito Santo</h3>
+        <ul>
+            <li><a class="ref" data-ref="jo14">João 14:16–27</a></li>
+            <li><a class="ref" data-ref="jo15">João 15:26–27</a></li>
+            <li><a class="ref" data-ref="jo16">João 16:7–15</a></li>
+            <li><a class="ref" data-ref="atos1">Atos 1:4–8</a></li>
+        </ul>
+
+        <h3>O derramamento e a atuação do Espírito</h3>
+        <ul>
+            <li>Joel 2:28–32</li>
+            <li><a class="ref" data-ref="atos2">Atos 2:1–21</a></li>
+            <li><a class="ref" data-ref="atos4">Atos 4:23–31</a></li>
+            <li><a class="ref" data-ref="atos13">Atos 13:1–12</a></li>
+        </ul>
+
+        <h3>A plenitude e a direção do Espírito</h3>
+        <ul>
+            <li><a class="ref" data-ref="ef518">Efésios 5:15–21</a></li>
+            <li><a class="ref" data-ref="gl516">Gálatas 5:16–25</a></li>
+            <li><a class="ref" data-ref="rom8">Romanos 8:1–17</a></li>
+            <li><a class="ref" data-ref="cl316">Colossenses 3:12–17</a></li>
+        </ul>`
+},
+
+{
+    html: `
+        <h2>Leituras bíblicas complementares</h2>
+
+        <h3>A santificação e a transformação</h3>
+        <ul>
+            <li><a class="ref" data-ref="rm6">Romanos 6:11–14</a></li>
+            <li><a class="ref" data-ref="rm12">Romanos 12:1–2</a></li>
+            <li><a class="ref" data-ref="cor13">2 Coríntios 3:17–18</a></li>
+            <li><a class="ref" data-ref="ts43">1 Tessalonicenses 4:1–8</a></li>
+            <li><a class="ref" data-ref="pe1">1 Pedro 1:13–16</a></li>
+        </ul>
+
+        <h3>Os dons e a edificação da Igreja</h3>
+        <ul>
+            <li>Romanos 12:3–8</li>
+            <li><a class="ref" data-ref="cor12">1 Coríntios 12:1–31</a></li>
+            <li><a class="ref" data-ref="cor1313">1 Coríntios 13:1–13</a></li>
+            <li><a class="ref" data-ref="cor14">1 Coríntios 14:1–40</a></li>
+            <li>Efésios 4:7–16</li>
+            <li><a class="ref" data-ref="pe410">1 Pedro 4:10–11</a></li>
+        </ul>
+
+        <h3>O discernimento espiritual</h3>
+        <ul>
+            <li><a class="ref" data-ref="at17">Atos 17:10–12</a></li>
+            <li><a class="ref" data-ref="ts517">1 Tessalonicenses 5:19–22</a></li>
+            <li>1 João 4:1–6</li>
+        </ul>`
+},
+
+{
+    html: `
+        <div class="capa">
+            <div class="sobretitulo">Ministério Atalaia</div>
+            <div class="ornamento"></div>
+            <h2>Uma vida<br>cheia do Espírito</h2>
+            <div class="ornamento"></div>
+
+            <div class="subtitulo">
+                Comunhão • Santificação • Obediência<br>
+                Fruto • Serviço • Testemunho
+            </div>
+
+            <div class="curso">
+                <p>Que nossa vida seja conduzida pela Palavra,
+                transformada pelo Espírito e dedicada à glória
+                de Jesus Cristo.</p>
+
+                <p><a class="ref" data-ref="gl525">Gálatas 5:25</a></p>
+
+                <div class="ornamento"></div>
+                MINISTÉRIO ATALAIA
+            </div>
+        </div>`
+}
+
+];
+
+
+/* =====================================================
+   MOTOR DO FLIPBOOK
+   ===================================================== */
+
+const esquerda = document.getElementById("conteudoEsquerda");
+const direita = document.getElementById("conteudoDireita");
+const numeroEsquerda = document.getElementById("numeroEsquerda");
+const numeroDireita = document.getElementById("numeroDireita");
+
+const btnAnterior = document.getElementById("anterior");
+const btnProximo = document.getElementById("proximo");
+const indicador = document.getElementById("indicador");
+const barraProgresso = document.getElementById("barraProgresso");
+
+let indice = 0;
+
+function ehMobile() {
+    return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function renderizarPagina(elemento, numeroElemento, pagina, numero) {
+    if (!pagina) {
+        elemento.innerHTML = "";
+        numeroElemento.textContent = "";
+        return;
+    }
+
+    elemento.innerHTML = pagina.html;
+    numeroElemento.textContent = numero;
+}
+
+function renderizar() {
+    const mobile = ehMobile();
+
+    if (mobile) {
+        renderizarPagina(
+            direita,
+            numeroDireita,
+            paginas[indice],
+            indice + 1
+        );
+
+        esquerda.innerHTML = "";
+        numeroEsquerda.textContent = "";
+        document.getElementById("paginaEsquerda").classList.add("vazio");
+
+        indicador.textContent =
+            `Página ${indice + 1} de ${paginas.length}`;
+
+        barraProgresso.style.width =
+            `${((indice + 1) / paginas.length) * 100}%`;
+
+    } else {
+        document.getElementById("paginaEsquerda").classList.remove("vazio");
+
+        const paginaEsquerda = indice > 0
+            ? paginas[indice - 1]
+            : null;
+
+        const paginaDireita = paginas[indice];
+
+        renderizarPagina(
+            esquerda,
+            numeroEsquerda,
+            paginaEsquerda,
+            indice
+        );
+
+        renderizarPagina(
+            direita,
+            numeroDireita,
+            paginaDireita,
+            indice + 1
+        );
+
+        indicador.textContent =
+            `Páginas ${indice === 0 ? 1 : indice}–${indice + 1} de ${paginas.length}`;
+
+        barraProgresso.style.width =
+            `${((indice + 1) / paginas.length) * 100}%`;
+    }
+
+    btnAnterior.disabled = indice === 0;
+    btnProximo.disabled = indice >= paginas.length - 1;
+}
+
+function avancar() {
+    if (indice < paginas.length - 1) {
+        indice++;
+        renderizar();
+    }
+}
+
+function voltar() {
+    if (indice > 0) {
+        indice--;
+        renderizar();
+    }
+}
+
+btnAnterior.addEventListener("click", voltar);
+btnProximo.addEventListener("click", avancar);
+
+window.addEventListener("resize", renderizar);
+
+document.addEventListener("keydown", event => {
+    const modalAberto =
+        document.getElementById("modalBiblia").classList.contains("aberto");
+
+    if (modalAberto) {
+        if (event.key === "Escape") fecharBiblia();
+        return;
+    }
+
+    if (event.key === "ArrowRight") avancar();
+    if (event.key === "ArrowLeft") voltar();
+});
+
+
+/* =====================================================
+   POPUP DAS REFERÊNCIAS BÍBLICAS
+   ===================================================== */
+
+const modal = document.getElementById("modalBiblia");
+const tituloModal = document.getElementById("tituloModal");
+const textoModal = document.getElementById("textoModal");
+const fecharModal = document.getElementById("fecharModal");
+
+let elementoAnterior = null;
+
+function abrirBiblia(chave) {
+    const passagem = passagens[chave];
+
+    if (!passagem) {
+        tituloModal.textContent = "Referência não cadastrada";
+        textoModal.innerHTML =
+            "<p>O conteúdo desta referência ainda não foi incluído neste arquivo.</p>";
+    } else {
+        tituloModal.textContent = passagem.titulo;
+        textoModal.innerHTML = passagem.texto;
+    }
+
+    elementoAnterior = document.activeElement;
+    modal.classList.add("aberto");
+    document.body.style.overflow = "hidden";
+    fecharModal.focus();
+}
+
+function fecharBiblia() {
+    modal.classList.remove("aberto");
+    document.body.style.overflow = "";
+
+    if (elementoAnterior) {
+        elementoAnterior.focus();
+    }
+}
+
+document.addEventListener("click", event => {
+    const link = event.target.closest(".ref");
+
+    if (link) {
+        event.preventDefault();
+        abrirBiblia(link.dataset.ref);
+    }
+});
+
+document.addEventListener("keydown", event => {
+    const link = event.target.closest(".ref");
+
+    if (link && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        abrirBiblia(link.dataset.ref);
+    }
+});
+
+fecharModal.addEventListener("click", fecharBiblia);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        fecharBiblia();
+    }
+});
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+   ===================================================== */
+
+renderizar();
+
+</script>
+
+</body>
+</html>

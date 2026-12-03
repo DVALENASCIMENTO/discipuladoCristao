@@ -1,0 +1,1425 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+
+<title>Avaliação — Ser Cheio do Espírito Santo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294b70;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --papel-escuro: #e9e0d0;
+    --texto: #302d28;
+    --texto-suave: #70695e;
+    --branco: #ffffff;
+    --verde: #286644;
+    --vermelho: #9b3535;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e8e5df;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.topo {
+    background: linear-gradient(135deg, #10243d, #1b3858);
+    color: white;
+    text-align: center;
+    padding: 38px 20px 42px;
+    border-bottom: 5px solid var(--dourado);
+}
+
+.ministerio {
+    color: var(--dourado-claro);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.topo h1 {
+    margin: 12px 0 5px;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: normal;
+}
+
+.topo p {
+    margin: 0;
+    color: #d8e0e9;
+    font-size: 14px;
+}
+
+.container {
+    width: min(950px, 94%);
+    margin: 35px auto;
+}
+
+.avaliacao {
+    background: var(--papel);
+    padding: 30px;
+    border: 1px solid #d4c9b5;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px #00000012;
+}
+
+.cabecalho-avaliacao {
+    text-align: center;
+    border-bottom: 1px solid #d5c9b5;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-avaliacao h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.cabecalho-avaliacao p {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.info {
+    background: #eae3d6;
+    border: 1px solid #d8cdbb;
+    border-radius: 5px;
+    text-align: center;
+    padding: 12px;
+}
+
+.info strong {
+    display: block;
+    color: var(--azul);
+    font-size: 19px;
+}
+
+.info span {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.campo-nome {
+    margin: 25px 0;
+}
+
+.campo-nome label {
+    display: block;
+    font-weight: bold;
+    color: var(--azul);
+    margin-bottom: 7px;
+}
+
+.campo-nome input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9bda9;
+    border-radius: 5px;
+    font-size: 16px;
+    background: white;
+    color: var(--texto);
+}
+
+.progresso-area {
+    margin: 25px 0;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 7px;
+}
+
+.progresso-fundo {
+    height: 10px;
+    background: #d9d1c3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraProgresso {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--dourado), #806332);
+    transition: width .3s;
+}
+
+.questao {
+    background: #fffdf8;
+    border: 1px solid #ded4c4;
+    border-left: 4px solid var(--dourado);
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.questao h3 {
+    color: var(--azul);
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    border: 1px solid #e5dfd3;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.alternativa:hover {
+    background: #f2ecdf;
+}
+
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul);
+}
+
+.alternativa.correta {
+    background: #e1efe5;
+    border-color: var(--verde);
+}
+
+.alternativa.errada {
+    background: #f5e3e1;
+    border-color: var(--vermelho);
+}
+
+.feedback {
+    display: none;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.feedback.certo {
+    display: block;
+    background: #e1efe5;
+    color: #205436;
+}
+
+.feedback.incorreto {
+    display: block;
+    background: #f5e3e1;
+    color: #812c2c;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.botao {
+    border: none;
+    border-radius: 5px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.botao-secundario {
+    background: var(--dourado);
+    color: #201a10;
+}
+
+.botao:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#resultado {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #eee7d9;
+    border: 1px solid #d4c5a9;
+    border-radius: 6px;
+    text-align: center;
+}
+
+#resultado h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+}
+
+#resultado .nota {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+#resultado.aprovado {
+    border: 2px solid var(--verde);
+}
+
+#resultado.reprovado {
+    border: 2px solid var(--vermelho);
+}
+
+.certificado {
+    display: none;
+}
+
+.rodape {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777064;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .avaliacao {
+        padding: 18px;
+    }
+
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .questao {
+        padding: 15px;
+    }
+
+    .botao {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .topo,
+    .container,
+    .rodape {
+        display: none !important;
+    }
+
+    .certificado {
+        display: block !important;
+        width: 100%;
+        min-height: 180mm;
+        padding: 20px;
+        text-align: center;
+        border: 10px double #b99a5c;
+        color: #10243d;
+        font-family: Georgia, serif;
+    }
+
+    .certificado .marca {
+        font-size: 15px;
+        letter-spacing: 5px;
+        color: #806332;
+        text-transform: uppercase;
+        margin-top: 20px;
+    }
+
+    .certificado h1 {
+        font-size: 43px;
+        margin: 20px 0;
+    }
+
+    .certificado .nome-certificado {
+        font-size: 32px;
+        font-weight: bold;
+        border-bottom: 1px solid #b99a5c;
+        display: inline-block;
+        min-width: 450px;
+        padding: 10px;
+        margin: 15px 0;
+    }
+
+    .certificado p {
+        font-size: 18px;
+    }
+
+    .certificado .detalhes {
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    .certificado .assinatura {
+        margin-top: 55px;
+        border-top: 1px solid #10243d;
+        width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="ministerio">Ministério Atalaia</div>
+    <h1>Avaliação Bíblica</h1>
+    <p>Discipulado Cristão • Curso 8 • O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="container">
+<section class="avaliacao">
+
+    <div class="cabecalho-avaliacao">
+        <h2>Lição 8 — Ser Cheio do Espírito Santo</h2>
+        <p>
+            Compreenda o chamado bíblico para ser cheio do Espírito Santo
+            e viver continuamente dependente de sua presença e atuação.
+        </p>
+    </div>
+
+    <div class="informacoes">
+        <div class="info">
+            <strong>40</strong>
+            <span>Questões</span>
+        </div>
+
+        <div class="info">
+            <strong>100%</strong>
+            <span>Pontuação total</span>
+        </div>
+
+        <div class="info">
+            <strong>Acima de 70%</strong>
+            <span>Critério de aprovação</span>
+        </div>
+    </div>
+
+    <div class="campo-nome">
+        <label for="nomeAluno">Nome completo do aluno:</label>
+        <input type="text" id="nomeAluno" placeholder="Digite seu nome completo">
+    </div>
+
+    <div class="progresso-area">
+        <div class="progresso-texto">
+            <span>Progresso da avaliação</span>
+            <span id="textoProgresso">0 de 40 respondidas</span>
+        </div>
+
+        <div class="progresso-fundo">
+            <div id="barraProgresso"></div>
+        </div>
+    </div>
+
+    <div id="perguntas"></div>
+
+    <div class="botoes">
+        <button class="botao botao-principal" id="btnFinalizar" type="button">
+            Finalizar avaliação
+        </button>
+
+        <button class="botao botao-secundario" id="btnReiniciar" type="button">
+            Reiniciar
+        </button>
+    </div>
+
+    <div id="resultado">
+        <h2>Resultado da Avaliação</h2>
+        <div class="nota" id="notaFinal">0%</div>
+        <p id="mensagemResultado"></p>
+        <p id="detalhesResultado"></p>
+
+        <div class="botoes">
+            <button class="botao botao-principal" id="btnCertificado" type="button">
+                Emitir certificado
+            </button>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<footer class="rodape">
+    Ministério Atalaia • Escola Bíblica Atalaia
+    <br>
+    Proclamando a Verdade. Formando Discípulos.
+</footer>
+
+<section class="certificado" id="certificado">
+    <div class="marca">Ministério Atalaia • Escola Bíblica Atalaia</div>
+
+    <h1>Certificado de Aprovação</h1>
+
+    <p>Certificamos que</p>
+
+    <div class="nome-certificado" id="nomeCertificado"></div>
+
+    <p>
+        concluiu com aproveitamento a avaliação bíblica
+        da <strong>Lição 8 — Ser Cheio do Espírito Santo</strong>,
+        pertencente ao Curso 8 — O Espírito Santo na Vida do Discípulo.
+    </p>
+
+    <div class="detalhes">
+        <strong id="pontuacaoCertificado"></strong>
+        <br>
+        <span id="dataCertificado"></span>
+    </div>
+
+    <div class="assinatura">
+        Ministério Atalaia
+        <br>
+        Escola Bíblica Atalaia
+    </div>
+</section>
+
+<script>
+
+/* =====================================================
+   BANCO DE QUESTÕES
+   LIÇÃO 8 — SER CHEIO DO ESPÍRITO SANTO
+   EXATAMENTE 40 QUESTÕES
+===================================================== */
+
+const questoes = [
+
+/* QUESTÃO 01 */
+{
+    pergunta: "1. Em Efésios 5:18, qual orientação o apóstolo Paulo apresenta aos cristãos?",
+    alternativas: [
+        "Buscar riquezas materiais",
+        "Encher-se do Espírito Santo",
+        "Evitar todo relacionamento humano",
+        "Confiar exclusivamente na própria capacidade"
+    ],
+    correta: 1,
+    explicacao: "Paulo orienta os cristãos a não se embriagarem com vinho, mas a serem cheios do Espírito."
+},
+
+/* QUESTÃO 02 */
+{
+    pergunta: "2. Qual contraste Paulo estabelece em Efésios 5:18?",
+    alternativas: [
+        "Entre conhecimento e ignorância",
+        "Entre riqueza e pobreza",
+        "Entre embriaguez e plenitude do Espírito",
+        "Entre trabalho e descanso"
+    ],
+    correta: 2,
+    explicacao: "O texto contrasta a embriaguez, associada à dissolução, com a vida orientada pela plenitude do Espírito."
+},
+
+/* QUESTÃO 03 */
+{
+    pergunta: "3. O chamado para ser cheio do Espírito Santo aponta para qual realidade?",
+    alternativas: [
+        "Uma experiência importante apenas no passado",
+        "Uma prática reservada exclusivamente aos líderes",
+        "Uma vida contínua de dependência do Espírito",
+        "Uma recomendação sem importância para a igreja"
+    ],
+    correta: 2,
+    explicacao: "A orientação de Efésios 5:18 aponta para uma vida continuamente dependente da presença e atuação do Espírito Santo."
+},
+
+/* QUESTÃO 04 */
+{
+    pergunta: "4. Em Efésios 5:15, Paulo aconselha os cristãos a:",
+    alternativas: [
+        "Andarem com cuidado e sabedoria",
+        "Viverem sem prestar atenção às próprias atitudes",
+        "Buscarem reconhecimento público",
+        "Evitarem toda responsabilidade"
+    ],
+    correta: 0,
+    explicacao: "Efésios 5:15 orienta os cristãos a andarem prudentemente, não como néscios, mas como sábios."
+},
+
+/* QUESTÃO 05 */
+{
+    pergunta: "5. Segundo Efésios 5:16, o cristão deve:",
+    alternativas: [
+        "Desperdiçar as oportunidades",
+        "Remir o tempo, porque os dias são maus",
+        "Viver somente para os próprios interesses",
+        "Desconsiderar a vontade de Deus"
+    ],
+    correta: 1,
+    explicacao: "Paulo ensina a remir o tempo, aproveitando as oportunidades para viver de maneira sábia diante de Deus."
+},
+
+/* QUESTÃO 06 */
+{
+    pergunta: "6. De acordo com Efésios 5:17, o cristão deve procurar compreender:",
+    alternativas: [
+        "Os planos secretos de todas as pessoas",
+        "Os acontecimentos do futuro",
+        "A vontade do Senhor",
+        "A maneira de conquistar fama"
+    ],
+    correta: 2,
+    explicacao: "Efésios 5:17 orienta os cristãos a compreenderem qual é a vontade do Senhor."
+},
+
+/* QUESTÃO 07 */
+{
+    pergunta: "7. Qual resultado da plenitude do Espírito aparece em Efésios 5:19?",
+    alternativas: [
+        "Discussões e rivalidades",
+        "Salmos, hinos e cânticos espirituais",
+        "Busca por posição social",
+        "Desprezo pela adoração"
+    ],
+    correta: 1,
+    explicacao: "Efésios 5:19 relaciona a plenitude do Espírito à expressão de salmos, hinos e cânticos espirituais."
+},
+
+/* QUESTÃO 08 */
+{
+    pergunta: "8. Segundo Efésios 5:19, a melodia deve ser feita:",
+    alternativas: [
+        "Somente para receber aplausos",
+        "Para demonstrar superioridade",
+        "De coração ao Senhor",
+        "Apenas diante de grandes multidões"
+    ],
+    correta: 2,
+    explicacao: "O texto orienta os cristãos a cantar e salmodiar de coração ao Senhor."
+},
+
+/* QUESTÃO 09 */
+{
+    pergunta: "9. Qual atitude é apresentada em Efésios 5:20 como característica da vida cristã?",
+    alternativas: [
+        "Murmuração constante",
+        "Ações de graças a Deus",
+        "Orgulho pessoal",
+        "Ingratidão"
+    ],
+    correta: 1,
+    explicacao: "Efésios 5:20 ensina a dar sempre graças a Deus Pai por todas as coisas, em nome de Jesus Cristo."
+},
+
+/* QUESTÃO 10 */
+{
+    pergunta: "10. Em Efésios 5:21, Paulo relaciona a vida cristã à:",
+    alternativas: [
+        "Competição por autoridade",
+        "Independência de todos os irmãos",
+        "Busca por domínio pessoal",
+        "Submissão mútua no temor de Cristo"
+    ],
+    correta: 3,
+    explicacao: "Efésios 5:21 apresenta a submissão mútua no temor de Cristo como parte das orientações relacionadas à vida no Espírito."
+},
+
+/* QUESTÃO 11 */
+{
+    pergunta: "11. O que aconteceu com os discípulos no dia de Pentecostes, conforme Atos 2?",
+    alternativas: [
+        "Abandonaram a missão de Jesus",
+        "Foram cheios do Espírito Santo",
+        "Deixaram de anunciar o evangelho",
+        "Retornaram definitivamente às antigas atividades"
+    ],
+    correta: 1,
+    explicacao: "Atos 2 relata a descida do Espírito Santo sobre os discípulos no dia de Pentecostes."
+},
+
+/* QUESTÃO 12 */
+{
+    pergunta: "12. Segundo Atos 1:8, o Espírito Santo concederia aos discípulos:",
+    alternativas: [
+        "Poder para serem testemunhas de Jesus",
+        "Autoridade para conquistar impérios",
+        "Riquezas para todos os seguidores",
+        "Conhecimento de todos os acontecimentos futuros"
+    ],
+    correta: 0,
+    explicacao: "Jesus prometeu que os discípulos receberiam poder ao descer sobre eles o Espírito Santo e seriam suas testemunhas."
+},
+
+/* QUESTÃO 13 */
+{
+    pergunta: "13. O que aconteceu quando os discípulos oraram em Atos 4:31?",
+    alternativas: [
+        "Todos decidiram abandonar Jerusalém",
+        "Os discípulos deixaram de pregar",
+        "Todos foram cheios do Espírito e anunciavam a Palavra com ousadia",
+        "A comunidade deixou de se reunir"
+    ],
+    correta: 2,
+    explicacao: "Atos 4:31 relata que, após a oração, todos foram cheios do Espírito Santo e anunciavam a Palavra com ousadia."
+},
+
+/* QUESTÃO 14 */
+{
+    pergunta: "14. Em Atos 6:3, quais características deveriam ser observadas nos homens escolhidos para o serviço?",
+    alternativas: [
+        "Riqueza, influência e popularidade",
+        "Boa reputação, plenitude do Espírito Santo e sabedoria",
+        "Força física e posição social",
+        "Experiência comercial e autoridade política"
+    ],
+    correta: 1,
+    explicacao: "Atos 6:3 orienta a escolha de homens de boa reputação, cheios do Espírito Santo e de sabedoria."
+},
+
+/* QUESTÃO 15 */
+{
+    pergunta: "15. Como Estêvão é apresentado em Atos 7:55?",
+    alternativas: [
+        "Como alguém dominado pelo medo",
+        "Como alguém que negava sua fé",
+        "Como alguém interessado em poder político",
+        "Como alguém cheio do Espírito Santo, olhando para o céu"
+    ],
+    correta: 3,
+    explicacao: "Atos 7:55 declara que Estêvão, cheio do Espírito Santo, fitou os olhos no céu e viu a glória de Deus."
+},
+
+/* QUESTÃO 16 */
+{
+    pergunta: "16. Em Atos 9:17, quem orou por Saulo para que ele recuperasse a visão e fosse cheio do Espírito Santo?",
+    alternativas: [
+        "Pedro",
+        "Barnabé",
+        "Ananias",
+        "Filipe"
+    ],
+    correta: 2,
+    explicacao: "O Senhor enviou Ananias até Saulo. Ananias impôs as mãos sobre ele, e Saulo recuperou a visão e foi cheio do Espírito Santo."
+},
+
+/* QUESTÃO 17 */
+{
+    pergunta: "17. Como Barnabé é descrito em Atos 11:24?",
+    alternativas: [
+        "Homem bom, cheio do Espírito Santo e de fé",
+        "Homem indiferente à igreja",
+        "Homem que rejeitava a evangelização",
+        "Homem conhecido por sua riqueza"
+    ],
+    correta: 0,
+    explicacao: "Atos 11:24 apresenta Barnabé como homem bom, cheio do Espírito Santo e de fé."
+},
+
+/* QUESTÃO 18 */
+{
+    pergunta: "18. Em Atos 13:9, o que aconteceu com Paulo diante de Elimas, o mágico?",
+    alternativas: [
+        "Paulo abandonou sua missão",
+        "Paulo aceitou os ensinamentos de Elimas",
+        "Paulo deixou de anunciar a Palavra",
+        "Paulo, cheio do Espírito Santo, confrontou Elimas"
+    ],
+    correta: 3,
+    explicacao: "Atos 13:9 afirma que Paulo, cheio do Espírito Santo, fixou os olhos em Elimas e o confrontou."
+},
+
+/* QUESTÃO 19 */
+{
+    pergunta: "19. Segundo Atos 13:52, como os discípulos estavam?",
+    alternativas: [
+        "Cheios de tristeza e medo",
+        "Cheios de alegria e do Espírito Santo",
+        "Desanimados e sem esperança",
+        "Afastados da comunidade"
+    ],
+    correta: 1,
+    explicacao: "Atos 13:52 declara que os discípulos estavam cheios de alegria e do Espírito Santo."
+},
+
+/* QUESTÃO 20 */
+{
+    pergunta: "20. Segundo Lucas 1:15, quem seria cheio do Espírito Santo desde o ventre materno?",
+    alternativas: [
+        "Pedro",
+        "Paulo",
+        "João Batista",
+        "Timóteo"
+    ],
+    correta: 2,
+    explicacao: "O anúncio sobre João Batista, em Lucas 1:15, declara que ele seria cheio do Espírito Santo desde o ventre de sua mãe."
+},
+
+/* QUESTÃO 21 */
+{
+    pergunta: "21. O que aconteceu com Isabel quando ouviu a saudação de Maria, conforme Lucas 1:41?",
+    alternativas: [
+        "Ficou cheia do Espírito Santo",
+        "Rejeitou a visita de Maria",
+        "Abandonou sua casa",
+        "Deixou de reconhecer a ação de Deus"
+    ],
+    correta: 0,
+    explicacao: "Lucas 1:41 relata que Isabel ficou cheia do Espírito Santo ao ouvir a saudação de Maria."
+},
+
+/* QUESTÃO 22 */
+{
+    pergunta: "22. Em Lucas 1:67, Zacarias, pai de João Batista, foi cheio do Espírito Santo e:",
+    alternativas: [
+        "Abandonou sua família",
+        "Rejeitou a promessa de Deus",
+        "Deixou de falar sobre o Senhor",
+        "Profetizou"
+    ],
+    correta: 3,
+    explicacao: "Lucas 1:67 registra que Zacarias foi cheio do Espírito Santo e profetizou."
+},
+
+/* QUESTÃO 23 */
+{
+    pergunta: "23. Segundo Lucas 4:1, como Jesus estava ao retornar do Jordão?",
+    alternativas: [
+        "Indiferente à direção do Pai",
+        "Cheio do Espírito Santo",
+        "Sem compromisso com sua missão",
+        "Procurando reconhecimento humano"
+    ],
+    correta: 1,
+    explicacao: "Lucas 4:1 declara que Jesus, cheio do Espírito Santo, voltou do Jordão e foi conduzido pelo Espírito ao deserto."
+},
+
+/* QUESTÃO 24 */
+{
+    pergunta: "24. De acordo com Gálatas 5:16, andar em Espírito significa:",
+    alternativas: [
+        "Satisfazer todos os desejos da carne",
+        "Viver sem qualquer responsabilidade",
+        "Não cumprir as concupiscências da carne",
+        "Desprezar a Palavra de Deus"
+    ],
+    correta: 2,
+    explicacao: "Gálatas 5:16 ensina que andar no Espírito é o caminho para não satisfazer os desejos da carne."
+},
+
+/* QUESTÃO 25 */
+{
+    pergunta: "25. Qual alternativa apresenta características do fruto do Espírito, segundo Gálatas 5:22-23?",
+    alternativas: [
+        "Ódio, inveja e orgulho",
+        "Ciúmes, discórdia e egoísmo",
+        "Vaidade, violência e vingança",
+        "Amor, alegria, paz, longanimidade e benignidade"
+    ],
+    correta: 3,
+    explicacao: "Gálatas 5:22-23 apresenta o fruto do Espírito, incluindo amor, alegria, paz, longanimidade, benignidade, bondade, fé, mansidão e temperança."
+},
+
+/* QUESTÃO 26 */
+{
+    pergunta: "26. Segundo Gálatas 5:25, se vivemos no Espírito, também devemos:",
+    alternativas: [
+        "Andar no Espírito",
+        "Viver segundo os desejos da carne",
+        "Ignorar a direção de Deus",
+        "Buscar apenas interesses pessoais"
+    ],
+    correta: 0,
+    explicacao: "Gálatas 5:25 ensina que, se vivemos no Espírito, devemos também andar no Espírito."
+},
+
+/* QUESTÃO 27 */
+{
+    pergunta: "27. De acordo com Romanos 8:5, aqueles que são segundo o Espírito inclinam-se para:",
+    alternativas: [
+        "As coisas exclusivamente materiais",
+        "As coisas do Espírito",
+        "A prática do pecado",
+        "A vontade humana acima de Deus"
+    ],
+    correta: 1,
+    explicacao: "Romanos 8:5 diferencia a inclinação da carne da inclinação do Espírito."
+},
+
+/* QUESTÃO 28 */
+{
+    pergunta: "28. Segundo Romanos 8:14, quem são guiados pelo Espírito de Deus?",
+    alternativas: [
+        "Os que buscam fama",
+        "Apenas os governantes",
+        "Os filhos de Deus",
+        "Somente os que possuem riquezas"
+    ],
+    correta: 2,
+    explicacao: "Romanos 8:14 afirma que todos os que são guiados pelo Espírito de Deus são filhos de Deus."
+},
+
+/* QUESTÃO 29 */
+{
+    pergunta: "29. Conforme Romanos 8:26, como o Espírito nos auxilia?",
+    alternativas: [
+        "Elimina a necessidade de oração",
+        "Promete que nunca enfrentaremos dificuldades",
+        "Substitui nossa responsabilidade diante de Deus",
+        "Ajuda em nossas fraquezas e intercede por nós"
+    ],
+    correta: 3,
+    explicacao: "Romanos 8:26 ensina que o Espírito ajuda em nossas fraquezas e intercede por nós."
+},
+
+/* QUESTÃO 30 */
+{
+    pergunta: "30. Segundo 1 Coríntios 6:19, o corpo do cristão é:",
+    alternativas: [
+        "Templo do Espírito Santo",
+        "Um instrumento sem importância espiritual",
+        "Propriedade exclusiva dos desejos humanos",
+        "Separado de qualquer responsabilidade diante de Deus"
+    ],
+    correta: 0,
+    explicacao: "1 Coríntios 6:19 ensina que o corpo é templo do Espírito Santo, que habita no cristão."
+},
+
+/* QUESTÃO 31 */
+{
+    pergunta: "31. Qual verdade é apresentada em 1 Coríntios 12:13?",
+    alternativas: [
+        "Cada cristão deve viver isolado",
+        "O Espírito Santo une os cristãos em um só corpo",
+        "A igreja não precisa de unidade",
+        "A fé cristã depende de posição social"
+    ],
+    correta: 1,
+    explicacao: "1 Coríntios 12:13 ensina que todos foram batizados em um Espírito, formando um corpo."
+},
+
+/* QUESTÃO 32 */
+{
+    pergunta: "32. Segundo 2 Coríntios 3:17, onde está o Espírito do Senhor, ali há:",
+    alternativas: [
+        "Escravidão ao pecado",
+        "Confusão permanente",
+        "Liberdade",
+        "Ausência de transformação"
+    ],
+    correta: 2,
+    explicacao: "2 Coríntios 3:17 declara que onde está o Espírito do Senhor, aí há liberdade."
+},
+
+/* QUESTÃO 33 */
+{
+    pergunta: "33. Em João 14:16-17, como Jesus apresenta o Espírito Santo?",
+    alternativas: [
+        "Como um governante terreno",
+        "Como alguém que substituiria a Palavra",
+        "Como uma força sem relação com os discípulos",
+        "Como o Consolador que estaria com os discípulos"
+    ],
+    correta: 3,
+    explicacao: "Jesus promete outro Consolador, que estaria com os discípulos e neles habitaria."
+},
+
+/* QUESTÃO 34 */
+{
+    pergunta: "34. Segundo João 14:26, o Espírito Santo:",
+    alternativas: [
+        "Ensina e faz lembrar as palavras de Jesus",
+        "Apaga os ensinamentos de Cristo",
+        "Conduz os discípulos para longe da verdade",
+        "Impede o conhecimento da Palavra"
+    ],
+    correta: 0,
+    explicacao: "João 14:26 apresenta o Espírito Santo como aquele que ensina e faz lembrar tudo o que Jesus ensinou."
+},
+
+/* QUESTÃO 35 */
+{
+    pergunta: "35. Conforme João 16:13-14, o Espírito da verdade:",
+    alternativas: [
+        "Procura glorificar a si mesmo independentemente de Cristo",
+        "Guia em toda a verdade e glorifica a Cristo",
+        "Ensina a abandonar a verdade",
+        "Conduz os cristãos à mentira"
+    ],
+    correta: 1,
+    explicacao: "João 16:13-14 ensina que o Espírito guia em toda a verdade e glorifica Jesus."
+},
+
+/* QUESTÃO 36 */
+{
+    pergunta: "36. Qual é o ensinamento de Zacarias 4:6?",
+    alternativas: [
+        "A obra de Deus acontece somente pela força humana",
+        "A capacidade humana é suficiente para todas as coisas",
+        "Não por força nem por violência, mas pelo Espírito do Senhor",
+        "A presença do Espírito é desnecessária"
+    ],
+    correta: 2,
+    explicacao: "Zacarias 4:6 destaca que a realização da obra de Deus não depende da força humana, mas do Espírito do Senhor."
+},
+
+/* QUESTÃO 37 */
+{
+    pergunta: "37. Segundo Lucas 11:13, o Pai celestial dará o Espírito Santo a quem:",
+    alternativas: [
+        "Confiar somente na própria capacidade",
+        "Rejeitar sua presença",
+        "Buscar reconhecimento público",
+        "Lhe pedir"
+    ],
+    correta: 3,
+    explicacao: "Jesus ensina em Lucas 11:13 que o Pai dará o Espírito Santo aos que lhe pedirem."
+},
+
+/* QUESTÃO 38 */
+{
+    pergunta: "38. De acordo com Atos 5:32, o Espírito Santo é dado por Deus àqueles que:",
+    alternativas: [
+        "Lhe obedecem",
+        "Desobedecem deliberadamente à sua Palavra",
+        "Rejeitam o testemunho de Jesus",
+        "Buscam somente interesses pessoais"
+    ],
+    correta: 0,
+    explicacao: "Atos 5:32 relaciona o testemunho do Espírito Santo àqueles que obedecem a Deus."
+},
+
+/* QUESTÃO 39 */
+{
+    pergunta: "39. Segundo Efésios 4:30-32, qual atitude o cristão deve evitar?",
+    alternativas: [
+        "Perdoar uns aos outros",
+        "Entristecer o Espírito Santo",
+        "Praticar bondade e compaixão",
+        "Demonstrar misericórdia"
+    ],
+    correta: 1,
+    explicacao: "Efésios 4:30 orienta a não entristecer o Espírito Santo. O contexto também ensina a abandonar amargura, ira e malícia, praticando bondade e perdão."
+},
+
+/* QUESTÃO 40 */
+{
+    pergunta: "40. Qual orientação encontramos em 1 Tessalonicenses 5:19-22?",
+    alternativas: [
+        "Apagar o Espírito e rejeitar toda profecia",
+        "Aceitar qualquer ensinamento sem avaliação",
+        "Não apagar o Espírito, examinar tudo e reter o bem",
+        "Desprezar aquilo que é bom"
+    ],
+    correta: 2,
+    explicacao: "Paulo orienta a não apagar o Espírito, não desprezar as profecias, examinar tudo e reter o bem."
+}
+
+];
+
+
+/* =====================================================
+   VALIDAÇÃO DO BANCO DE QUESTÕES
+===================================================== */
+
+if (questoes.length !== 40) {
+    throw new Error(
+        "ERRO: Foram encontradas " + questoes.length +
+        " questões. O questionário deve ter exatamente 40."
+    );
+}
+
+questoes.forEach((questao, indice) => {
+
+    if (
+        !questao.pergunta ||
+        !Array.isArray(questao.alternativas) ||
+        questao.alternativas.length !== 4 ||
+        !Number.isInteger(questao.correta) ||
+        questao.correta < 0 ||
+        questao.correta > 3 ||
+        !questao.explicacao
+    ) {
+        throw new Error(
+            "Erro na estrutura da questão " + (indice + 1)
+        );
+    }
+
+});
+
+
+/* =====================================================
+   ELEMENTOS DA PÁGINA
+===================================================== */
+
+const areaPerguntas = document.getElementById("perguntas");
+const barraProgresso = document.getElementById("barraProgresso");
+const textoProgresso = document.getElementById("textoProgresso");
+const resultado = document.getElementById("resultado");
+
+let finalizada = false;
+
+
+/* =====================================================
+   RENDERIZAÇÃO DAS QUESTÕES
+===================================================== */
+
+function renderizarQuestoes() {
+
+    areaPerguntas.innerHTML = "";
+
+    questoes.forEach((questao, indice) => {
+
+        const artigo = document.createElement("article");
+        artigo.className = "questao";
+        artigo.dataset.indice = indice;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = questao.pergunta;
+
+        artigo.appendChild(titulo);
+
+        questao.alternativas.forEach((alternativa, alternativaIndice) => {
+
+            const label = document.createElement("label");
+            label.className = "alternativa";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "questao" + indice;
+            input.value = alternativaIndice;
+
+            input.addEventListener("change", atualizarProgresso);
+
+            const texto = document.createElement("span");
+            texto.textContent = alternativa;
+
+            label.appendChild(input);
+            label.appendChild(texto);
+
+            artigo.appendChild(label);
+
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = "feedback" + indice;
+
+        artigo.appendChild(feedback);
+
+        areaPerguntas.appendChild(artigo);
+
+    });
+
+    atualizarProgresso();
+
+}
+
+
+/* =====================================================
+   ATUALIZAÇÃO DO PROGRESSO
+===================================================== */
+
+function atualizarProgresso() {
+
+    const respondidas = document.querySelectorAll(
+        '#perguntas input[type="radio"]:checked'
+    ).length;
+
+    const percentual = (respondidas / questoes.length) * 100;
+
+    barraProgresso.style.width = percentual + "%";
+
+    textoProgresso.textContent =
+        respondidas + " de " + questoes.length + " respondidas";
+
+}
+
+
+/* =====================================================
+   FINALIZAÇÃO E CORREÇÃO
+===================================================== */
+
+function finalizarAvaliacao() {
+
+    if (finalizada) {
+        return;
+    }
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Digite seu nome completo antes de finalizar.");
+        document.getElementById("nomeAluno").focus();
+        return;
+    }
+
+    let respondidas = 0;
+
+    for (let i = 0; i < questoes.length; i++) {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + i + '"]:checked'
+        );
+
+        if (selecionada) {
+            respondidas++;
+        }
+
+    }
+
+    if (respondidas !== questoes.length) {
+
+        alert(
+            "Responda todas as 40 questões antes de finalizar. " +
+            "Você respondeu " + respondidas + " de 40."
+        );
+
+        return;
+    }
+
+    let acertos = 0;
+
+    questoes.forEach((questao, indice) => {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + indice + '"]:checked'
+        );
+
+        const resposta = Number(selecionada.value);
+
+        const artigo = document.querySelector(
+            '.questao[data-indice="' + indice + '"]'
+        );
+
+        const alternativas = artigo.querySelectorAll(".alternativa");
+
+        const feedback = document.getElementById(
+            "feedback" + indice
+        );
+
+        alternativas.forEach((label, alternativaIndice) => {
+
+            const input = label.querySelector("input");
+
+            input.disabled = true;
+
+            if (alternativaIndice === questao.correta) {
+                label.classList.add("correta");
+            }
+
+            if (
+                alternativaIndice === resposta &&
+                resposta !== questao.correta
+            ) {
+                label.classList.add("errada");
+            }
+
+        });
+
+        if (resposta === questao.correta) {
+
+            acertos++;
+
+            feedback.className = "feedback certo";
+
+            feedback.textContent =
+                "Resposta correta! " + questao.explicacao;
+
+        } else {
+
+            feedback.className = "feedback incorreto";
+
+            feedback.textContent =
+                "Resposta incorreta. Resposta correta: " +
+                questao.alternativas[questao.correta] +
+                ". " + questao.explicacao;
+
+        }
+
+    });
+
+    finalizada = true;
+
+    const percentual = (acertos / questoes.length) * 100;
+
+    const aprovado = percentual > 70;
+
+    resultado.style.display = "block";
+
+    resultado.className = aprovado ? "aprovado" : "reprovado";
+
+    document.getElementById("notaFinal").textContent =
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("mensagemResultado").textContent =
+        aprovado
+            ? "Parabéns! Você foi aprovado nesta avaliação."
+            : "Você ainda não atingiu a pontuação necessária para aprovação. Revise a lição e tente novamente.";
+
+    document.getElementById("detalhesResultado").textContent =
+        "Você acertou " + acertos +
+        " de 40 questões e errou " + (40 - acertos) +
+        ". " +
+        (aprovado
+            ? "Sua aprovação foi confirmada."
+            : "São necessários pelo menos 29 acertos para aprovação.");
+
+    document.getElementById("btnFinalizar").disabled = true;
+
+    document.getElementById("btnCertificado").style.display =
+        aprovado ? "inline-block" : "none";
+
+    document.getElementById("btnCertificado").disabled = !aprovado;
+
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =====================================================
+   EMISSÃO DO CERTIFICADO
+===================================================== */
+
+function emitirCertificado() {
+
+    if (!finalizada) {
+        alert("Finalize a avaliação antes de emitir o certificado.");
+        return;
+    }
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Nome do aluno não encontrado.");
+        return;
+    }
+
+    const acertos = questoes.reduce((total, questao, indice) => {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + indice + '"]:checked'
+        );
+
+        return total +
+            (Number(selecionada.value) === questao.correta ? 1 : 0);
+
+    }, 0);
+
+    const percentual = (acertos / questoes.length) * 100;
+
+    if (percentual <= 70) {
+        alert("O certificado está disponível somente para alunos aprovados.");
+        return;
+    }
+
+    document.getElementById("nomeCertificado").textContent = nome;
+
+    document.getElementById("pontuacaoCertificado").textContent =
+        "Resultado: " + acertos + " de 40 acertos — " +
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    const data = new Date().toLocaleDateString("pt-BR");
+
+    document.getElementById("dataCertificado").textContent =
+        "Emitido em " + data;
+
+    window.print();
+
+}
+
+
+/* =====================================================
+   REINICIAR A AVALIAÇÃO
+===================================================== */
+
+function reiniciarAvaliacao() {
+
+    const confirmar = confirm(
+        "Deseja reiniciar a avaliação? Todas as respostas serão apagadas."
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    finalizada = false;
+
+    document.getElementById("nomeAluno").value = "";
+
+    resultado.style.display = "none";
+    resultado.className = "";
+
+    document.getElementById("btnFinalizar").disabled = false;
+
+    renderizarQuestoes();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   EVENTOS
+===================================================== */
+
+document.getElementById("btnFinalizar")
+    .addEventListener("click", finalizarAvaliacao);
+
+document.getElementById("btnReiniciar")
+    .addEventListener("click", reiniciarAvaliacao);
+
+document.getElementById("btnCertificado")
+    .addEventListener("click", emitirCertificado);
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+renderizarQuestoes();
+
+</script>
+
+</body>
+</html>

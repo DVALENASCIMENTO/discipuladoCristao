@@ -1,0 +1,1410 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17120d">
+
+<title>Lição 1 — Fortalecei-vos no Senhor | Ministério Atalaia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --fundo: #17120d;
+    --fundo2: #241b12;
+    --ouro: #c49a52;
+    --ouro-claro: #e1c17d;
+    --papel: #eadbb7;
+    --papel2: #dfcda3;
+    --tinta: #302416;
+    --tinta2: #59472f;
+    --sombra: rgba(0,0,0,.55);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #38291a 0%, #1d160f 55%, #100d09 100%);
+    color: #f4e8d1;
+    font-family: Inter, sans-serif;
+}
+
+.topo {
+    text-align: center;
+    padding: 25px 15px 14px;
+}
+
+.topo .marca {
+    color: var(--ouro-claro);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.topo h1 {
+    margin: 10px 0 4px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(27px, 5vw, 43px);
+    font-weight: 600;
+    color: #f2dfb9;
+}
+
+.topo p {
+    margin: 0;
+    color: #c4ad85;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.livro-area {
+    width: min(1180px, 96%);
+    margin: 20px auto 0;
+}
+
+.livro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 690px;
+    perspective: 1800px;
+    filter: drop-shadow(0 22px 28px var(--sombra));
+}
+
+.pagina {
+    position: relative;
+    min-width: 0;
+    min-height: 690px;
+    padding: 55px 55px 65px;
+    color: var(--tinta);
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.35), transparent 40%),
+        radial-gradient(ellipse at 85% 80%, rgba(115,76,25,.10), transparent 45%),
+        linear-gradient(115deg, var(--papel), var(--papel2));
+    overflow: hidden;
+    border: 1px solid rgba(94,65,29,.35);
+}
+
+.pagina:first-child {
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -16px 0 22px -20px #342515;
+}
+
+.pagina:last-child {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 16px 0 22px -20px #342515;
+}
+
+.pagina::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .14;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 3px,
+            rgba(83,58,28,.12) 4px
+        );
+}
+
+.conteudo {
+    position: relative;
+    z-index: 1;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    line-height: 1.48;
+    text-align: justify;
+}
+
+.conteudo h1,
+.conteudo h2,
+.conteudo h3,
+.conteudo h4 {
+    color: #4a351d;
+    font-family: "Cormorant Garamond", serif;
+    line-height: 1.12;
+    text-align: left;
+}
+
+.conteudo h1 {
+    font-size: 34px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(105,75,35,.45);
+    padding-bottom: 12px;
+}
+
+.conteudo h2 {
+    margin-top: 25px;
+    font-size: 27px;
+}
+
+.conteudo h3 {
+    margin-top: 20px;
+    font-size: 23px;
+}
+
+.conteudo h4 {
+    font-size: 20px;
+}
+
+.conteudo p {
+    margin: 11px 0;
+}
+
+.conteudo ul,
+.conteudo ol {
+    padding-left: 24px;
+}
+
+.conteudo li {
+    margin: 5px 0;
+}
+
+.conteudo blockquote {
+    margin: 18px 0;
+    padding: 12px 18px;
+    border-left: 3px solid #9b753b;
+    background: rgba(126,91,43,.09);
+    font-style: italic;
+    color: #4a3925;
+}
+
+.conteudo strong {
+    color: #533817;
+}
+
+.conteudo a.referencia-biblica {
+    color: #76501e;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(118,80,30,.45);
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.conteudo a.referencia-biblica:hover {
+    color: #a06b20;
+    text-decoration-color: #a06b20;
+}
+
+.cabecalho-pagina {
+    position: absolute;
+    top: 22px;
+    left: 42px;
+    right: 42px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(91,65,32,.35);
+    color: #80633b;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.rodape-pagina {
+    position: absolute;
+    bottom: 20px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(91,65,32,.35);
+    padding-top: 8px;
+    color: #80633b;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 10px 35px;
+}
+
+.controles button {
+    border: 1px solid #9b783f;
+    background: linear-gradient(145deg, #3b2b18, #21180f);
+    color: #f1d9a8;
+    padding: 12px 23px;
+    border-radius: 3px;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.controles button:hover {
+    background: #60451f;
+    border-color: var(--ouro-claro);
+}
+
+.controles button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#contador {
+    min-width: 110px;
+    text-align: center;
+    color: #e4c78f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.indice {
+    width: min(1180px, 96%);
+    margin: 0 auto 35px;
+    padding: 20px;
+    border: 1px solid rgba(196,154,82,.35);
+    background: rgba(0,0,0,.2);
+}
+
+.indice h2 {
+    margin: 0 0 14px;
+    color: var(--ouro-claro);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    text-align: center;
+}
+
+.indice-lista {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.indice button {
+    padding: 8px 12px;
+    border: 1px solid rgba(196,154,82,.35);
+    background: transparent;
+    color: #e6d4b2;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.indice button:hover {
+    background: rgba(196,154,82,.18);
+}
+
+.assinatura {
+    padding: 25px 15px 35px;
+    text-align: center;
+    color: #c9b38c;
+}
+
+.assinatura strong {
+    display: block;
+    color: var(--ouro-claro);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.assinatura span {
+    display: block;
+    margin-top: 7px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+@media (max-width: 760px) {
+    .livro {
+        display: block;
+        min-height: 650px;
+    }
+
+    .pagina {
+        display: none;
+        min-height: 650px;
+        padding: 52px 28px 65px;
+        border-radius: 4px !important;
+        box-shadow: 0 10px 24px rgba(0,0,0,.4) !important;
+    }
+
+    .pagina.visivel {
+        display: block;
+    }
+
+    .conteudo {
+        font-size: 18px;
+    }
+
+    .conteudo h1 {
+        font-size: 29px;
+    }
+
+    .conteudo h2 {
+        font-size: 25px;
+    }
+
+    .cabecalho-pagina {
+        left: 25px;
+        right: 25px;
+        font-size: 8px;
+    }
+
+    .rodape-pagina {
+        left: 25px;
+        right: 25px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .topo,
+    .controles,
+    .indice,
+    .assinatura {
+        display: none;
+    }
+
+    .livro {
+        display: block;
+        filter: none;
+    }
+
+    .pagina {
+        display: block !important;
+        page-break-after: always;
+        min-height: 95vh;
+        border: 0;
+        box-shadow: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="marca">Ministério Atalaia • Escola Bíblica Atalaia</div>
+    <h1>A Armadura de Deus</h1>
+    <p>DISCIPULADO CRISTÃO • MÓDULO 14</p>
+</header>
+
+<main class="livro-area">
+    <div class="livro" id="livro">
+        <section class="pagina" id="pagina-esquerda">
+            <div class="cabecalho-pagina">DISCIPULADO CRISTÃO • MÓDULO 14</div>
+            <article class="conteudo" id="conteudo-esquerda"></article>
+            <div class="rodape-pagina">
+                <span>MINISTÉRIO ATALAIA</span>
+                <span id="numero-esquerda">1</span>
+            </div>
+        </section>
+
+        <section class="pagina" id="pagina-direita">
+            <div class="cabecalho-pagina">A ARMADURA DE DEUS</div>
+            <article class="conteudo" id="conteudo-direita"></article>
+            <div class="rodape-pagina">
+                <span>ESCOLA BÍBLICA ATALAIA</span>
+                <span id="numero-direita">2</span>
+            </div>
+        </section>
+    </div>
+</main>
+
+<nav class="controles" aria-label="Navegação do flipbook">
+    <button id="anterior" type="button">← ANTERIOR</button>
+    <span id="contador">Páginas 1–2</span>
+    <button id="proximo" type="button">PRÓXIMA →</button>
+</nav>
+
+<section class="indice">
+    <h2>Índice do estudo</h2>
+    <div class="indice-lista" id="indice-lista"></div>
+</section>
+
+<footer class="assinatura">
+    <strong>MINISTÉRIO ATALAIA</strong>
+    <span>Proclamando a Verdade. Formando Discípulos.</span>
+</footer>
+
+<script>
+/*
+    REFERÊNCIAS BÍBLICAS
+    Todos os links abrem a passagem completa na versão ARC.
+    Não há dependência de API bíblica.
+*/
+function bib(referencia, rotulo = referencia) {
+    const url =
+        "https://www.biblegateway.com/passage/?search=" +
+        encodeURIComponent(referencia) +
+        "&version=ARC";
+
+    return `<a class="referencia-biblica"
+        href="${url}"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Abrir ${referencia} na Bíblia ARC">${rotulo}</a>`;
+}
+
+/*
+    Conteúdo editorial.
+    Cada bloco é uma página do flipbook.
+*/
+const paginas = [
+
+{
+titulo: "Capa",
+indice: "Capa",
+html: `
+<div style="text-align:center;padding-top:90px">
+    <p style="letter-spacing:4px;font-size:13px">DISCIPULADO CRISTÃO</p>
+    <h1 style="text-align:center;font-size:42px;border:0">
+        FORTALECEI-VOS<br>NO SENHOR
+    </h1>
+    <p style="text-align:center;font-size:23px">
+        Módulo 14 — A Armadura de Deus
+    </p>
+    <div style="margin:45px auto;width:90px;border-top:2px solid #9b753b"></div>
+    <h2 style="text-align:center">Estudo bíblico aprofundado</h2>
+    <p style="text-align:center">${bib("Efésios 6:10")}</p>
+    <p style="text-align:center;margin-top:65px;font-size:15px">
+        DISCIPULADO CRISTÃO<br>
+        MINISTÉRIO ATALAIA<br>
+        ESCOLA BÍBLICA ATALAIA
+    </p>
+</div>`
+},
+
+{
+titulo:"Apresentação",
+indice:"Apresentação",
+html:`
+<h1>Lição 1 — Fortalecei-vos no Senhor</h1>
+<p><strong>Tema:</strong> O fundamento do fortalecimento espiritual na vida cristã.</p>
+<p><strong>Texto bíblico principal:</strong> ${bib("Efésios 6:10")}</p>
+<p><strong>Textos complementares:</strong>
+${bib("Efésios 3:14-21")};
+${bib("Colossenses 1:9-11")};
+${bib("Colossenses 3:16")};
+${bib("João 15:1-8")};
+${bib("Gálatas 5:16-25")};
+${bib("Filipenses 4:13")}.</p>
+<blockquote>
+O cristão não vence a batalha espiritual confiando na própria capacidade, mas permanecendo dependente do poder, da Palavra e da presença de Deus.
+</blockquote>
+<p><strong>Objetivo do estudo:</strong> Compreender biblicamente a origem, os meios e as evidências do fortalecimento espiritual, desenvolvendo uma vida de comunhão, obediência, maturidade e perseverança em Cristo.</p>
+<h2>Introdução — A necessidade de ser fortalecido no Senhor</h2>
+<p>Graça e paz da parte de Deus nosso Pai, e do Senhor Jesus Cristo.</p>
+<p>A vida cristã não é uma caminhada isenta de dificuldades. Desde o momento em que alguém decide seguir a Cristo, começa uma jornada que exige fé, maturidade, vigilância, renúncia e perseverança.</p>
+<p>O próprio Senhor Jesus ensinou que seus discípulos enfrentariam aflições neste mundo:</p>
+<blockquote>“No mundo tereis aflições, mas tende bom ânimo; eu venci o mundo.” — ${bib("João 16:33")}</blockquote>
+<p>A declaração de Jesus não apresenta uma promessa de ausência de problemas, mas uma certeza: aqueles que pertencem a Cristo podem permanecer firmes porque a vitória do Senhor é maior do que as adversidades deste mundo.</p>
+<p>É nesse contexto que encontramos a orientação do apóstolo Paulo em ${bib("Efésios 6:10")}:</p>
+<blockquote>“No demais, irmãos meus, fortalecei-vos no Senhor e na força do seu poder.”</blockquote>
+<p>Essa declaração introduz a última grande exortação da carta aos Efésios, na qual Paulo apresenta a armadura de Deus e ensina sobre a realidade da batalha espiritual.</p>
+<p>Entretanto, existe uma ordem importante no texto: antes de apresentar cada elemento da armadura, Paulo estabelece onde o cristão deve encontrar sua força.</p>
+<p>Ele não diz simplesmente: fortalecei-vos em vossa capacidade, em vossa experiência, em vossos conhecimentos ou em vossos recursos.</p>
+<p><strong>Ele declara: fortalecei-vos no Senhor.</strong></p>
+<p>Essa expressão estabelece o fundamento de toda a instrução que vem depois. A força necessária para permanecer firme procede de Deus.</p>`
+},
+
+{
+titulo:"O contexto de Efésios 6:10",
+indice:"Contexto bíblico",
+html:`
+<h2>1. O contexto de Efésios 6:10</h2>
+<p>Para compreender corretamente esse versículo, precisamos observar a mensagem da carta aos Efésios.</p>
+<p>Nos capítulos anteriores, Paulo apresenta as riquezas espirituais que os cristãos receberam em Cristo.</p>
+<ul>
+<li>${bib("Efésios 1:3")} — Deus nos abençoou com todas as bênçãos espirituais nos lugares celestiais em Cristo.</li>
+<li>${bib("Efésios 1:19-20")} — A grandeza do poder de Deus, manifestado na ressurreição de Jesus Cristo.</li>
+<li>${bib("Efésios 2:1-6")} — Estávamos mortos em nossos delitos e pecados, mas Deus nos vivificou juntamente com Cristo.</li>
+<li>${bib("Efésios 3:16")} — Paulo ora para que os cristãos sejam fortalecidos com poder pelo Espírito de Deus no homem interior.</li>
+</ul>
+<p>Finalmente, em ${bib("Efésios 6:10")}, essa verdade aparece como uma exortação prática.</p>
+<p>Percebemos, portanto, que o fortalecimento espiritual não é um assunto isolado. Ele está relacionado à identidade do cristão, à obra de Cristo, à ação do Espírito Santo e à vida de obediência.</p>
+<blockquote><strong>Uma observação importante:</strong> Efésios 6:10 não ensina que o cristão deve produzir força espiritual por seus próprios esforços. Ensina que deve encontrar no Senhor a fonte de sua força.</blockquote>
+<h2>2. O significado de fortalecer-se no Senhor</h2>
+<p>A expressão utilizada por Paulo aponta para a necessidade de receber força daquele que possui poder ilimitado.</p>
+<p>O fortalecimento espiritual não significa ausência de fraqueza humana, mas dependência de Deus em meio às limitações humanas.</p>
+<p>Em ${bib("2 Coríntios 12:9")}, o Senhor declarou a Paulo: “A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.”</p>
+<p>Isso nos ensina que reconhecer nossas limitações não significa necessariamente fracasso espiritual. Quando reconhecemos que não somos suficientes em nós mesmos, aprendemos a depender daquele que é suficiente.</p>
+<p>Paulo compreendeu essa realidade e declarou em ${bib("2 Coríntios 12:10")} que, quando era fraco, então era forte. Não porque a fraqueza humana tivesse se transformado em poder independente, mas porque a graça de Cristo sustentava sua vida.</p>
+<h3>Referências para aprofundamento</h3>
+<ul>
+<li>${bib("Salmos 18:1-2")} — O Senhor como fortaleza e libertador.</li>
+<li>${bib("Salmos 28:7-8")} — Deus como força e escudo.</li>
+<li>${bib("Isaías 40:28-31")} — O Senhor fortalece o cansado.</li>
+<li>${bib("2 Coríntios 3:5")} — Nossa suficiência vem de Deus.</li>
+<li>${bib("Filipenses 4:13")} — A força recebida de Cristo.</li>
+<li>${bib("Colossenses 1:11")} — Fortalecidos segundo a força da sua glória.</li>
+</ul>`
+},
+
+{
+titulo:"Fundamento 1 — Palavra",
+indice:"1. Palavra de Deus",
+html:`
+<h1>Parte I — Os cinco fundamentos do fortalecimento espiritual</h1>
+<h2>1. Fortalecemo-nos pela Palavra de Deus</h2>
+<p><strong>Texto principal:</strong> ${bib("Colossenses 3:16")}</p>
+<blockquote>“A palavra de Cristo habite em vós abundantemente...”</blockquote>
+<p>A Palavra de Deus é indispensável para o crescimento espiritual. Não podemos desenvolver uma vida cristã madura se negligenciarmos as Escrituras. O fortalecimento espiritual exige alimentação constante da verdade divina.</p>
+<h3>1.1. A Palavra precisa habitar em nós</h3>
+<p>Paulo não orienta os cristãos a simplesmente conhecerem algumas passagens bíblicas. Ele declara que a Palavra de Cristo deve habitar abundantemente neles.</p>
+<p>O verbo habitar transmite a ideia de permanência, de algo que estabelece morada. Isso significa que a Palavra não deve ser uma visita ocasional em nossa vida.</p>
+<p>Ela precisa ocupar lugar permanente em nossos pensamentos, decisões, relacionamentos, atitudes e escolhas.</p>
+<p>Existe uma diferença entre ouvir a Palavra e permitir que ela governe nossa maneira de viver. Uma pessoa pode ouvir muitas mensagens, memorizar versículos e participar de inúmeros estudos bíblicos, mas ainda assim não permitir que as Escrituras transformem suas atitudes.</p>
+<p>O conhecimento bíblico deve produzir transformação.</p>
+<h3>Referências complementares</h3>
+<ul>
+<li>${bib("Salmos 119:9-11")} — A Palavra guardada no coração.</li>
+<li>${bib("Salmos 119:105")} — A Palavra como lâmpada para os pés.</li>
+<li>${bib("Deuteronômio 6:6-9")} — A Palavra presente na vida cotidiana.</li>
+<li>${bib("Provérbios 4:20-22")} — A atenção às palavras de Deus.</li>
+<li>${bib("Josué 1:8")} — Meditação contínua na Lei do Senhor.</li>
+<li>${bib("João 8:31-32")} — Permanecer na Palavra de Cristo.</li>
+<li>${bib("2 Timóteo 3:16-17")} — A inspiração e utilidade das Escrituras.</li>
+</ul>
+<h3>1.2. A Palavra alimenta a vida espiritual</h3>
+<p>Em ${bib("Mateus 4:4")}, Jesus declarou: “Nem só de pão viverá o homem, mas de toda a palavra que sai da boca de Deus.”</p>
+<p>Jesus apresentou a Palavra de Deus como alimento indispensável à existência humana. Assim como o corpo necessita de alimentação para permanecer saudável, nossa vida espiritual precisa ser alimentada pela verdade das Escrituras.</p>
+<p>A negligência espiritual frequentemente começa quando a pessoa deixa de alimentar sua fé. Quando a Bíblia é abandonada, os pensamentos humanos podem ocupar o lugar da verdade divina.</p>
+<p>Por isso, o cristão precisa desenvolver o hábito da leitura, meditação e estudo bíblico.</p>
+<ul>
+<li>${bib("Jó 23:12")} — A importância das palavras da boca de Deus.</li>
+<li>${bib("Jeremias 15:16")} — A Palavra recebida com alegria.</li>
+<li>${bib("Mateus 4:1-11")} — Jesus vence as tentações utilizando as Escrituras.</li>
+<li>${bib("Lucas 4:1-13")} — A resposta bíblica de Jesus diante da tentação.</li>
+<li>${bib("1 Pedro 2:2-3")} — O desejo pelo alimento espiritual.</li>
+<li>${bib("Hebreus 5:12-14")} — O crescimento em direção à maturidade.</li>
+<li>${bib("Apocalipse 10:8-10")} — A figura do livro recebido e comido.</li>
+</ul>`
+},
+
+{
+titulo:"A Palavra, discernimento e transformação",
+indice:"Palavra: discernimento",
+html:`
+<h2>1.3. A Palavra nos capacita a discernir o erro</h2>
+<p>O conhecimento das Escrituras é fundamental para identificar aquilo que contradiz a vontade de Deus.</p>
+<p>Em ${bib("Mateus 4:1-11")}, Jesus foi tentado no deserto. Satanás utilizou argumentos e até referências às Escrituras para tentar desviar Jesus de sua obediência ao Pai. Entretanto, Cristo respondeu corretamente, demonstrando fidelidade à Palavra de Deus.</p>
+<p>Não basta conhecer superficialmente textos bíblicos. Precisamos compreender sua mensagem e interpretá-los corretamente. Uma referência bíblica retirada de seu contexto pode ser utilizada de maneira equivocada.</p>
+<p>Em ${bib("Atos 17:11")}, os bereanos são apresentados como exemplo porque examinavam diariamente as Escrituras para verificar o que lhes era anunciado. Em ${bib("Hebreus 4:12")}, a Palavra é apresentada como viva e eficaz, discernindo os pensamentos e intenções do coração.</p>
+<ul>
+<li>${bib("Salmos 119:130")} — A exposição da Palavra ilumina.</li>
+<li>${bib("Provérbios 2:1-6")} — A busca pela sabedoria e entendimento.</li>
+<li>${bib("João 17:17")} — A Palavra como verdade.</li>
+<li>${bib("Atos 17:10-12")} — O exemplo dos bereanos.</li>
+<li>${bib("2 Timóteo 2:15")} — Manejar corretamente a Palavra da verdade.</li>
+<li>${bib("Hebreus 4:12-13")} — O discernimento da Palavra.</li>
+<li>${bib("1 João 4:1")} — Examinar os espíritos.</li>
+</ul>
+<h2>1.4. A Palavra transforma nossa maneira de pensar</h2>
+<p>${bib("Romanos 12:2")} ensina que não devemos nos conformar com este mundo, mas ser transformados pela renovação do nosso entendimento.</p>
+<p>A Palavra de Deus confronta pensamentos, valores e comportamentos que não correspondem à vontade divina. O cristão precisa permitir que a verdade das Escrituras transforme sua maneira de enxergar a vida.</p>
+<ul>
+<li>${bib("Efésios 4:17-24")} — Renovação do entendimento e novo homem.</li>
+<li>${bib("Colossenses 3:1-10")} — Buscar as coisas do alto.</li>
+<li>${bib("Filipenses 4:8-9")} — Pensar nas coisas verdadeiras, honestas e justas.</li>
+<li>${bib("2 Coríntios 10:4-5")} — Levar todo pensamento cativo à obediência de Cristo.</li>
+<li>${bib("Salmos 1:1-3")} — O homem que medita na Lei do Senhor.</li>
+</ul>
+<h3>Aplicação prática</h3>
+<ol>
+<li>Separe diariamente um período para leitura bíblica.</li>
+<li>Estude o contexto das passagens.</li>
+<li>Memorize versículos importantes.</li>
+<li>Medite naquilo que leu.</li>
+<li>Identifique aplicações práticas para sua vida.</li>
+<li>Examine suas atitudes à luz das Escrituras.</li>
+<li>Pratique aquilo que Deus ensina.</li>
+</ol>
+<blockquote><strong>Verdade espiritual:</strong> Não basta carregar uma Bíblia nas mãos; precisamos permitir que a Palavra de Deus habite em nosso coração e governe nossa vida.</blockquote>`
+},
+
+{
+titulo:"Fundamento 2 — Oração",
+indice:"2. Oração",
+html:`
+<h2>2. Fortalecemo-nos pela oração</h2>
+<p><strong>Texto principal:</strong> ${bib("Efésios 6:18")}</p>
+<blockquote>“Orando em todo o tempo com toda a oração e súplica no Espírito...”</blockquote>
+<p>A oração é um dos fundamentos indispensáveis da vida cristã. Ela expressa nossa dependência de Deus e mantém nossa comunhão com o Senhor. Não fomos chamados para viver uma espiritualidade independente, mas para desenvolver uma caminhada de relacionamento com nosso Pai celestial.</p>
+<h3>2.1. A oração expressa nossa dependência de Deus</h3>
+<p>Orar significa reconhecer que precisamos do Senhor. Quando oramos, apresentamos nossas necessidades, confessamos nossas fraquezas, buscamos direção e submetemos nossa vontade à vontade divina.</p>
+<p>Jesus ensinou seus discípulos a orarem em ${bib("Mateus 6:9-13")}. A oração-modelo apresenta elementos fundamentais:</p>
+<ul>
+<li>Reconhecimento da santidade de Deus.</li>
+<li>Submissão à vontade divina.</li>
+<li>Dependência do sustento diário.</li>
+<li>Pedido de perdão.</li>
+<li>Disposição para perdoar.</li>
+<li>Busca por livramento da tentação e do mal.</li>
+</ul>
+<p>A oração bíblica não deve ser reduzida a uma lista de pedidos. Ela envolve adoração, gratidão, confissão, intercessão e submissão.</p>
+<ul>
+<li>${bib("Salmos 5:1-3")} — Buscar o Senhor pela manhã.</li>
+<li>${bib("Salmos 55:16-17")} — Clamar continuamente a Deus.</li>
+<li>${bib("Mateus 6:5-13")} — Os princípios ensinados por Jesus.</li>
+<li>${bib("Filipenses 4:6-7")} — Apresentar as necessidades a Deus.</li>
+<li>${bib("Colossenses 4:2")} — Perseverar em oração e vigilância.</li>
+<li>${bib("Hebreus 4:14-16")} — Aproximar-se do trono da graça.</li>
+</ul>
+<h3>2.2. A oração deve ser uma prática contínua</h3>
+<p>Em ${bib("1 Tessalonicenses 5:17")}, Paulo apresenta uma orientação simples e profunda: “Orai sem cessar.”</p>
+<p>Isso não significa necessariamente permanecer pronunciando palavras durante cada segundo do dia. Significa cultivar uma vida de comunhão constante com Deus.</p>
+<p>A oração deve fazer parte da rotina do cristão, e não aparecer somente em momentos de emergência. Precisamos buscá-lo nos dias de alegria e nos dias de sofrimento.</p>
+<ul>
+<li>${bib("Lucas 18:1-8")} — Orar sempre e nunca desfalecer.</li>
+<li>${bib("Romanos 12:12")} — Perseverar na oração.</li>
+<li>${bib("Efésios 6:18")} — Orar em todo tempo.</li>
+<li>${bib("Colossenses 4:2")} — Perseverar em oração.</li>
+<li>${bib("1 Tessalonicenses 5:16-18")} — Alegria, oração e gratidão.</li>
+</ul>`
+},
+
+{
+titulo:"A oração fortalece e os exemplos bíblicos",
+indice:"Oração: exemplos",
+html:`
+<h2>2.3. A oração fortalece a vida interior</h2>
+<p>Em ${bib("Judas 1:20")}, encontramos a orientação para nos edificarmos sobre nossa santíssima fé, orando no Espírito Santo.</p>
+<p>O cristão precisa desenvolver uma vida interior fortalecida. Isso significa cultivar uma fé que não dependa exclusivamente de manifestações externas, reconhecimento humano ou circunstâncias favoráveis.</p>
+<p>Em ${bib("Filipenses 4:6-7")}, Paulo ensina que devemos apresentar nossas petições a Deus com oração e súplica, acompanhadas de ações de graças. O resultado apresentado no texto é a paz de Deus guardando nossos corações e pensamentos em Cristo Jesus.</p>
+<ul>
+<li>${bib("Salmos 34:4-7")} — O Senhor ouve e livra.</li>
+<li>${bib("Salmos 46:1")} — Deus como refúgio e fortaleza.</li>
+<li>${bib("Isaías 26:3")} — A paz daquele que confia no Senhor.</li>
+<li>${bib("Daniel 6:10")} — A perseverança de Daniel na oração.</li>
+<li>${bib("Atos 4:23-31")} — A igreja reunida em oração.</li>
+<li>${bib("Romanos 8:26-27")} — O auxílio do Espírito em nossas fraquezas.</li>
+</ul>
+<h2>2.4. Daniel: um exemplo de perseverança na oração</h2>
+<p>${bib("Daniel 6")} apresenta uma situação extraordinária. Foi estabelecido um decreto que proibia qualquer pessoa de fazer petições a outro deus ou homem, durante determinado período, exceto ao rei.</p>
+<p>Daniel conhecia a determinação, mas não abandonou sua comunhão com Deus. ${bib("Daniel 6:10")} registra que ele continuou orando três vezes ao dia, como costumava fazer.</p>
+<p>A oração de Daniel não começou durante a perseguição. Ele já possuía uma vida de oração antes de enfrentar a ameaça. Sua fidelidade não foi improvisada no momento da crise.</p>
+<ul>
+<li>${bib("Daniel 2:17-23")} — Daniel e seus companheiros buscando a Deus.</li>
+<li>${bib("Daniel 6:10-23")} — A fidelidade de Daniel na oração.</li>
+<li>${bib("Daniel 9:1-19")} — A oração de arrependimento e intercessão.</li>
+<li>${bib("Daniel 10:1-12")} — A busca de Daniel por entendimento.</li>
+</ul>
+<h2>2.5. Jesus: o maior exemplo de uma vida de oração</h2>
+<p>Jesus, sendo o Filho de Deus, desenvolveu uma vida de comunhão e oração ao Pai.</p>
+<ul>
+<li>${bib("Marcos 1:35")} — Jesus levantando-se de madrugada para orar.</li>
+<li>${bib("Lucas 5:16")} — Jesus retirava-se para lugares solitários e orava.</li>
+<li>${bib("Lucas 6:12-13")} — Antes de escolher os doze apóstolos, passou a noite em oração.</li>
+<li>${bib("Mateus 26:36-46")} — No Getsêmani, submeteu-se à vontade do Pai.</li>
+<li>${bib("Mateus 14:23")} — Jesus retirando-se para orar.</li>
+<li>${bib("Lucas 11:1-4")} — O ensino de Jesus sobre a oração.</li>
+<li>${bib("João 17:1-26")} — A oração sacerdotal de Jesus.</li>
+</ul>
+<h3>Aplicação prática</h3>
+<ol>
+<li>Estabeleça horários regulares de comunhão.</li>
+<li>Ore com base nas Escrituras.</li>
+<li>Apresente suas necessidades ao Senhor.</li>
+<li>Interceda por sua família e pela igreja.</li>
+<li>Desenvolva uma vida de gratidão.</li>
+<li>Persevere mesmo quando não perceber respostas imediatas.</li>
+<li>Submeta seus desejos à vontade de Deus.</li>
+</ol>
+<blockquote><strong>Verdade espiritual:</strong> Quem deseja permanecer firme nos dias de batalha precisa cultivar comunhão com Deus nos dias de tranquilidade.</blockquote>`
+},
+
+{
+titulo:"Fundamento 3 — Espírito Santo",
+indice:"3. Espírito Santo",
+html:`
+<h2>3. Fortalecemo-nos pelo Espírito Santo</h2>
+<p><strong>Texto principal:</strong> ${bib("Efésios 3:16")}</p>
+<blockquote>“Para que, segundo as riquezas da sua glória, vos conceda que sejais corroborados com poder pelo seu Espírito no homem interior.”</blockquote>
+<p>O terceiro fundamento é a ação do Espírito Santo na vida do cristão. A força espiritual não é produzida exclusivamente pela capacidade humana. Deus fortalece seus filhos por meio da atuação do Espírito Santo.</p>
+<h3>3.1. O Espírito Santo fortalece o homem interior</h3>
+<p>${bib("Efésios 3:14-21")} apresenta uma oração profunda de Paulo pela igreja. No versículo 16, o apóstolo pede que os cristãos sejam fortalecidos com poder pelo Espírito de Deus no homem interior.</p>
+<p>Essa expressão nos ensina que existe uma dimensão interior da vida cristã que precisa ser fortalecida. O homem interior envolve nossa vida espiritual diante de Deus, nossa fé, nosso relacionamento com Cristo e nossa capacidade de permanecer firmes na verdade.</p>
+<p>O fortalecimento espiritual não deve ser avaliado apenas pela aparência exterior. Uma pessoa pode apresentar uma imagem de força diante dos outros, mas estar espiritualmente debilitada. Por outro lado, alguém pode enfrentar grandes dificuldades e continuar firme porque sua vida está fundamentada no Senhor.</p>
+<p>Em ${bib("2 Coríntios 4:16")}, Paulo declara que, embora nosso homem exterior se corrompa, o interior se renova de dia em dia.</p>
+<ul>
+<li>${bib("Efésios 3:14-21")} — A oração pelo fortalecimento interior.</li>
+<li>${bib("Romanos 8:9-11")} — O Espírito de Deus habitando nos cristãos.</li>
+<li>${bib("2 Coríntios 4:16-18")} — A renovação do homem interior.</li>
+<li>${bib("Colossenses 1:9-11")} — Fortalecimento segundo o poder de Deus.</li>
+<li>${bib("1 Coríntios 2:12-16")} — O Espírito e o discernimento espiritual.</li>
+</ul>
+<h3>3.2. O Espírito Santo nos conduz a uma vida de santidade</h3>
+<p>${bib("Gálatas 5:16")} apresenta uma orientação fundamental: “Andai em Espírito e não cumprireis a concupiscência da carne.”</p>
+<p>Paulo estabelece um contraste entre viver segundo os desejos pecaminosos da carne e viver sob a direção do Espírito. O fortalecimento espiritual também envolve transformação de caráter.</p>
+<p>Em ${bib("Romanos 8:13")}, Paulo ensina que, pelo Espírito, fazemos morrer as obras do corpo. Em ${bib("1 Pedro 1:15-16")}, encontramos a convocação para sermos santos em toda a nossa maneira de viver.</p>
+<ul>
+<li>${bib("Romanos 8:1-14")} — A vida segundo o Espírito.</li>
+<li>${bib("Gálatas 5:16-25")} — O contraste entre carne e Espírito.</li>
+<li>${bib("1 Coríntios 6:19-20")} — O corpo como templo do Espírito Santo.</li>
+<li>${bib("2 Coríntios 3:17-18")} — Transformação pelo Espírito do Senhor.</li>
+<li>${bib("1 Pedro 1:13-16")} — Santidade em toda a maneira de viver.</li>
+<li>${bib("2 Tessalonicenses 2:13")} — Santificação do Espírito.</li>
+</ul>`
+},
+
+{
+titulo:"Fruto do Espírito e fortalecimento",
+indice:"Espírito: fruto",
+html:`
+<h2>3.3. O fruto do Espírito demonstra transformação</h2>
+<p>Em ${bib("Gálatas 5:22-23")}, Paulo apresenta o fruto do Espírito:</p>
+<ul>
+<li>Amor.</li><li>Gozo.</li><li>Paz.</li><li>Longanimidade.</li>
+<li>Benignidade.</li><li>Bondade.</li><li>Fé.</li><li>Mansidão.</li><li>Temperança.</li>
+</ul>
+<p>Essas características revelam o tipo de transformação que deve ocorrer na vida daquele que anda no Espírito. Paulo destaca qualidades relacionadas ao caráter.</p>
+<p>Uma vida espiritualmente fortalecida deve produzir evidências de transformação. Não é coerente afirmar que alguém está crescendo espiritualmente enquanto permanece deliberadamente dominado pelo ódio, pela falta de domínio próprio, pela arrogância e pela desobediência.</p>
+<ul>
+<li>${bib("João 15:1-8")} — A necessidade de produzir fruto.</li>
+<li>${bib("Efésios 5:8-10")} — O fruto da luz.</li>
+<li>${bib("Colossenses 3:12-17")} — Virtudes do novo homem.</li>
+<li>${bib("1 Coríntios 13:1-13")} — A supremacia do amor.</li>
+<li>${bib("2 Pedro 1:5-8")} — O crescimento nas virtudes cristãs.</li>
+</ul>
+<h2>3.4. O Espírito Santo nos ajuda em nossas fraquezas</h2>
+<p>${bib("Romanos 8:26")} declara que o Espírito também nos ajuda em nossas fraquezas.</p>
+<p>Existem momentos em que não sabemos como agir, o que dizer ou como enfrentar determinadas circunstâncias. O cristão não precisa confiar exclusivamente em sua própria compreensão.</p>
+<p>O Espírito Santo auxilia os filhos de Deus em sua caminhada. Isso não significa abandonar a responsabilidade de estudar as Escrituras, orar e obedecer. Significa que nossa caminhada não depende de uma capacidade humana independente.</p>
+<ul>
+<li>${bib("João 14:16-17")} — A promessa do Consolador.</li>
+<li>${bib("João 14:26")} — O Espírito ensina e faz lembrar.</li>
+<li>${bib("João 16:13")} — O Espírito da verdade.</li>
+<li>${bib("Romanos 8:14-16")} — A direção e o testemunho do Espírito.</li>
+<li>${bib("Romanos 8:26-27")} — O auxílio do Espírito nas fraquezas.</li>
+<li>${bib("1 Coríntios 12:4-11")} — A diversidade dos dons espirituais.</li>
+</ul>
+<h3>Aplicação prática</h3>
+<ol>
+<li>Busque uma vida de santidade.</li>
+<li>Desenvolva sensibilidade à Palavra de Deus.</li>
+<li>Abandone práticas que contradizem as Escrituras.</li>
+<li>Cultive o fruto do Espírito.</li>
+<li>Ore buscando direção e sabedoria.</li>
+<li>Permita que Deus transforme seu caráter.</li>
+<li>Não confunda experiências emocionais com maturidade espiritual.</li>
+</ol>
+<blockquote><strong>Verdade espiritual:</strong> O fortalecimento pelo Espírito Santo não se manifesta somente no que fazemos exteriormente, mas também na transformação que Deus produz em nosso interior.</blockquote>`
+},
+
+{
+titulo:"Fundamento 4 — Permanecer em Cristo",
+indice:"4. Permanecer em Cristo",
+html:`
+<h2>4. Fortalecemo-nos permanecendo em Cristo</h2>
+<p><strong>Texto principal:</strong> ${bib("João 15:4-5")}</p>
+<blockquote>“Estai em mim, e eu, em vós.”<br>“Porque sem mim nada podereis fazer.”</blockquote>
+<p>O quarto fundamento é permanecer em Cristo. A vida cristã não pode ser sustentada por uma experiência isolada, por uma emoção passageira ou por uma decisão que não produz continuidade. Precisamos desenvolver uma relação permanente com o Senhor Jesus.</p>
+<h3>4.1. Jesus é a fonte da vida espiritual</h3>
+<p>Em ${bib("João 15:1-8")}, Jesus apresenta a figura da videira e dos ramos. Ele se identifica como a videira verdadeira, enquanto seus discípulos são os ramos.</p>
+<p>A ilustração ensina que os ramos dependem da videira para produzir frutos. Um ramo separado da videira não consegue produzir fruto por si mesmo. Da mesma maneira, o cristão não possui capacidade espiritual independente de Cristo.</p>
+<ul>
+<li>${bib("João 1:1-4")} — Cristo como fonte da vida.</li>
+<li>${bib("João 6:35")} — Jesus, o pão da vida.</li>
+<li>${bib("João 10:10-11")} — O bom Pastor e a vida abundante.</li>
+<li>${bib("João 14:6")} — Cristo como caminho, verdade e vida.</li>
+<li>${bib("Colossenses 2:6-7")} — Andar e estar arraigado em Cristo.</li>
+<li>${bib("1 João 5:11-12")} — A vida eterna no Filho.</li>
+</ul>
+<h3>4.2. Permanecer em Cristo significa permanecer em sua Palavra</h3>
+<p>Em ${bib("João 15:7")}, Jesus relaciona a permanência nele à permanência de suas palavras nos discípulos.</p>
+<p>Não podemos separar o relacionamento com Cristo da obediência à sua Palavra. Há uma espiritualidade que deseja as bênçãos de Deus, mas rejeita seus mandamentos. Entretanto, Jesus ensinou que o amor por Ele está relacionado à obediência.</p>
+<ul>
+<li>${bib("João 8:31-32")} — Permanecer na Palavra.</li>
+<li>${bib("João 14:15")} — O amor demonstrado pela obediência.</li>
+<li>${bib("João 14:21-24")} — Guardar os mandamentos de Cristo.</li>
+<li>${bib("João 15:7-10")} — Permanecer em Cristo e em seu amor.</li>
+<li>${bib("1 João 2:3-6")} — Conhecer a Deus e guardar seus mandamentos.</li>
+<li>${bib("1 João 3:24")} — Permanecer em Deus.</li>
+</ul>`
+},
+
+{
+titulo:"Continuidade em Cristo",
+indice:"Permanecer: continuidade",
+html:`
+<h2>4.3. Permanecer em Cristo exige continuidade</h2>
+<p>Existem pessoas que procuram o Senhor somente quando enfrentam dificuldades. Quando a crise chega, intensificam suas orações. Quando a resposta aparece, abandonam a comunhão.</p>
+<p>Esse comportamento demonstra uma compreensão limitada do relacionamento com Deus. Cristo não nos chamou para procurá-lo apenas em momentos de necessidade. Ele nos chamou para segui-lo.</p>
+<p>Em ${bib("Lucas 9:23")}, Jesus ensina que aquele que deseja segui-lo deve negar a si mesmo, tomar diariamente sua cruz e segui-lo. A expressão diariamente revela a continuidade do discipulado.</p>
+<ul>
+<li>${bib("Lucas 9:23-26")} — O custo de seguir Jesus.</li>
+<li>${bib("João 8:12")} — Seguir a Cristo e andar na luz.</li>
+<li>${bib("João 15:9-10")} — Permanecer no amor de Cristo.</li>
+<li>${bib("Atos 2:42")} — A perseverança da igreja.</li>
+<li>${bib("Colossenses 1:21-23")} — Permanecer fundados e firmes na fé.</li>
+<li>${bib("Hebreus 3:12-14")} — A necessidade de perseverar.</li>
+<li>${bib("1 João 2:24-28")} — Permanecer naquilo que foi ouvido desde o princípio.</li>
+</ul>
+<h2>4.4. Nossa força está relacionada à nossa união com Cristo</h2>
+<p>Em ${bib("Filipenses 4:13")}, Paulo declara: “Posso todas as coisas naquele que me fortalece.”</p>
+<p>Esse versículo precisa ser compreendido dentro do contexto. Paulo estava falando sobre aprender a viver em diferentes circunstâncias: na abundância e na necessidade, na fartura e na fome.</p>
+<p>Sua declaração não significa que poderia realizar qualquer desejo pessoal. Significa que Cristo o fortalecia para permanecer fiel em todas as circunstâncias.</p>
+<ul>
+<li>${bib("Romanos 8:35-39")} — Nada pode separar-nos do amor de Deus em Cristo.</li>
+<li>${bib("2 Coríntios 12:9-10")} — A suficiência da graça.</li>
+<li>${bib("Filipenses 1:20-21")} — Cristo como razão da vida.</li>
+<li>${bib("Filipenses 4:11-13")} — Contentamento e força em Cristo.</li>
+<li>${bib("Colossenses 1:27-29")} — Cristo em nós e o poder que opera.</li>
+<li>${bib("1 João 4:4")} — Maior é o que está em nós.</li>
+</ul>
+<h3>Aplicação prática</h3>
+<ol>
+<li>Cultive uma comunhão diária com Jesus.</li>
+<li>Obedeça à sua Palavra.</li>
+<li>Desenvolva uma vida de discipulado.</li>
+<li>Não procure Deus somente nas dificuldades.</li>
+<li>Permaneça fiel em tempos de abundância e escassez.</li>
+<li>Coloque Cristo no centro de suas decisões.</li>
+<li>Reconheça diariamente sua dependência dele.</li>
+</ol>
+<blockquote><strong>Verdade espiritual:</strong> O cristão não encontra força em uma vida independente de Cristo, mas em uma caminhada contínua de comunhão com o Senhor.</blockquote>`
+},
+
+{
+titulo:"Fundamento 5 — Obediência e perseverança",
+indice:"5. Obediência",
+html:`
+<h2>5. Fortalecemo-nos pela obediência e perseverança</h2>
+<p><strong>Textos principais:</strong> ${bib("Tiago 1:22")}; ${bib("Mateus 7:24-25")}; ${bib("Hebreus 10:36")}.</p>
+<p>O quinto fundamento é a prática da Palavra e a perseverança na caminhada cristã. Não basta conhecer a verdade. Precisamos viver segundo aquilo que aprendemos. A obediência demonstra que nossa fé está sendo aplicada à vida.</p>
+<h3>5.1. A Palavra precisa ser praticada</h3>
+<p>${bib("Tiago 1:22")} ensina: “E sede cumpridores da palavra, e não somente ouvintes, enganando-vos com falsos discursos.”</p>
+<p>É possível ouvir a Palavra e, mesmo assim, não permitir que ela transforme nossas atitudes. O conhecimento sem prática produz uma falsa sensação de maturidade.</p>
+<p>Uma pessoa pode conhecer profundamente a doutrina cristã, mas continuar agindo de maneira contrária aos ensinamentos de Cristo. Por isso, a fé precisa produzir obediência.</p>
+<ul>
+<li>${bib("Deuteronômio 28:1-2")} — A importância de ouvir e obedecer.</li>
+<li>${bib("Josué 1:7-8")} — Obediência à Palavra.</li>
+<li>${bib("Mateus 7:21")} — Fazer a vontade do Pai.</li>
+<li>${bib("Lucas 6:46")} — A incoerência de chamar Jesus de Senhor sem obedecer.</li>
+<li>${bib("João 14:23")} — Guardar a Palavra de Cristo.</li>
+<li>${bib("Tiago 1:22-25")} — O praticante da Palavra.</li>
+<li>${bib("1 João 2:3-6")} — A evidência do conhecimento de Deus.</li>
+</ul>
+<h3>5.2. A obediência estabelece fundamentos para permanecer firme</h3>
+<p>Em ${bib("Mateus 7:24-27")}, Jesus apresenta a parábola dos dois construtores. Um homem prudente edificou sua casa sobre a rocha. Outro construiu sua casa sobre a areia.</p>
+<p>Vieram a chuva, os rios e os ventos. A casa edificada sobre a rocha permaneceu firme, enquanto aquela que estava sobre a areia caiu.</p>
+<p>Jesus relaciona essa comparação à prática de seus ensinamentos. O homem prudente é aquele que ouve as palavras de Cristo e as pratica.</p>
+<p>As duas casas enfrentaram tempestades. A diferença não estava na ausência de adversidades, mas no fundamento sobre o qual haviam sido construídas.</p>
+<ul>
+<li>${bib("Salmos 18:30-32")} — O caminho perfeito de Deus.</li>
+<li>${bib("Salmos 62:5-8")} — Deus como rocha e refúgio.</li>
+<li>${bib("Isaías 28:16")} — A pedra firme estabelecida por Deus.</li>
+<li>${bib("Mateus 7:24-27")} — Os dois fundamentos.</li>
+<li>${bib("Lucas 6:46-49")} — A casa edificada sobre a rocha.</li>
+<li>${bib("1 Coríntios 3:10-15")} — O fundamento que é Cristo.</li>
+<li>${bib("Efésios 2:19-22")} — Cristo, a principal pedra da esquina.</li>
+</ul>`
+},
+
+{
+titulo:"Perseverança e maturidade",
+indice:"Perseverança",
+html:`
+<h2>5.3. A perseverança é indispensável à caminhada cristã</h2>
+<p>${bib("Hebreus 10:36")} declara: “Porque necessitais de paciência, para que, depois de haverdes feito a vontade de Deus, possais alcançar a promessa.”</p>
+<p>A perseverança é indispensável porque a caminhada cristã envolve continuidade. Existem momentos em que obedecer será difícil. Existem períodos em que as circunstâncias parecerão desfavoráveis. Existem situações em que o cristão precisará permanecer fiel mesmo sem reconhecimento humano.</p>
+<p>Em ${bib("Gálatas 6:9")}, Paulo orienta os cristãos a não se cansarem de fazer o bem, porque no tempo próprio colheremos, se não desfalecermos.</p>
+<ul>
+<li>${bib("Mateus 24:13")} — A necessidade de perseverar até o fim.</li>
+<li>${bib("Romanos 5:1-5")} — Tribulação, perseverança e experiência.</li>
+<li>${bib("Romanos 12:11-12")} — Fervor espiritual e perseverança.</li>
+<li>${bib("1 Coríntios 15:58")} — Permanecer firme e constante.</li>
+<li>${bib("Gálatas 6:9")} — Não desfalecer na prática do bem.</li>
+<li>${bib("Hebreus 10:35-39")} — Perseverança e confiança.</li>
+<li>${bib("Hebreus 12:1-3")} — Correr com perseverança.</li>
+<li>${bib("Tiago 1:2-4")} — A provação produz perseverança.</li>
+</ul>
+<h2>5.4. As adversidades podem produzir maturidade espiritual</h2>
+<p>${bib("Tiago 1:2-4")} ensina que a prova da fé produz perseverança. Isso não significa que todas as dificuldades sejam enviadas por Deus com a mesma finalidade ou que devemos procurar o sofrimento.</p>
+<p>Significa que Deus pode trabalhar em nós mesmo em meio às provações. A fé provada pode desenvolver maturidade, resistência e confiança no Senhor.</p>
+<p>${bib("Romanos 5:3-5")} também apresenta uma sequência: tribulação, perseverança, experiência e esperança.</p>
+<ul>
+<li>${bib("Gênesis 22:1-18")} — A prova da fé de Abraão.</li>
+<li>${bib("Deuteronômio 8:2-3")} — O aprendizado no deserto.</li>
+<li>${bib("Jó 1:20-22")} — A fidelidade de Jó em meio à adversidade.</li>
+<li>${bib("Romanos 5:3-5")} — O desenvolvimento da perseverança.</li>
+<li>${bib("Tiago 1:2-4")} — A maturidade produzida pela prova.</li>
+<li>${bib("1 Pedro 1:6-9")} — A fé provada.</li>
+<li>${bib("1 Pedro 5:10")} — Deus aperfeiçoa e fortalece seus filhos.</li>
+</ul>
+<h3>Aplicação prática</h3>
+<ol>
+<li>Coloque em prática aquilo que aprende na Bíblia.</li>
+<li>Não negocie princípios bíblicos por conveniência.</li>
+<li>Permaneça fiel mesmo quando não houver reconhecimento.</li>
+<li>Não abandone sua fé diante das dificuldades.</li>
+<li>Aprenda a confiar em Deus durante os períodos de espera.</li>
+<li>Corrija suas atitudes quando for confrontado pela Palavra.</li>
+<li>Continue caminhando com Cristo até o fim.</li>
+</ol>
+<blockquote><strong>Verdade espiritual:</strong> A maturidade cristã não é demonstrada apenas pelo que sabemos, mas também pela fidelidade com que vivemos aquilo que aprendemos.</blockquote>`
+},
+
+{
+titulo:"A força do Senhor e a batalha espiritual",
+indice:"Batalha espiritual",
+html:`
+<h1>Parte II — A força do Senhor e a batalha espiritual</h1>
+<h2>6. Por que precisamos ser fortalecidos antes de vestir a armadura?</h2>
+<p><strong>Texto principal:</strong> ${bib("Efésios 6:10-18")}.</p>
+<p>Depois de apresentar os cinco fundamentos do fortalecimento espiritual, precisamos compreender a relação entre ${bib("Efésios 6:10")} e a armadura de Deus.</p>
+<p>Paulo não começa sua instrução falando sobre as armas. Ele começa falando sobre a fonte da força. Essa ordem é fundamental.</p>
+<h3>6.1. A batalha espiritual é uma realidade bíblica</h3>
+<p>${bib("Efésios 6:12")} declara que nossa luta não é contra carne e sangue, mas contra principados, potestades, príncipes das trevas deste século e hostes espirituais da maldade.</p>
+<p>Paulo ensina que existe uma dimensão espiritual de oposição à vontade de Deus. Entretanto, essa realidade não deve produzir medo ou especulação exagerada. A Bíblia apresenta a batalha espiritual dentro da perspectiva da soberania de Deus e da vitória de Cristo.</p>
+<ul>
+<li>${bib("Jó 1:6-12")} — A atuação de Satanás sob limites estabelecidos por Deus.</li>
+<li>${bib("Zacarias 3:1-5")} — Satanás como acusador.</li>
+<li>${bib("Mateus 4:1-11")} — A tentação de Jesus.</li>
+<li>${bib("Lucas 22:31-32")} — Satanás deseja cirandar os discípulos.</li>
+<li>${bib("João 8:44")} — O caráter do diabo como mentiroso.</li>
+<li>${bib("1 Pedro 5:8-9")} — Vigilância e resistência.</li>
+<li>${bib("1 João 3:8")} — O Filho de Deus desfaz as obras do diabo.</li>
+</ul>
+<h3>6.2. A força da batalha pertence ao Senhor</h3>
+<p>Em ${bib("Efésios 1:19-23")}, Paulo apresenta a grandeza do poder de Deus manifestado na ressurreição de Cristo. Em ${bib("Efésios 3:20")}, declara que Deus é poderoso para fazer muito mais abundantemente além daquilo que pedimos ou pensamos, segundo o poder que opera em nós.</p>
+<p>O cristão não enfrenta a batalha espiritual como alguém abandonado ou desprovido de recursos espirituais. Ele pertence a Cristo e encontra no Senhor a força necessária para permanecer firme.</p>
+<ul>
+<li>${bib("Êxodo 15:2")} — O Senhor como força e salvação.</li>
+<li>${bib("2 Crônicas 20:12")} — A dependência de Deus diante de uma grande ameaça.</li>
+<li>${bib("Salmos 20:7")} — Confiar no nome do Senhor.</li>
+<li>${bib("Isaías 41:10")} — Deus sustenta seu povo.</li>
+<li>${bib("Zacarias 4:6")} — Não pela força, mas pelo Espírito do Senhor.</li>
+<li>${bib("Efésios 1:19-23")} — O poder de Deus em Cristo.</li>
+<li>${bib("Efésios 3:20-21")} — O poder que opera em nós.</li>
+</ul>`
+},
+
+{
+titulo:"A armadura e a comunhão com Deus",
+indice:"Armadura e comunhão",
+html:`
+<h2>6.3. A armadura não substitui a comunhão com Deus</h2>
+<p>É possível conhecer cada elemento da armadura de ${bib("Efésios 6")} e, ainda assim, negligenciar a vida espiritual.</p>
+<p>Podemos estudar sobre a verdade, mas viver na mentira. Podemos ensinar sobre justiça, mas praticar injustiça. Podemos falar sobre fé, mas viver dominados pela incredulidade. Podemos falar sobre oração, mas negligenciar nossa comunhão com Deus.</p>
+<p>O ensino de Paulo precisa ser compreendido como um chamado à vida cristã integral. A armadura está relacionada à vida de fidelidade, verdade, justiça, fé, salvação, Palavra e oração.</p>
+<p>Não se trata de uma fórmula mecânica, mas de uma convocação para permanecer firme em Deus.</p>
+<ul>
+<li>${bib("Efésios 4:17-32")} — O novo homem e a vida transformada.</li>
+<li>${bib("Efésios 5:1-21")} — Imitadores de Deus e filhos da luz.</li>
+<li>${bib("Efésios 6:10-18")} — A armadura de Deus.</li>
+<li>${bib("Colossenses 3:1-17")} — A nova vida em Cristo.</li>
+<li>${bib("1 Tessalonicenses 5:8-11")} — A armadura da fé, do amor e da esperança.</li>
+</ul>
+<h1>Parte III — Estudo doutrinário</h1>
+<h2>7. A diferença entre força humana e fortalecimento espiritual</h2>
+<h3>A força humana é limitada</h3>
+<p>A Bíblia não ensina que a capacidade humana seja suficiente para sustentar uma vida espiritual fiel.</p>
+<p>${bib("Jeremias 17:5-8")} apresenta o contraste entre aquele que confia no homem e aquele que confia no Senhor. ${bib("Provérbios 3:5-6")} ensina que devemos confiar no Senhor de todo o coração e não nos apoiar exclusivamente em nosso próprio entendimento.</p>
+<p>Isso não significa abandonar a responsabilidade, o trabalho ou a sabedoria. Significa reconhecer que Deus deve ser o fundamento de nossa confiança.</p>
+<ul>
+<li>${bib("Salmos 33:16-18")} — A limitação da força humana.</li>
+<li>${bib("Salmos 146:3-5")} — Não depositar confiança definitiva em homens.</li>
+<li>${bib("Provérbios 3:5-6")} — Confiar no Senhor.</li>
+<li>${bib("Jeremias 17:5-8")} — Confiança humana e confiança em Deus.</li>
+<li>${bib("João 15:5")} — Sem Cristo nada podemos fazer.</li>
+<li>${bib("2 Coríntios 3:5")} — Nossa suficiência vem de Deus.</li>
+</ul>`
+},
+
+{
+titulo:"Sofrimento e crescimento espiritual",
+indice:"Sofrimento e crescimento",
+html:`
+<h2>8. O fortalecimento espiritual não é ausência de sofrimento</h2>
+<p>Uma compreensão equivocada da vida cristã é acreditar que uma pessoa fortalecida por Deus nunca enfrentará tristeza, enfermidade, oposição ou dificuldade.</p>
+<p>A própria Bíblia apresenta homens e mulheres de Deus que enfrentaram períodos extremamente difíceis. Davi experimentou perseguições. Elias enfrentou momentos de profunda exaustão. Jeremias sofreu rejeição. Paulo enfrentou prisões, perigos e perseguições.</p>
+<p>Em ${bib("2 Coríntios 4:8-9")}, Paulo apresenta uma descrição poderosa da realidade dos servos de Deus: atribulados, mas não angustiados; perplexos, mas não desanimados; perseguidos, mas não desamparados; abatidos, mas não destruídos.</p>
+<p>O fortalecimento espiritual não é uma promessa de vida sem tempestades. É a capacidade de permanecer fiel a Deus mesmo em meio às tempestades.</p>
+<ul>
+<li>${bib("Salmos 34:19")} — Muitas são as aflições do justo.</li>
+<li>${bib("João 16:33")} — Aflições no mundo e vitória de Cristo.</li>
+<li>${bib("Atos 14:22")} — Entrar no Reino por meio de muitas tribulações.</li>
+<li>${bib("Romanos 8:18")} — A glória futura.</li>
+<li>${bib("2 Coríntios 4:8-18")} — Perseverança em meio às aflições.</li>
+<li>${bib("2 Timóteo 3:12")} — A realidade da perseguição.</li>
+<li>${bib("1 Pedro 4:12-16")} — Sofrer por causa da fé.</li>
+</ul>
+<h2>9. O fortalecimento espiritual é um processo contínuo</h2>
+<p>O crescimento espiritual não acontece de uma única vez. Existe um desenvolvimento progressivo na vida cristã.</p>
+<p>Em ${bib("2 Pedro 3:18")}, encontramos a orientação para crescer na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo.</p>
+<p>Em ${bib("Colossenses 1:9-11")}, Paulo ora para que os cristãos sejam cheios do conhecimento da vontade de Deus, cresçam no conhecimento do Senhor e sejam fortalecidos com todo o poder.</p>
+<p>A maturidade não deve ser medida apenas pelo tempo de igreja, pelo cargo ministerial ou pela quantidade de mensagens pregadas. Ela deve ser percebida na transformação do caráter, na fidelidade às Escrituras e na perseverança em Cristo.</p>
+<ul>
+<li>${bib("Oséias 6:3")} — Prosseguir em conhecer o Senhor.</li>
+<li>${bib("Efésios 4:11-16")} — Crescimento e maturidade do corpo de Cristo.</li>
+<li>${bib("Filipenses 1:6")} — A boa obra iniciada por Deus.</li>
+<li>${bib("Colossenses 1:9-11")} — Crescimento e fortalecimento espiritual.</li>
+<li>${bib("1 Timóteo 4:7-8")} — Exercitar-se na piedade.</li>
+<li>${bib("Hebreus 5:12-14")} — Maturidade espiritual.</li>
+<li>${bib("2 Pedro 1:5-8")} — Crescimento nas virtudes cristãs.</li>
+<li>${bib("2 Pedro 3:18")} — Crescer na graça e no conhecimento.</li>
+</ul>`
+},
+
+{
+titulo:"Personagens bíblicos — Davi e Josué",
+indice:"Personagens: Davi e Josué",
+html:`
+<h1>Parte IV — Personagens bíblicos que demonstraram fortalecimento no Senhor</h1>
+<p>A Bíblia apresenta diversos exemplos de pessoas que encontraram em Deus a força necessária para permanecerem fiéis.</p>
+<h2>10. Davi: fortalecido em Deus no dia da adversidade</h2>
+<p><strong>Texto principal:</strong> ${bib("1 Samuel 30:6")}.</p>
+<p>Davi enfrentou uma situação extremamente difícil em Ziclague. A cidade havia sido queimada, suas famílias haviam sido levadas e seus próprios companheiros chegaram a falar em apedrejá-lo.</p>
+<p>O texto declara que Davi se fortaleceu no Senhor, seu Deus. Esse episódio é uma demonstração prática do princípio apresentado posteriormente em Efésios 6:10.</p>
+<h3>Lições espirituais</h3>
+<ul>
+<li>A adversidade não precisa destruir nossa confiança em Deus.</li>
+<li>O desânimo não deve determinar nossas decisões.</li>
+<li>Precisamos buscar o Senhor antes de agir.</li>
+<li>A força espiritual está relacionada à dependência de Deus.</li>
+</ul>
+<p><strong>Referências:</strong> ${bib("1 Samuel 30:1-20")}; ${bib("Salmos 18:1-3")}; ${bib("Salmos 27:1-5")}; ${bib("Salmos 46:1-3")}.</p>
+<h2>11. Josué: fortalecido pela Palavra e pela presença de Deus</h2>
+<p><strong>Texto principal:</strong> ${bib("Josué 1:6-9")}.</p>
+<p>Quando Josué assumiu a responsabilidade de conduzir Israel, recebeu uma orientação repetida: esforçar-se e ter bom ânimo.</p>
+<p>Entretanto, sua coragem não deveria estar fundamentada em sua própria capacidade. Deus prometeu sua presença e ordenou que Josué observasse cuidadosamente a Lei.</p>
+<h3>Lições espirituais</h3>
+<ul>
+<li>A responsabilidade exige confiança em Deus.</li>
+<li>A coragem deve estar fundamentada na promessa divina.</li>
+<li>A Palavra precisa orientar nossas decisões.</li>
+<li>A presença de Deus sustenta a caminhada.</li>
+</ul>
+<p><strong>Referências:</strong> ${bib("Deuteronômio 31:1-8")}; ${bib("Josué 1:1-9")}; ${bib("Salmos 119:9-16")}; ${bib("Hebreus 13:5-6")}.</p>`
+},
+
+{
+titulo:"Personagens bíblicos — Daniel e Paulo",
+indice:"Personagens: Daniel e Paulo",
+html:`
+<h2>12. Daniel: fortalecido pela fidelidade e pela oração</h2>
+<p><strong>Texto principal:</strong> ${bib("Daniel 6:10")}.</p>
+<p>Daniel não abandonou sua vida de oração diante de uma ordem injusta. Sua comunhão com Deus era anterior à perseguição. Ele permaneceu fiel mesmo quando sua fidelidade colocou sua vida em risco.</p>
+<h3>Lições espirituais</h3>
+<ul>
+<li>A comunhão com Deus precisa ser constante.</li>
+<li>A fidelidade não pode depender das circunstâncias.</li>
+<li>A oração deve fazer parte da rotina.</li>
+<li>A confiança no Senhor precisa ser maior do que o temor humano.</li>
+</ul>
+<p><strong>Referências:</strong> ${bib("Daniel 1:8-21")}; ${bib("Daniel 2:17-23")}; ${bib("Daniel 6:1-23")}; ${bib("Daniel 9:1-19")}.</p>
+<h2>13. Paulo: fortalecido pela graça de Cristo</h2>
+<p><strong>Texto principal:</strong> ${bib("2 Coríntios 12:7-10")}.</p>
+<p>Paulo enfrentou dificuldades e limitações que o levaram a buscar o Senhor. A resposta recebida foi que a graça de Cristo era suficiente. Ele aprendeu que o poder de Deus se aperfeiçoa na fraqueza humana.</p>
+<h3>Lições espirituais</h3>
+<ul>
+<li>A força espiritual não depende de perfeição humana.</li>
+<li>A graça de Deus sustenta os servos do Senhor.</li>
+<li>As limitações podem nos ensinar dependência.</li>
+<li>A fidelidade é possível mesmo em meio às dificuldades.</li>
+</ul>
+<p><strong>Referências:</strong> ${bib("Atos 9:15-16")}; ${bib("2 Coríntios 4:7-18")}; ${bib("2 Coríntios 11:23-30")}; ${bib("2 Coríntios 12:7-10")}; ${bib("Filipenses 4:11-13")}.</p>`
+},
+
+{
+titulo:"Jesus — exemplo supremo",
+indice:"Jesus: exemplo supremo",
+html:`
+<h2>14. Jesus: o exemplo supremo de dependência do Pai</h2>
+<p><strong>Textos principais:</strong> ${bib("João 5:19")}; ${bib("João 6:38")}; ${bib("Lucas 22:39-46")}.</p>
+<p>Jesus viveu em perfeita obediência ao Pai. Sua vida foi marcada por comunhão, oração, submissão e fidelidade.</p>
+<p>No Getsêmani, diante da proximidade da cruz, Ele expressou sua profunda angústia, mas permaneceu submetido à vontade do Pai.</p>
+<p>Sua obediência não foi superficial ou circunstancial. Foi uma obediência perfeita, que culminou na entrega de sua própria vida.</p>
+<h3>Lições espirituais</h3>
+<ul>
+<li>A oração é indispensável à caminhada cristã.</li>
+<li>A vontade de Deus deve estar acima da nossa.</li>
+<li>A fidelidade precisa permanecer mesmo nos momentos difíceis.</li>
+<li>A obediência a Deus é mais importante do que a conveniência pessoal.</li>
+</ul>
+<p><strong>Referências:</strong> ${bib("Mateus 26:36-46")}; ${bib("Marcos 1:35")}; ${bib("Lucas 5:16")}; ${bib("Lucas 22:39-46")}; ${bib("João 4:34")}; ${bib("João 5:19")}; ${bib("João 6:38")}; ${bib("Filipenses 2:5-11")}; ${bib("Hebreus 5:7-9")}.</p>
+<h1>Parte V — Aplicação prática</h1>
+<h2>15. Como desenvolver uma vida fortalecida no Senhor</h2>
+<p>O fortalecimento espiritual precisa ultrapassar o campo do conhecimento e alcançar a prática diária. Não basta compreender o assunto intelectualmente. Precisamos transformar esse conhecimento em hábitos espirituais.</p>
+<h3>Desenvolva uma rotina de fortalecimento espiritual</h3>
+<p>Uma vida fortalecida não é construída apenas em grandes eventos, congressos, cultos ou experiências extraordinárias. Ela é desenvolvida diariamente.</p>
+<table style="width:100%;border-collapse:collapse;font-size:17px">
+<tr><th style="border-bottom:1px solid #80633b;text-align:left">Fundamento</th><th style="border-bottom:1px solid #80633b;text-align:left">Prática</th><th style="border-bottom:1px solid #80633b;text-align:left">Referência</th></tr>
+<tr><td>Palavra</td><td>Ler, estudar e meditar nas Escrituras</td><td>${bib("Salmos 1:1-3")}</td></tr>
+<tr><td>Oração</td><td>Cultivar comunhão diária com Deus</td><td>${bib("1 Tessalonicenses 5:17")}</td></tr>
+<tr><td>Espírito Santo</td><td>Andar em santidade e produzir seu fruto</td><td>${bib("Gálatas 5:16-25")}</td></tr>
+<tr><td>Permanecer em Cristo</td><td>Viver em comunhão e obediência</td><td>${bib("João 15:4-7")}</td></tr>
+<tr><td>Obediência</td><td>Praticar os ensinamentos de Jesus</td><td>${bib("Tiago 1:22")}</td></tr>
+<tr><td>Perseverança</td><td>Continuar fiel nas dificuldades</td><td>${bib("Hebreus 10:36")}</td></tr>
+</table>`
+},
+
+{
+titulo:"Exame pessoal e síntese",
+indice:"Exame pessoal",
+html:`
+<h2>16. Examine sua própria vida espiritual</h2>
+<p>A Palavra de Deus também nos chama ao autoexame. Em ${bib("2 Coríntios 13:5")}, Paulo orienta os cristãos a examinarem a si mesmos quanto à fé.</p>
+<p>Esse exame não deve produzir uma confiança baseada em méritos pessoais, mas conduzir a uma avaliação sincera diante de Deus.</p>
+<p>Considere estas perguntas:</p>
+<ol>
+<li>A Palavra de Deus está ocupando lugar permanente em meus pensamentos?</li>
+<li>Tenho cultivado uma vida de oração?</li>
+<li>Estou buscando viver sob a direção do Espírito Santo?</li>
+<li>Minha comunhão com Cristo é constante?</li>
+<li>Tenho obedecido àquilo que já aprendi nas Escrituras?</li>
+<li>Como tenho reagido diante das adversidades?</li>
+<li>Minha vida apresenta evidências de crescimento espiritual?</li>
+<li>Tenho confiado no Senhor ou exclusivamente em minha própria capacidade?</li>
+</ol>
+<p><strong>Referências para reflexão:</strong> ${bib("Salmos 139:23-24")}; ${bib("Lamentações 3:40")}; ${bib("1 Coríntios 11:28")}; ${bib("2 Coríntios 13:5")}; ${bib("Gálatas 6:4")}.</p>
+<h1>Parte VI — Síntese doutrinária</h1>
+<h2>17. Os cinco fundamentos e suas relações bíblicas</h2>
+<h3>01 — A Palavra de Deus: alimenta e orienta</h3>
+<p>${bib("Colossenses 3:16")} • ${bib("Mateus 4:4")} • ${bib("Salmos 119:105")}</p>
+<p>A Palavra estabelece a verdade, corrige nossos pensamentos e orienta nossas decisões.</p>
+<h3>02 — A oração: expressa dependência</h3>
+<p>${bib("Efésios 6:18")} • ${bib("Judas 1:20")} • ${bib("Filipenses 4:6-7")}</p>
+<p>A oração desenvolve comunhão, confiança e submissão à vontade de Deus.</p>
+<h3>03 — O Espírito Santo: fortalece o homem interior</h3>
+<p>${bib("Efésios 3:16")} • ${bib("Romanos 8:26")} • ${bib("Gálatas 5:22-23")}</p>
+<p>O Espírito Santo opera em nós, conduzindo-nos à santidade e à transformação do caráter.</p>
+<h3>04 — Permanecer em Cristo: mantém nossa comunhão</h3>
+<p>${bib("João 15:4-5")} • ${bib("Colossenses 2:6-7")} • ${bib("Filipenses 4:13")}</p>
+<p>Cristo é a fonte da vida espiritual. Dependemos dele para viver e produzir frutos.</p>
+<h3>05 — Obediência e perseverança: consolidam nossa caminhada</h3>
+<p>${bib("Tiago 1:22")} • ${bib("Mateus 7:24-25")} • ${bib("Hebreus 10:36")}</p>
+<p>A fé se manifesta na prática da Palavra e na fidelidade contínua ao Senhor.</p>`
+},
+
+{
+titulo:"Distinção doutrinária e conclusão",
+indice:"Conclusão",
+html:`
+<h2>18. Uma distinção fundamental</h2>
+<p>É importante compreender que esses cinco fundamentos não são fontes independentes de poder. A fonte do fortalecimento é o próprio Deus.</p>
+<p>A Palavra, a oração, a ação do Espírito Santo, a comunhão com Cristo e a obediência estão relacionadas à maneira como vivemos nossa dependência do Senhor.</p>
+<p>Não devemos transformar essas práticas em uma fórmula automática para obter poder espiritual. Elas são elementos de uma vida cristã fundamentada na graça de Deus.</p>
+<p>${bib("Efésios 6:10")} não diz que devemos confiar em um método, em uma técnica ou em uma capacidade humana. Diz que devemos nos fortalecer no Senhor.</p>
+<h1>Conclusão — Uma vida fortalecida no Senhor</h1>
+<p>Agora podemos compreender com maior profundidade a declaração de ${bib("Efésios 6:10")}: “Fortalecei-vos no Senhor e na força do seu poder.”</p>
+<p>O fortalecimento espiritual é indispensável para quem deseja permanecer firme na caminhada cristã.</p>
+<p><strong>Pela Palavra de Deus</strong>, que alimenta nossa fé, orienta nossas decisões e transforma nossa maneira de pensar.</p>
+<p><strong>Pela oração</strong>, que expressa nossa dependência do Senhor e desenvolve nossa comunhão com Ele.</p>
+<p><strong>Pelo Espírito Santo</strong>, que fortalece nosso homem interior e trabalha em nosso caráter.</p>
+<p><strong>Permanecendo em Cristo</strong>, porque Ele é a fonte da vida espiritual e sem Ele nada podemos fazer.</p>
+<p><strong>Pela obediência e perseverança</strong>, colocando em prática aquilo que aprendemos e permanecendo fiéis mesmo diante das adversidades.</p>
+<p>Entretanto, precisamos retornar ao contexto em que Paulo apresenta essa orientação. Depois de ensinar sobre a força do Senhor, ele declara:</p>
+<blockquote>“Revesti-vos de toda a armadura de Deus, para que possais estar firmes contra as astutas ciladas do diabo.” — ${bib("Efésios 6:11")}</blockquote>
+<p>Existe uma sequência importante: primeiro, Paulo ensina onde encontrar a força. Depois, apresenta a necessidade de vestir a armadura.</p>
+<p>Isso nos mostra que não podemos separar a armadura de Deus de uma vida de dependência de Deus. Não basta conhecer os elementos da armadura. Precisamos viver uma vida fundamentada no Senhor.</p>
+<p>O cristão que deseja permanecer firme precisa desenvolver uma fé alimentada pela Palavra, sustentada pela oração, conduzida pelo Espírito Santo, fundamentada em Cristo e demonstrada pela obediência.</p>
+<blockquote><strong>Portanto, fortaleça-se no Senhor. Não confie exclusivamente em sua própria capacidade. Não abandone a Palavra. Não negligencie a oração. Não resista à transformação do Espírito Santo. Permaneça em Cristo e continue obedecendo à vontade de Deus.</strong></blockquote>
+<p>Que o Senhor fortaleça sua vida, edifique sua fé e conserve seus passos firmes em sua presença.</p>
+<p><strong>Amém!</strong></p>`
+},
+
+{
+titulo:"Questionário",
+indice:"Questionário",
+html:`
+<h1>Questionário para fixação do estudo</h1>
+<p>Responda às perguntas com base no conteúdo estudado e nas referências bíblicas apresentadas.</p>
+<ol>
+<li>Qual é a orientação central de ${bib("Efésios 6:10")}?</li>
+<li>Por que Paulo ensina que nossa força deve estar no Senhor?</li>
+<li>O que significa permitir que a Palavra de Cristo habite abundantemente em nós?</li>
+<li>Qual é a relação entre a Palavra de Deus e o discernimento espiritual?</li>
+<li>Por que a oração não deve ser praticada somente nos momentos de emergência?</li>
+<li>O que aprendemos com a perseverança de Daniel na oração?</li>
+<li>Segundo ${bib("Efésios 3:16")}, onde o Espírito Santo fortalece o cristão?</li>
+<li>Qual é a relação entre andar no Espírito e produzir o fruto do Espírito?</li>
+<li>O que Jesus ensina por meio da figura da videira e dos ramos?</li>
+<li>Por que a obediência é indispensável à maturidade cristã?</li>
+<li>Qual é a principal diferença entre as duas casas de ${bib("Mateus 7:24-27")}?</li>
+<li>O que ${bib("Hebreus 10:36")} ensina sobre perseverança?</li>
+<li>O que Davi fez quando enfrentou a adversidade em Ziclague?</li>
+<li>Como a vida de Jesus demonstra a importância da oração e da submissão ao Pai?</li>
+<li>Por que a armadura de Deus deve ser compreendida dentro de uma vida de dependência do Senhor?</li>
+</ol>
+<h2>Desafio espiritual da semana</h2>
+<p>Durante os próximos sete dias, desenvolva intencionalmente os cinco fundamentos estudados.</p>
+<ul>
+<li><strong>Dia 1:</strong> Leia e medite em ${bib("Salmos 119:97-105")}.</li>
+<li><strong>Dia 2:</strong> Estude ${bib("Mateus 6:5-13")} e desenvolva um momento de oração.</li>
+<li><strong>Dia 3:</strong> Leia ${bib("Gálatas 5:16-25")} e examine o fruto do Espírito em sua vida.</li>
+<li><strong>Dia 4:</strong> Medite em ${bib("João 15:1-10")} e reflita sobre sua comunhão com Cristo.</li>
+<li><strong>Dia 5:</strong> Estude ${bib("Tiago 1:19-27")} e identifique uma área em que precisa praticar a Palavra.</li>
+<li><strong>Dia 6:</strong> Leia ${bib("Hebreus 10:32-39")} e reflita sobre perseverança.</li>
+<li><strong>Dia 7:</strong> Releia ${bib("Efésios 6:10-18")} e ore pedindo fortalecimento espiritual.</li>
+</ul>`
+},
+
+{
+titulo:"Oração final",
+indice:"Oração final",
+html:`
+<h1>Oração final</h1>
+<p>Senhor nosso Deus e nosso Pai,</p>
+<p>Nós te agradecemos por tua Palavra, que nos ensina a viver uma vida fortalecida em tua presença.</p>
+<p>Reconhecemos que nossa força humana é limitada e que precisamos continuamente da tua graça.</p>
+<p>Fortalece nosso homem interior pelo teu Espírito Santo.</p>
+<p>Ensina-nos a amar tua Palavra, a perseverar na oração, a permanecer em Cristo e a obedecer fielmente aos teus mandamentos.</p>
+<p>Livra-nos da autossuficiência, da negligência espiritual, do desânimo e de tudo aquilo que procura afastar nosso coração da tua vontade.</p>
+<p>Dá-nos discernimento para reconhecer o erro, coragem para permanecer na verdade e perseverança para continuar caminhando contigo.</p>
+<p>Que nossa vida seja uma demonstração de fé, santidade, amor e fidelidade.</p>
+<p>Prepara-nos para permanecer firmes diante das batalhas espirituais, confiando não em nossa própria capacidade, mas na força do teu poder.</p>
+<p>Em nome de Jesus Cristo.</p>
+<p><strong>Amém!</strong></p>
+<div style="text-align:center;margin-top:50px">
+    <h2 style="text-align:center">MINISTÉRIO ATALAIA</h2>
+    <p><strong>Proclamando a Verdade. Formando Discípulos.</strong></p>
+    <blockquote>“A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo sejam com todos vós. Amém!” — ${bib("2 Coríntios 13:13")}</blockquote>
+    <p><strong>Continuação da série — A Armadura de Deus</strong></p>
+    <p>O próximo estudo será:</p>
+    <h2 style="text-align:center">FIRMES CONTRA AS CILADAS DO DIABO</h2>
+    <p>${bib("Efésios 6:11")}</p>
+    <p>Nele aprofundaremos a natureza das ciladas de Satanás, suas estratégias de engano, tentação e acusação, e a necessidade de permanecer revestidos de toda a armadura de Deus.</p>
+</div>`
+}
+
+];
+
+/* =====================================================
+   DISTRIBUIÇÃO DAS PÁGINAS
+===================================================== */
+
+let paginaAtual = 0;
+
+const esquerda = document.getElementById("conteudo-esquerda");
+const direita = document.getElementById("conteudo-direita");
+const paginaEsquerda = document.getElementById("pagina-esquerda");
+const paginaDireita = document.getElementById("pagina-direita");
+const contador = document.getElementById("contador");
+const botaoAnterior = document.getElementById("anterior");
+const botaoProximo = document.getElementById("proximo");
+
+function mobile() {
+    return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function totalVisivel() {
+    return mobile() ? 1 : 2;
+}
+
+function renderizar() {
+    const quantidade = totalVisivel();
+
+    if (paginaAtual >= paginas.length) {
+        paginaAtual = paginas.length - 1;
+    }
+
+    const itemEsquerda = paginas[paginaAtual];
+    esquerda.innerHTML = itemEsquerda ? itemEsquerda.html : "";
+    document.getElementById("numero-esquerda").textContent =
+        paginaAtual + 1;
+
+    paginaEsquerda.classList.add("visivel");
+
+    if (quantidade === 1) {
+        paginaDireita.style.display = "none";
+        contador.textContent =
+            `Página ${paginaAtual + 1} de ${paginas.length}`;
+    } else {
+        paginaDireita.style.display = "block";
+
+        const itemDireita = paginas[paginaAtual + 1];
+        direita.innerHTML = itemDireita ? itemDireita.html : "";
+        document.getElementById("numero-direita").textContent =
+            itemDireita ? paginaAtual + 2 : "";
+
+        contador.textContent =
+            `Páginas ${paginaAtual + 1}–${Math.min(paginaAtual + 2, paginas.length)} de ${paginas.length}`;
+    }
+
+    botaoAnterior.disabled = paginaAtual === 0;
+    botaoProximo.disabled =
+        paginaAtual + quantidade >= paginas.length;
+
+    document.title =
+        `${itemEsquerda.titulo} | Fortalecei-vos no Senhor`;
+}
+
+function avancar() {
+    const quantidade = totalVisivel();
+
+    if (paginaAtual + quantidade < paginas.length) {
+        paginaAtual += quantidade;
+        renderizar();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+function voltar() {
+    const quantidade = totalVisivel();
+
+    if (paginaAtual > 0) {
+        paginaAtual = Math.max(0, paginaAtual - quantidade);
+        renderizar();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+botaoAnterior.addEventListener("click", voltar);
+botaoProximo.addEventListener("click", avancar);
+
+window.addEventListener("resize", renderizar);
+
+/* =====================================================
+   ÍNDICE INTERATIVO
+===================================================== */
+
+const indice = document.getElementById("indice-lista");
+
+paginas.forEach((pagina, index) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = pagina.indice;
+
+    botao.addEventListener("click", () => {
+        const quantidade = totalVisivel();
+
+        if (quantidade === 2) {
+            paginaAtual = index % 2 === 0 ? index : index - 1;
+        } else {
+            paginaAtual = index;
+        }
+
+        renderizar();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    });
+
+    indice.appendChild(botao);
+});
+
+/* =====================================================
+   TECLADO
+===================================================== */
+
+document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") avancar();
+    if (event.key === "ArrowLeft") voltar();
+});
+
+renderizar();
+</script>
+
+</body>
+</html>

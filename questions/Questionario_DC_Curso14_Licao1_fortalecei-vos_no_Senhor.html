@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+
+<title>Avaliação — Fortalecei-vos no Senhor | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --azul-claro: #294b70;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --papel-escuro: #e9e0d0;
+    --texto: #302d28;
+    --texto-suave: #70695e;
+    --branco: #ffffff;
+    --verde: #286644;
+    --vermelho: #9b3535;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e8e5df;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.topo {
+    background: linear-gradient(135deg, #10243d, #1b3858);
+    color: white;
+    text-align: center;
+    padding: 38px 20px 42px;
+    border-bottom: 5px solid var(--dourado);
+}
+
+.ministerio {
+    color: var(--dourado-claro);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.topo h1 {
+    margin: 12px 0 5px;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: normal;
+}
+
+.topo p {
+    margin: 0;
+    color: #d8e0e9;
+    font-size: 14px;
+}
+
+.container {
+    width: min(950px, 94%);
+    margin: 35px auto;
+}
+
+.avaliacao {
+    background: var(--papel);
+    padding: 30px;
+    border: 1px solid #d4c9b5;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px #00000012;
+}
+
+.cabecalho-avaliacao {
+    text-align: center;
+    border-bottom: 1px solid #d5c9b5;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-avaliacao h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.cabecalho-avaliacao p {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.info {
+    background: #eae3d6;
+    border: 1px solid #d8cdbb;
+    border-radius: 5px;
+    text-align: center;
+    padding: 12px;
+}
+
+.info strong {
+    display: block;
+    color: var(--azul);
+    font-size: 19px;
+}
+
+.info span {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.campo-nome {
+    margin: 25px 0;
+}
+
+.campo-nome label {
+    display: block;
+    font-weight: bold;
+    color: var(--azul);
+    margin-bottom: 7px;
+}
+
+.campo-nome input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9bda9;
+    border-radius: 5px;
+    font-size: 16px;
+    background: white;
+    color: var(--texto);
+}
+
+.progresso-area {
+    margin: 25px 0;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 7px;
+}
+
+.progresso-fundo {
+    height: 10px;
+    background: #d9d1c3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraProgresso {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--dourado), #806332);
+    transition: width .3s;
+}
+
+.questao {
+    background: #fffdf8;
+    border: 1px solid #ded4c4;
+    border-left: 4px solid var(--dourado);
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.questao h3 {
+    color: var(--azul);
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    border: 1px solid #e5dfd3;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.alternativa:hover {
+    background: #f2ecdf;
+}
+
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul);
+}
+
+.alternativa.correta {
+    background: #e1efe5;
+    border-color: var(--verde);
+}
+
+.alternativa.errada {
+    background: #f5e3e1;
+    border-color: var(--vermelho);
+}
+
+.feedback {
+    display: none;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.feedback.certo {
+    display: block;
+    background: #e1efe5;
+    color: #205436;
+}
+
+.feedback.incorreto {
+    display: block;
+    background: #f5e3e1;
+    color: #812c2c;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.botao {
+    border: none;
+    border-radius: 5px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.botao-secundario {
+    background: var(--dourado);
+    color: #201a10;
+}
+
+.botao:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#resultado {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #eee7d9;
+    border: 1px solid #d4c5a9;
+    border-radius: 6px;
+    text-align: center;
+}
+
+#resultado h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+}
+
+#resultado .nota {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+#resultado.aprovado {
+    border: 2px solid var(--verde);
+}
+
+#resultado.reprovado {
+    border: 2px solid var(--vermelho);
+}
+
+.certificado {
+    display: none;
+}
+
+.rodape {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777064;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .avaliacao {
+        padding: 18px;
+    }
+
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .questao {
+        padding: 15px;
+    }
+
+    .botao {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .topo,
+    .container,
+    .rodape {
+        display: none !important;
+    }
+
+    .certificado {
+        display: block !important;
+        width: 100%;
+        min-height: 180mm;
+        padding: 20px;
+        text-align: center;
+        border: 10px double #b99a5c;
+        color: #10243d;
+        font-family: Georgia, serif;
+    }
+
+    .certificado .marca {
+        font-size: 15px;
+        letter-spacing: 5px;
+        color: #806332;
+        text-transform: uppercase;
+        margin-top: 20px;
+    }
+
+    .certificado h1 {
+        font-size: 43px;
+        margin: 20px 0;
+    }
+
+    .certificado .nome-certificado {
+        font-size: 32px;
+        font-weight: bold;
+        border-bottom: 1px solid #b99a5c;
+        display: inline-block;
+        min-width: 450px;
+        padding: 10px;
+        margin: 15px 0;
+    }
+
+    .certificado p {
+        font-size: 18px;
+    }
+
+    .certificado .detalhes {
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    .certificado .assinatura {
+        margin-top: 55px;
+        border-top: 1px solid #10243d;
+        width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="ministerio">Ministério Atalaia</div>
+    <h1>Avaliação Bíblica</h1>
+    <p>Discipulado Cristão • Módulo 14 • A Armadura de Deus</p>
+</header>
+
+<main class="container">
+<section class="avaliacao">
+
+    <div class="cabecalho-avaliacao">
+        <h2>Lição 1 — Fortalecei-vos no Senhor</h2>
+        <p>
+            Compreenda o chamado bíblico para ser cheio do Espírito Santo
+            e viver continuamente dependente de sua presença e atuação.
+        </p>
+    </div>
+
+    <div class="informacoes">
+        <div class="info">
+            <strong>40</strong>
+            <span>Questões</span>
+        </div>
+
+        <div class="info">
+            <strong>100%</strong>
+            <span>Pontuação total</span>
+        </div>
+
+        <div class="info">
+            <strong>Acima de 70%</strong>
+            <span>Critério de aprovação</span>
+        </div>
+    </div>
+
+    <div class="campo-nome">
+        <label for="nomeAluno">Nome completo do aluno:</label>
+        <input type="text" id="nomeAluno" placeholder="Digite seu nome completo">
+    </div>
+
+    <div class="progresso-area">
+        <div class="progresso-texto">
+            <span>Progresso da avaliação</span>
+            <span id="textoProgresso">0 de 40 respondidas</span>
+        </div>
+
+        <div class="progresso-fundo">
+            <div id="barraProgresso"></div>
+        </div>
+    </div>
+
+    <div id="perguntas"></div>
+
+    <div class="botoes">
+        <button class="botao botao-principal" id="btnFinalizar" type="button">
+            Finalizar avaliação
+        </button>
+
+        <button class="botao botao-secundario" id="btnReiniciar" type="button">
+            Reiniciar
+        </button>
+    </div>
+
+    <div id="resultado">
+        <h2>Resultado da Avaliação</h2>
+        <div class="nota" id="notaFinal">0%</div>
+        <p id="mensagemResultado"></p>
+        <p id="detalhesResultado"></p>
+
+        <div class="botoes">
+            <button class="botao botao-principal" id="btnCertificado" type="button">
+                Emitir certificado
+            </button>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<footer class="rodape">
+    Ministério Atalaia • Escola Bíblica Atalaia
+    <br>
+    Proclamando a Verdade. Formando Discípulos.
+</footer>
+
+<section class="certificado" id="certificado">
+    <div class="marca">Ministério Atalaia • Escola Bíblica Atalaia</div>
+
+    <h1>Certificado de Aprovação</h1>
+
+    <p>Certificamos que</p>
+
+    <div class="nome-certificado" id="nomeCertificado"></div>
+
+    <p>
+        concluiu com aproveitamento a avaliação bíblica
+        da <strong>Lição 1 — Fortalecei-vos no Senhor</strong>,
+        pertencente ao Módulo 14 — A Armadura de Deus.
+    </p>
+
+    <div class="detalhes">
+        <strong id="pontuacaoCertificado"></strong>
+        <br>
+        <span id="dataCertificado"></span>
+    </div>
+
+    <div class="assinatura">
+        Ministério Atalaia
+        <br>
+        Escola Bíblica Atalaia
+    </div>
+</section>
+
+<script>
+
+/* =====================================================
+   BANCO DE QUESTÕES
+   LIÇÃO 1 — FORTALECEI-VOS NO SENHOR
+   EXATAMENTE 40 QUESTÕES
+===================================================== */
+
+const questoes = [
+    {
+        pergunta: "1. Qual é o texto bíblico principal da Lição 1 — Fortalecei-vos no Senhor?",
+        alternativas: ["Efésios 6:10", "Efésios 6:18", "João 15:5", "Gálatas 5:22"],
+        correta: 0,
+        explicacao: "A lição tem como texto principal Efésios 6:10: “Fortalecei-vos no Senhor e na força do seu poder”."
+    },
+    {
+        pergunta: "2. Qual é a verdade central apresentada no estudo?",
+        alternativas: ["O cristão vence pela força de sua personalidade", "O cristão vence confiando na própria capacidade", "O cristão depende do poder, da Palavra e da presença de Deus", "A batalha espiritual é vencida por esforço exclusivamente humano"],
+        correta: 2,
+        explicacao: "A vitória não está na autossuficiência, mas na dependência do poder, da Palavra e da presença de Deus."
+    },
+    {
+        pergunta: "3. De acordo com o objetivo da lição, o fortalecimento espiritual deve produzir:",
+        alternativas: ["Fama e reconhecimento", "Comunhão, obediência, maturidade e perseverança em Cristo", "Independência da igreja", "Ausência de dificuldades"],
+        correta: 1,
+        explicacao: "O estudo busca desenvolver comunhão, obediência, maturidade e perseverança em Cristo."
+    },
+    {
+        pergunta: "4. Por que Efésios 6:10 deve ser compreendido à luz do contexto da carta?",
+        alternativas: ["Porque Paulo trata apenas de assuntos políticos", "Porque o fortalecimento está relacionado às bênçãos, à graça e ao poder de Deus já apresentados na carta", "Porque o capítulo 6 não tem relação com os capítulos anteriores", "Porque a carta ensina que o cristão não enfrenta oposição"],
+        correta: 1,
+        explicacao: "O chamado de Efésios 6:10 está ligado ao ensino anterior sobre a obra, a graça e o poder de Deus."
+    },
+    {
+        pergunta: "5. O que significa fortalecer-se “no Senhor”?",
+        alternativas: ["Desenvolver autoconfiança independente de Deus", "Apoiar-se na força, graça e suficiência de Deus", "Evitar toda responsabilidade pessoal", "Confiar em posição social ou capacidade física"],
+        correta: 1,
+        explicacao: "Fortalecer-se no Senhor é depender de Deus, reconhecendo que a força necessária vem dele."
+    },
+    {
+        pergunta: "6. Como 2 Coríntios 12:9-10 contribui para compreender o fortalecimento espiritual?",
+        alternativas: ["Ensina que a fraqueza humana impede a ação de Deus", "Ensina que a graça de Cristo é suficiente e seu poder se aperfeiçoa na fraqueza", "Ensina que o cristão nunca deve reconhecer suas limitações", "Ensina que sofrimento é sinal de abandono divino"],
+        correta: 1,
+        explicacao: "Paulo aprendeu que a graça do Senhor lhe bastava e que o poder de Cristo se aperfeiçoava na fraqueza."
+    },
+    {
+        pergunta: "7. Qual é o primeiro dos cinco fundamentos do fortalecimento espiritual?",
+        alternativas: ["A busca por reconhecimento", "A Palavra de Deus", "A força física", "A prosperidade material"],
+        correta: 1,
+        explicacao: "O primeiro fundamento apresentado é fortalecer-se pela Palavra de Deus."
+    },
+    {
+        pergunta: "8. Segundo Colossenses 3:16, como a Palavra de Cristo deve habitar em nós?",
+        alternativas: ["Raramente e apenas em ocasiões especiais", "Ricamente", "Somente na memória dos líderes", "Apenas durante reuniões públicas"],
+        correta: 1,
+        explicacao: "Colossenses 3:16 ensina que a Palavra de Cristo deve habitar ricamente em nós."
+    },
+    {
+        pergunta: "9. De acordo com Salmos 119:105, a Palavra de Deus é:",
+        alternativas: ["Uma lâmpada para os pés e luz para o caminho", "Um instrumento de prestígio humano", "Uma tradição sem aplicação diária", "Um substituto para a comunhão com Deus"],
+        correta: 0,
+        explicacao: "O salmista apresenta a Palavra como lâmpada para os pés e luz para o caminho."
+    },
+    {
+        pergunta: "10. Por que o estudo compara a Palavra de Deus ao alimento espiritual?",
+        alternativas: ["Porque substitui todas as outras práticas cristãs", "Porque alimenta, sustenta e favorece o crescimento espiritual", "Porque elimina automaticamente toda tentação", "Porque serve apenas para adquirir informação"],
+        correta: 1,
+        explicacao: "Assim como o alimento sustenta o corpo, a Palavra nutre a vida espiritual e conduz à maturidade."
+    },
+    {
+        pergunta: "11. Qual é uma função da Palavra na batalha contra o erro?",
+        alternativas: ["Impedir o cristão de examinar ensinamentos", "Capacitar o discernimento e revelar o que é verdadeiro", "Fazer com que toda opinião seja aceita", "Substituir a necessidade de conhecer a verdade"],
+        correta: 1,
+        explicacao: "A Palavra ilumina, ensina e permite discernir os ensinamentos, examinando-os à luz da verdade."
+    },
+    {
+        pergunta: "12. Segundo Romanos 12:2, a transformação da vida envolve:",
+        alternativas: ["Conformar-se com este mundo", "A renovação do entendimento", "Abandonar o discernimento", "Buscar aprovação humana"],
+        correta: 1,
+        explicacao: "Romanos 12:2 relaciona a transformação à renovação da mente."
+    },
+    {
+        pergunta: "13. Qual é o segundo fundamento do fortalecimento espiritual?",
+        alternativas: ["A oração", "A fama", "A riqueza", "A independência"],
+        correta: 0,
+        explicacao: "O segundo fundamento é fortalecer-se pela oração."
+    },
+    {
+        pergunta: "14. De acordo com Filipenses 4:6-7, diante das ansiedades, o cristão deve:",
+        alternativas: ["Alimentar a preocupação", "Apresentar seus pedidos a Deus em oração e súplicas, com ações de graças", "Confiar somente em soluções humanas", "Abandonar a comunhão com Deus"],
+        correta: 1,
+        explicacao: "Paulo orienta a apresentar tudo a Deus em oração, e a paz de Deus guardará o coração e a mente."
+    },
+    {
+        pergunta: "15. O que significa orar sem cessar, conforme 1 Tessalonicenses 5:17?",
+        alternativas: ["Repetir palavras sem entendimento", "Manter uma vida contínua de comunhão e dependência de Deus", "Orar apenas em momentos de crise", "Nunca realizar outras atividades"],
+        correta: 1,
+        explicacao: "A orientação aponta para uma vida perseverante de oração, não limitada a ocasiões isoladas."
+    },
+    {
+        pergunta: "16. Qual exemplo bíblico é destacado como modelo de perseverança na oração?",
+        alternativas: ["Daniel", "Faraó", "Pilatos", "Herodes"],
+        correta: 0,
+        explicacao: "Daniel manteve sua prática de oração mesmo diante da proibição e do risco de morte."
+    },
+    {
+        pergunta: "17. O que o exemplo de Jesus ensina sobre a oração?",
+        alternativas: ["Que a oração era dispensável em sua missão", "Que Jesus buscava regularmente o Pai e separava momentos para orar", "Que somente os discípulos precisavam orar", "Que a oração deve ocorrer apenas em público"],
+        correta: 1,
+        explicacao: "Os Evangelhos mostram Jesus retirando-se para orar e buscando a comunhão com o Pai."
+    },
+    {
+        pergunta: "18. Qual é o terceiro fundamento do fortalecimento espiritual?",
+        alternativas: ["A força da tradição humana", "O Espírito Santo", "A posição social", "A autossuficiência"],
+        correta: 1,
+        explicacao: "O terceiro fundamento é o fortalecimento pelo Espírito Santo."
+    },
+    {
+        pergunta: "19. Segundo Efésios 3:16, o fortalecimento pelo Espírito acontece:",
+        alternativas: ["No homem interior", "Na aparência exterior", "Na posição econômica", "Na reputação pública"],
+        correta: 0,
+        explicacao: "Paulo ora para que os cristãos sejam corroborados com poder pelo Espírito no homem interior."
+    },
+    {
+        pergunta: "20. Qual relação Gálatas 5:16 estabelece entre o Espírito e os desejos da carne?",
+        alternativas: ["Andar no Espírito ajuda a não cumprir as concupiscências da carne", "Andar no Espírito significa satisfazer todos os desejos", "O Espírito não tem relação com a conduta", "A carne e o Espírito conduzem ao mesmo resultado"],
+        correta: 0,
+        explicacao: "Gálatas 5:16 ensina que andar no Espírito é incompatível com viver dominado pelos desejos da carne."
+    },
+    {
+        pergunta: "21. Qual alternativa apresenta características do fruto do Espírito?",
+        alternativas: ["Inveja, ira e contenda", "Amor, alegria, paz, longanimidade e benignidade", "Orgulho, vaidade e vingança", "Ciúme, divisão e egoísmo"],
+        correta: 1,
+        explicacao: "Gálatas 5:22-23 apresenta o fruto do Espírito, incluindo amor, alegria, paz, longanimidade e benignidade."
+    },
+    {
+        pergunta: "22. De acordo com Romanos 8:26, como o Espírito Santo nos auxilia?",
+        alternativas: ["Elimina a necessidade de buscar a Deus", "Ajuda em nossas fraquezas e intercede por nós", "Promete que não enfrentaremos aflições", "Substitui toda obediência"],
+        correta: 1,
+        explicacao: "Romanos 8:26 ensina que o Espírito ajuda em nossas fraquezas e intercede por nós."
+    },
+    {
+        pergunta: "23. Qual é o quarto fundamento do fortalecimento espiritual?",
+        alternativas: ["Permanecer em Cristo", "Confiar em recursos materiais", "Evitar a Palavra", "Viver isolado"],
+        correta: 0,
+        explicacao: "O quarto fundamento é permanecer em Cristo, a fonte da vida espiritual."
+    },
+    {
+        pergunta: "24. Na comparação de João 15:1-8, quem é a videira verdadeira?",
+        alternativas: ["Pedro", "Paulo", "Jesus", "João Batista"],
+        correta: 2,
+        explicacao: "Jesus declara ser a videira verdadeira, e seus discípulos são os ramos."
+    },
+    {
+        pergunta: "25. O que João 15:4-5 ensina sobre o ramo e a videira?",
+        alternativas: ["O ramo pode produzir fruto separado da videira", "Sem permanecer em Cristo, nada podemos fazer", "A ligação com Cristo é apenas simbólica e sem consequência", "O fruto depende exclusivamente da capacidade humana"],
+        correta: 1,
+        explicacao: "Jesus ensina que o discípulo precisa permanecer nele, pois separado dele nada pode fazer."
+    },
+    {
+        pergunta: "26. Segundo João 15:7, a permanência em Cristo está relacionada a:",
+        alternativas: ["A Palavra de Cristo permanecer em seus discípulos", "A rejeição dos mandamentos", "A busca de independência espiritual", "A ausência de oração"],
+        correta: 0,
+        explicacao: "Jesus relaciona permanecer nele com suas palavras permanecendo nos discípulos."
+    },
+    {
+        pergunta: "27. O que significa permanecer em Cristo de maneira prática?",
+        alternativas: ["Viver em comunhão, guardar sua Palavra e obedecer-lhe", "Lembrar de Jesus apenas em ocasiões religiosas", "Depender somente das próprias decisões", "Separar fé e conduta diária"],
+        correta: 0,
+        explicacao: "A permanência envolve comunhão contínua, obediência e vida orientada pela Palavra de Cristo."
+    },
+    {
+        pergunta: "28. Qual é o quinto fundamento do fortalecimento espiritual?",
+        alternativas: ["Obediência e perseverança", "Reconhecimento público", "Poder político", "Conforto permanente"],
+        correta: 0,
+        explicacao: "O quinto fundamento reúne a prática obediente da Palavra e a perseverança na caminhada cristã."
+    },
+    {
+        pergunta: "29. Segundo Tiago 1:22, o cristão deve:",
+        alternativas: ["Ser somente ouvinte da Palavra", "Ser praticante da Palavra, e não apenas ouvinte", "Ouvir sem aplicar", "Substituir a obediência por aparência religiosa"],
+        correta: 1,
+        explicacao: "Tiago exorta os cristãos a praticarem a Palavra, em vez de apenas ouvi-la."
+    },
+    {
+        pergunta: "30. Na parábola de Mateus 7:24-25, quem é comparado ao homem prudente que edificou sobre a rocha?",
+        alternativas: ["Aquele que ouve as palavras de Jesus e as pratica", "Aquele que ouve e não obedece", "Aquele que confia apenas em si mesmo", "Aquele que rejeita o ensino de Cristo"],
+        correta: 0,
+        explicacao: "Jesus compara a pessoa que ouve e pratica suas palavras ao homem prudente que edificou sobre a rocha."
+    },
+    {
+        pergunta: "31. De acordo com Hebreus 10:36, o que os cristãos necessitam?",
+        alternativas: ["Desistir diante da demora", "Paciência, para que, depois de fazer a vontade de Deus, alcancem a promessa", "Evitar qualquer esforço de fidelidade", "Buscar resultados sem perseverança"],
+        correta: 1,
+        explicacao: "Hebreus 10:36 destaca a necessidade de perseverança para fazer a vontade de Deus e alcançar a promessa."
+    },
+    {
+        pergunta: "32. Segundo Tiago 1:2-4, as provações podem produzir:",
+        alternativas: ["Maturidade e perseverança", "Orgulho e autossuficiência", "Indiferença espiritual", "Desprezo pela fé"],
+        correta: 0,
+        explicacao: "Tiago ensina que a prova da fé produz paciência, e a perseverança deve completar sua obra."
+    },
+    {
+        pergunta: "33. Por que precisamos ser fortalecidos antes de vestir a armadura de Deus?",
+        alternativas: ["Porque os recursos humanos são suficientes para a batalha", "Porque a armadura deve ser compreendida a partir da dependência do poder do Senhor", "Porque a batalha espiritual não existe", "Porque a força espiritual é dispensável"],
+        correta: 1,
+        explicacao: "Efésios 6:10 antecede a instrução sobre a armadura e estabelece que a força vem do Senhor e da força do seu poder."
+    },
+    {
+        pergunta: "34. Segundo 1 Pedro 5:8-9, qual atitude o cristão deve manter diante do adversário?",
+        alternativas: ["Vigilância e firmeza na fé", "Descuido e indiferença", "Confiança na própria força", "Medo que o leve a abandonar a fé"],
+        correta: 0,
+        explicacao: "Pedro chama os cristãos à sobriedade, vigilância e resistência firme na fé."
+    },
+    {
+        pergunta: "35. O que Zacarias 4:6 ensina sobre a realização da obra de Deus?",
+        alternativas: ["Pela força humana e pelo poder político", "Não por força nem por violência, mas pelo Espírito do Senhor", "Pela riqueza dos homens", "Pela capacidade independente dos servos"],
+        correta: 1,
+        explicacao: "A obra de Deus não depende da força humana, mas do Espírito do Senhor."
+    },
+    {
+        pergunta: "36. O estudo afirma que a armadura de Deus:",
+        alternativas: ["Substitui a comunhão com Deus", "Dispensa a obediência diária", "Não substitui a comunhão, a Palavra e a vida de santidade", "É um recurso independente da vida cristã"],
+        correta: 2,
+        explicacao: "A armadura não deve ser separada de uma vida de comunhão, santidade e obediência ao Senhor."
+    },
+    {
+        pergunta: "37. Qual é a diferença fundamental entre força humana e fortalecimento espiritual?",
+        alternativas: ["A força humana é ilimitada, enquanto Deus é limitado", "O fortalecimento espiritual reconhece a limitação humana e depende da suficiência de Deus", "Ambos significam autossuficiência", "O fortalecimento espiritual elimina a necessidade de fé"],
+        correta: 1,
+        explicacao: "O estudo destaca que a capacidade humana é limitada e que a suficiência vem de Deus."
+    },
+    {
+        pergunta: "38. O fortalecimento espiritual significa que o cristão nunca sofrerá?",
+        alternativas: ["Sim, o cristão fortalecido não enfrenta provações", "Sim, a fé elimina toda dificuldade", "Não; o fortalecimento capacita a permanecer fiel mesmo em meio ao sofrimento", "Não; sofrer significa necessariamente estar longe de Deus"],
+        correta: 2,
+        explicacao: "A lição ensina que fortalecimento não é ausência de sofrimento, mas capacitação para perseverar em Cristo."
+    },
+    {
+        pergunta: "39. Quais personagens são apresentados como exemplos de fortalecimento no Senhor?",
+        alternativas: ["Davi, Josué, Daniel, Paulo e Jesus", "Saul, Faraó, Pilatos, Herodes e Judas", "Somente os reis de Israel", "Apenas os apóstolos Pedro e João"],
+        correta: 0,
+        explicacao: "A lição examina Davi, Josué, Daniel, Paulo e Jesus como exemplos bíblicos relacionados à dependência de Deus."
+    },
+    {
+        pergunta: "40. Qual síntese reúne os cinco fundamentos da lição?",
+        alternativas: ["Palavra, oração, Espírito Santo, permanência em Cristo, obediência e perseverança", "Riqueza, fama, poder, posição e reconhecimento", "Esforço humano, tradição, aparência, prestígio e independência", "Conhecimento sem prática, oração sem comunhão e fé sem perseverança"],
+        correta: 0,
+        explicacao: "A síntese doutrinária reúne a Palavra, a oração, o Espírito Santo, a permanência em Cristo e a obediência perseverante; todos dependem de Deus como fonte do fortalecimento."
+    }
+];
+
+
+/* =====================================================
+   VALIDAÇÃO DO BANCO DE QUESTÕES
+===================================================== */
+
+if (questoes.length !== 40) {
+    throw new Error(
+        "ERRO: Foram encontradas " + questoes.length +
+        " questões. O questionário deve ter exatamente 40."
+    );
+}
+
+questoes.forEach((questao, indice) => {
+
+    if (
+        !questao.pergunta ||
+        !Array.isArray(questao.alternativas) ||
+        questao.alternativas.length !== 4 ||
+        !Number.isInteger(questao.correta) ||
+        questao.correta < 0 ||
+        questao.correta > 3 ||
+        !questao.explicacao
+    ) {
+        throw new Error(
+            "Erro na estrutura da questão " + (indice + 1)
+        );
+    }
+
+});
+
+
+/* =====================================================
+   ELEMENTOS DA PÁGINA
+===================================================== */
+
+const areaPerguntas = document.getElementById("perguntas");
+const barraProgresso = document.getElementById("barraProgresso");
+const textoProgresso = document.getElementById("textoProgresso");
+const resultado = document.getElementById("resultado");
+
+let finalizada = false;
+
+
+/* =====================================================
+   RENDERIZAÇÃO DAS QUESTÕES
+===================================================== */
+
+function renderizarQuestoes() {
+
+    areaPerguntas.innerHTML = "";
+
+    questoes.forEach((questao, indice) => {
+
+        const artigo = document.createElement("article");
+        artigo.className = "questao";
+        artigo.dataset.indice = indice;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = questao.pergunta;
+
+        artigo.appendChild(titulo);
+
+        questao.alternativas.forEach((alternativa, alternativaIndice) => {
+
+            const label = document.createElement("label");
+            label.className = "alternativa";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "questao" + indice;
+            input.value = alternativaIndice;
+
+            input.addEventListener("change", atualizarProgresso);
+
+            const texto = document.createElement("span");
+            texto.textContent = alternativa;
+
+            label.appendChild(input);
+            label.appendChild(texto);
+
+            artigo.appendChild(label);
+
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = "feedback" + indice;
+
+        artigo.appendChild(feedback);
+
+        areaPerguntas.appendChild(artigo);
+
+    });
+
+    atualizarProgresso();
+
+}
+
+
+/* =====================================================
+   ATUALIZAÇÃO DO PROGRESSO
+===================================================== */
+
+function atualizarProgresso() {
+
+    const respondidas = document.querySelectorAll(
+        '#perguntas input[type="radio"]:checked'
+    ).length;
+
+    const percentual = (respondidas / questoes.length) * 100;
+
+    barraProgresso.style.width = percentual + "%";
+
+    textoProgresso.textContent =
+        respondidas + " de " + questoes.length + " respondidas";
+
+}
+
+
+/* =====================================================
+   FINALIZAÇÃO E CORREÇÃO
+===================================================== */
+
+function finalizarAvaliacao() {
+
+    if (finalizada) {
+        return;
+    }
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Digite seu nome completo antes de finalizar.");
+        document.getElementById("nomeAluno").focus();
+        return;
+    }
+
+    let respondidas = 0;
+
+    for (let i = 0; i < questoes.length; i++) {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + i + '"]:checked'
+        );
+
+        if (selecionada) {
+            respondidas++;
+        }
+
+    }
+
+    if (respondidas !== questoes.length) {
+
+        alert(
+            "Responda todas as 40 questões antes de finalizar. " +
+            "Você respondeu " + respondidas + " de 40."
+        );
+
+        return;
+    }
+
+    let acertos = 0;
+
+    questoes.forEach((questao, indice) => {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + indice + '"]:checked'
+        );
+
+        const resposta = Number(selecionada.value);
+
+        const artigo = document.querySelector(
+            '.questao[data-indice="' + indice + '"]'
+        );
+
+        const alternativas = artigo.querySelectorAll(".alternativa");
+
+        const feedback = document.getElementById(
+            "feedback" + indice
+        );
+
+        alternativas.forEach((label, alternativaIndice) => {
+
+            const input = label.querySelector("input");
+
+            input.disabled = true;
+
+            if (alternativaIndice === questao.correta) {
+                label.classList.add("correta");
+            }
+
+            if (
+                alternativaIndice === resposta &&
+                resposta !== questao.correta
+            ) {
+                label.classList.add("errada");
+            }
+
+        });
+
+        if (resposta === questao.correta) {
+
+            acertos++;
+
+            feedback.className = "feedback certo";
+
+            feedback.textContent =
+                "Resposta correta! " + questao.explicacao;
+
+        } else {
+
+            feedback.className = "feedback incorreto";
+
+            feedback.textContent =
+                "Resposta incorreta. Resposta correta: " +
+                questao.alternativas[questao.correta] +
+                ". " + questao.explicacao;
+
+        }
+
+    });
+
+    finalizada = true;
+
+    const percentual = (acertos / questoes.length) * 100;
+
+    const aprovado = percentual > 70;
+
+    resultado.style.display = "block";
+
+    resultado.className = aprovado ? "aprovado" : "reprovado";
+
+    document.getElementById("notaFinal").textContent =
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("mensagemResultado").textContent =
+        aprovado
+            ? "Parabéns! Você foi aprovado nesta avaliação."
+            : "Você ainda não atingiu a pontuação necessária para aprovação. Revise a lição e tente novamente.";
+
+    document.getElementById("detalhesResultado").textContent =
+        "Você acertou " + acertos +
+        " de 40 questões e errou " + (40 - acertos) +
+        ". " +
+        (aprovado
+            ? "Sua aprovação foi confirmada."
+            : "São necessários pelo menos 29 acertos para aprovação.");
+
+    document.getElementById("btnFinalizar").disabled = true;
+
+    document.getElementById("btnCertificado").style.display =
+        aprovado ? "inline-block" : "none";
+
+    document.getElementById("btnCertificado").disabled = !aprovado;
+
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =====================================================
+   EMISSÃO DO CERTIFICADO
+===================================================== */
+
+function emitirCertificado() {
+
+    if (!finalizada) {
+        alert("Finalize a avaliação antes de emitir o certificado.");
+        return;
+    }
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Nome do aluno não encontrado.");
+        return;
+    }
+
+    const acertos = questoes.reduce((total, questao, indice) => {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + indice + '"]:checked'
+        );
+
+        return total +
+            (Number(selecionada.value) === questao.correta ? 1 : 0);
+
+    }, 0);
+
+    const percentual = (acertos / questoes.length) * 100;
+
+    if (percentual <= 70) {
+        alert("O certificado está disponível somente para alunos aprovados.");
+        return;
+    }
+
+    document.getElementById("nomeCertificado").textContent = nome;
+
+    document.getElementById("pontuacaoCertificado").textContent =
+        "Resultado: " + acertos + " de 40 acertos — " +
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    const data = new Date().toLocaleDateString("pt-BR");
+
+    document.getElementById("dataCertificado").textContent =
+        "Emitido em " + data;
+
+    window.print();
+
+}
+
+
+/* =====================================================
+   REINICIAR A AVALIAÇÃO
+===================================================== */
+
+function reiniciarAvaliacao() {
+
+    const confirmar = confirm(
+        "Deseja reiniciar a avaliação? Todas as respostas serão apagadas."
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    finalizada = false;
+
+    document.getElementById("nomeAluno").value = "";
+
+    resultado.style.display = "none";
+    resultado.className = "";
+
+    document.getElementById("btnFinalizar").disabled = false;
+
+    renderizarQuestoes();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   EVENTOS
+===================================================== */
+
+document.getElementById("btnFinalizar")
+    .addEventListener("click", finalizarAvaliacao);
+
+document.getElementById("btnReiniciar")
+    .addEventListener("click", reiniciarAvaliacao);
+
+document.getElementById("btnCertificado")
+    .addEventListener("click", emitirCertificado);
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+renderizarQuestoes();
+
+</script>
+
+</body>
+</html>
