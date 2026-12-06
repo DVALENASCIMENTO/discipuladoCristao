@@ -1,0 +1,1332 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+<meta name="description" content="Avaliação bíblica da Lição 9 — A Direção do Espírito Santo. Ministério Atalaia.">
+<title>Avaliação — A Direção do Espírito Santo | Ministério Atalaia</title>
+
+<style>
+:root {
+    --azul: #10243d;
+    --azul-medio: #1b3858;
+    --dourado: #b99a5c;
+    --dourado-claro: #e5d4ae;
+    --papel: #f5f1e8;
+    --texto: #302d28;
+    --suave: #70695e;
+    --verde: #286644;
+    --vermelho: #9b3535;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e8e5df;
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.topo {
+    background: linear-gradient(135deg, #10243d, #1b3858);
+    color: white;
+    text-align: center;
+    padding: 38px 20px 42px;
+    border-bottom: 5px solid var(--dourado);
+}
+
+.ministerio {
+    color: var(--dourado-claro);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.topo h1 {
+    margin: 12px 0 5px;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: normal;
+}
+
+.topo p {
+    margin: 0;
+    color: #d8e0e9;
+    font-size: 14px;
+}
+
+.container {
+    width: min(950px, 94%);
+    margin: 35px auto;
+}
+
+.avaliacao {
+    background: var(--papel);
+    padding: 30px;
+    border: 1px solid #d4c9b5;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px #00000012;
+}
+
+.cabecalho-avaliacao {
+    text-align: center;
+    border-bottom: 1px solid #d5c9b5;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-avaliacao h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.cabecalho-avaliacao p {
+    color: var(--suave);
+    margin: 0;
+}
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.info {
+    background: #eae3d6;
+    border: 1px solid #d8cdbb;
+    border-radius: 5px;
+    text-align: center;
+    padding: 12px;
+}
+
+.info strong {
+    display: block;
+    color: var(--azul);
+    font-size: 19px;
+}
+
+.info span {
+    color: var(--suave);
+    font-size: 12px;
+}
+
+.campo-nome {
+    margin: 25px 0;
+}
+
+.campo-nome label {
+    display: block;
+    font-weight: bold;
+    color: var(--azul);
+    margin-bottom: 7px;
+}
+
+.campo-nome input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9bda9;
+    border-radius: 5px;
+    font-size: 16px;
+    background: white;
+    color: var(--texto);
+}
+
+.progresso-area {
+    margin: 25px 0;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--suave);
+    margin-bottom: 7px;
+}
+
+.progresso-fundo {
+    height: 10px;
+    background: #d9d1c3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraProgresso {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--dourado), #806332);
+    transition: width .3s;
+}
+
+.questao {
+    background: #fffdf8;
+    border: 1px solid #ded4c4;
+    border-left: 4px solid var(--dourado);
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.questao h3 {
+    color: var(--azul);
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    border: 1px solid #e5dfd3;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.alternativa:hover {
+    background: #f2ecdf;
+}
+
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul);
+}
+
+.alternativa.correta {
+    background: #e1efe5;
+    border-color: var(--verde);
+}
+
+.alternativa.errada {
+    background: #f5e3e1;
+    border-color: var(--vermelho);
+}
+
+.feedback {
+    display: none;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.feedback.certo {
+    display: block;
+    background: #e1efe5;
+    color: #205436;
+}
+
+.feedback.incorreto {
+    display: block;
+    background: #f5e3e1;
+    color: #812c2c;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.botao {
+    border: none;
+    border-radius: 5px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.botao-secundario {
+    background: var(--dourado);
+    color: #201a10;
+}
+
+.botao:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#resultado {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #eee7d9;
+    border: 1px solid #d4c5a9;
+    border-radius: 6px;
+    text-align: center;
+}
+
+#resultado h2 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+}
+
+#resultado .nota {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+#resultado.aprovado {
+    border: 2px solid var(--verde);
+}
+
+#resultado.reprovado {
+    border: 2px solid var(--vermelho);
+}
+
+.certificado {
+    display: none;
+}
+
+.rodape {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777064;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .avaliacao {
+        padding: 18px;
+    }
+
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .questao {
+        padding: 15px;
+    }
+
+    .botao {
+        width: 100%;
+    }
+
+    .progresso-texto {
+        gap: 10px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .topo,
+    .container,
+    .rodape {
+        display: none !important;
+    }
+
+    .certificado {
+        display: block !important;
+        width: 100%;
+        min-height: 180mm;
+        padding: 20px;
+        text-align: center;
+        border: 10px double #b99a5c;
+        color: #10243d;
+        font-family: Georgia, serif;
+    }
+
+    .certificado .marca {
+        font-size: 15px;
+        letter-spacing: 5px;
+        color: #806332;
+        text-transform: uppercase;
+        margin-top: 20px;
+    }
+
+    .certificado h1 {
+        font-size: 43px;
+        margin: 20px 0;
+    }
+
+    .certificado .nome-certificado {
+        font-size: 32px;
+        font-weight: bold;
+        border-bottom: 1px solid #b99a5c;
+        display: inline-block;
+        min-width: 450px;
+        padding: 10px;
+        margin: 15px 0;
+    }
+
+    .certificado p {
+        font-size: 18px;
+    }
+
+    .certificado .detalhes {
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    .certificado .assinatura {
+        margin-top: 55px;
+        border-top: 1px solid #10243d;
+        width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 8px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="ministerio">Ministério Atalaia</div>
+    <h1>Avaliação Bíblica</h1>
+    <p>Discipulado Cristão • Curso 8 • O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="container">
+<section class="avaliacao">
+
+    <div class="cabecalho-avaliacao">
+        <h2>Lição 9 — A Direção do Espírito Santo</h2>
+        <p>
+            Avalie sua compreensão sobre a direção do Espírito,
+            a Palavra de Deus, o discernimento, a santidade e
+            a obediência cristã.
+        </p>
+    </div>
+
+    <div class="informacoes">
+        <div class="info">
+            <strong>40</strong>
+            <span>Questões</span>
+        </div>
+
+        <div class="info">
+            <strong>100%</strong>
+            <span>Pontuação total</span>
+        </div>
+
+        <div class="info">
+            <strong>Acima de 70%</strong>
+            <span>Critério de aprovação</span>
+        </div>
+    </div>
+
+    <div class="campo-nome">
+        <label for="nomeAluno">Nome completo do aluno:</label>
+        <input
+            type="text"
+            id="nomeAluno"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+        >
+    </div>
+
+    <div class="progresso-area">
+        <div class="progresso-texto">
+            <span>Progresso da avaliação</span>
+            <span id="textoProgresso">0 de 40 respondidas</span>
+        </div>
+
+        <div class="progresso-fundo">
+            <div id="barraProgresso"></div>
+        </div>
+    </div>
+
+    <div id="perguntas"></div>
+
+    <div class="botoes">
+        <button class="botao botao-principal" id="btnFinalizar" type="button">
+            Finalizar avaliação
+        </button>
+
+        <button class="botao botao-secundario" id="btnReiniciar" type="button">
+            Reiniciar
+        </button>
+    </div>
+
+    <div id="resultado">
+        <h2>Resultado da Avaliação</h2>
+
+        <div class="nota" id="notaFinal">0%</div>
+
+        <p id="mensagemResultado"></p>
+        <p id="detalhesResultado"></p>
+
+        <div class="botoes">
+            <button class="botao botao-principal" id="btnCertificado" type="button">
+                Emitir certificado
+            </button>
+        </div>
+    </div>
+
+</section>
+</main>
+
+<footer class="rodape">
+    Ministério Atalaia • Escola Bíblica Atalaia
+    <br>
+    Proclamando a Verdade. Formando Discípulos.
+</footer>
+
+<section class="certificado" id="certificado">
+
+    <div class="marca">
+        Ministério Atalaia • Escola Bíblica Atalaia
+    </div>
+
+    <h1>Certificado de Aprovação</h1>
+
+    <p>Certificamos que</p>
+
+    <div class="nome-certificado" id="nomeCertificado"></div>
+
+    <p>
+        concluiu com aproveitamento a avaliação bíblica da
+        <strong>Lição 9 — A Direção do Espírito Santo</strong>,
+        pertencente ao Curso 8 — O Espírito Santo na Vida do Discípulo.
+    </p>
+
+    <div class="detalhes">
+        <strong id="pontuacaoCertificado"></strong>
+        <br>
+        <span id="dataCertificado"></span>
+    </div>
+
+    <div class="assinatura">
+        Ministério Atalaia
+        <br>
+        Escola Bíblica Atalaia
+    </div>
+
+</section>
+
+<script>
+
+/* ==========================================
+   BANCO DE QUESTÕES
+   LIÇÃO 9 — A DIREÇÃO DO ESPÍRITO SANTO
+========================================== */
+
+const questoes = [
+
+{
+pergunta: "Segundo Romanos 8:14, quem são filhos de Deus?",
+alternativas: [
+"Os líderes da igreja",
+"Os que são guiados pelo Espírito de Deus",
+"Os que nunca sofrem",
+"Os que confiam na própria capacidade"
+],
+correta: 1,
+explicacao: "Romanos 8:14 afirma que os guiados pelo Espírito de Deus são filhos de Deus."
+},
+
+{
+pergunta: "Qual contraste aparece em Romanos 8?",
+alternativas: [
+"Vida segundo a carne e vida segundo o Espírito",
+"Riqueza e pobreza",
+"Trabalho e descanso",
+"Judeus e gentios"
+],
+correta: 0,
+explicacao: "Romanos 8:5-8 contrasta a inclinação da carne com a inclinação do Espírito."
+},
+
+{
+pergunta: "A direção do Espírito é privilégio exclusivo dos líderes?",
+alternativas: [
+"Sim, somente apóstolos",
+"Sim, somente pastores",
+"Não; é realidade para os filhos de Deus",
+"Sim, somente evangelistas"
+],
+correta: 2,
+explicacao: "Romanos 8:14 não restringe essa realidade aos líderes; Paulo fala dos filhos de Deus."
+},
+
+{
+pergunta: "Como Jesus apresentou o Espírito Santo em João 14:16-17?",
+alternativas: [
+"Governante terreno",
+"Força sem relação com os discípulos",
+"Substituto das Escrituras",
+"Consolador e Espírito da verdade"
+],
+correta: 3,
+explicacao: "Jesus prometeu outro Consolador, o Espírito da verdade, que estaria com os discípulos e neles habitaria."
+},
+
+{
+pergunta: "Segundo João 16:13-14, o Espírito da verdade:",
+alternativas: [
+"Promove a vaidade humana",
+"Guia em toda a verdade e glorifica Cristo",
+"Confirma qualquer desejo pessoal",
+"Afasta os discípulos de Jesus"
+],
+correta: 1,
+explicacao: "Jesus ensinou que o Espírito conduziria à verdade e glorificaria Cristo."
+},
+
+{
+pergunta: "Ser guiado pelo Espírito significa receber revelação particular para cada pequena decisão?",
+alternativas: [
+"Sim, sempre",
+"Sim, os sentimentos confirmam tudo",
+"Não; significa viver sob a direção de Deus e em fidelidade à verdade revelada",
+"Não; significa dispensar a oração"
+],
+correta: 2,
+explicacao: "Ser guiado pelo Espírito não significa receber revelação particular para cada pequena decisão."
+},
+
+{
+pergunta: "Segundo 2 Timóteo 3:16-17, a Escritura é proveitosa para:",
+alternativas: [
+"Ensinar, corrigir e instruir em justiça",
+"Confirmar todas as experiências",
+"Substituir a responsabilidade pessoal",
+"Servir apenas como registro histórico"
+],
+correta: 0,
+explicacao: "A Escritura é inspirada por Deus e proveitosa para ensinar, corrigir e instruir em justiça."
+},
+
+{
+pergunta: "Quando alguém afirma ter recebido orientação espiritual, devemos:",
+alternativas: [
+"Aceitar sem questionar",
+"Colocar a experiência acima da Bíblia",
+"Decidir apenas pela emoção",
+"Examinar a afirmação à luz da Palavra"
+],
+correta: 3,
+explicacao: "A experiência pessoal não está acima da autoridade das Escrituras e precisa ser examinada por elas."
+},
+
+{
+pergunta: "Uma orientação que conduz à mentira, imoralidade ou injustiça pode ser direção do Espírito?",
+alternativas: [
+"Sim, se parecer sobrenatural",
+"Não, pois Deus não se contradiz e sua direção é coerente com a Palavra",
+"Sim, se trouxer vantagens",
+"Sim, se for apresentada por um líder"
+],
+correta: 1,
+explicacao: "Uma orientação contrária à verdade, à santidade e à justiça não pode ser aceita como direção do Espírito."
+},
+
+{
+pergunta: "Segundo 1 Coríntios 2:10-14, quem conhece as profundezas de Deus?",
+alternativas: [
+"A sabedoria humana",
+"A tradição dos homens",
+"O Espírito de Deus",
+"O poder político"
+],
+correta: 2,
+explicacao: "Paulo ensina que o Espírito conhece as profundezas de Deus."
+},
+
+{
+pergunta: "A dependência do Espírito elimina a necessidade de estudar a Bíblia?",
+alternativas: [
+"Sim, o estudo é desnecessário",
+"Sim, estudar demonstra falta de fé",
+"Somente líderes precisam estudar",
+"Não; dependência do Espírito e estudo sério caminham juntos"
+],
+correta: 3,
+explicacao: "O discípulo deve ler, examinar, comparar e aplicar as Escrituras com reverência."
+},
+
+{
+pergunta: "Como sonhos, visões, profecias e impressões pessoais devem ser tratados?",
+alternativas: [
+"Devem ser examinados e avaliados",
+"Devem ser aceitos automaticamente",
+"Devem substituir a Palavra",
+"Devem ser considerados sempre falsos"
+],
+correta: 0,
+explicacao: "A Bíblia orienta a provar e avaliar aquilo que é apresentado como mensagem espiritual."
+},
+
+{
+pergunta: "Qual orientação aparece em 1 Tessalonicenses 5:19-22?",
+alternativas: [
+"Aceitar qualquer ensinamento",
+"Examinar tudo e reter o bem",
+"Desprezar todas as profecias",
+"Seguir qualquer sinal"
+],
+correta: 1,
+explicacao: "Paulo orienta a não extinguir o Espírito, não desprezar profecias, examinar tudo e reter o bem."
+},
+
+{
+pergunta: "O que 1 João 4:1 orienta os cristãos a fazer?",
+alternativas: [
+"Acreditar em todo espírito",
+"Desprezar a doutrina",
+"Provar os espíritos",
+"Seguir somente experiências pessoais"
+],
+correta: 2,
+explicacao: "A passagem orienta a provar os espíritos para verificar se procedem de Deus."
+},
+
+{
+pergunta: "Segundo Mateus 7:15-20, como reconhecer os falsos profetas?",
+alternativas: [
+"Pela aparência",
+"Pelo número de seguidores",
+"Pela riqueza",
+"Pelos frutos"
+],
+correta: 3,
+explicacao: "Jesus ensinou que as pessoas seriam reconhecidas pelos seus frutos."
+},
+
+{
+pergunta: "Em Gálatas 5:16, andar no Espírito significa:",
+alternativas: [
+"Não satisfazer os desejos pecaminosos da carne",
+"Satisfazer os desejos da carne",
+"Viver sem responsabilidade",
+"Ignorar a vontade de Deus"
+],
+correta: 0,
+explicacao: "Paulo ensina que andar no Espírito impede que satisfaçamos os desejos da carne."
+},
+
+{
+pergunta: "Qual alternativa apresenta o fruto do Espírito?",
+alternativas: [
+"Inveja, ira e rivalidade",
+"Amor, alegria, paz, longanimidade e domínio próprio",
+"Vaidade, vingança e egoísmo",
+"Mentira, amargura e malícia"
+],
+correta: 1,
+explicacao: "Gálatas 5:22-23 apresenta virtudes como amor, alegria, paz, longanimidade, benignidade, bondade, fidelidade, mansidão e domínio próprio."
+},
+
+{
+pergunta: "O fruto do Espírito deve ser entendido como:",
+alternativas: [
+"Emoção passageira",
+"Demonstração pública de superioridade",
+"Transformação que alcança o comportamento e o caráter",
+"Experiência restrita ao culto"
+],
+correta: 2,
+explicacao: "O fruto não é emoção passageira, mas transformação que alcança o comportamento."
+},
+
+{
+pergunta: "Quando somos tentados a mentir, Efésios 4:25 nos chama a:",
+alternativas: [
+"Justificar a mentira",
+"Evitar todos os relacionamentos",
+"Ficar em silêncio sempre",
+"Falar a verdade"
+],
+correta: 3,
+explicacao: "A direção do Espírito alcança as palavras e nos chama à verdade."
+},
+
+{
+pergunta: "Segundo Efésios 4:31-32, o que deve substituir amargura e malícia?",
+alternativas: [
+"Bondade, misericórdia e perdão",
+"Vingança",
+"Indiferença",
+"Orgulho"
+],
+correta: 0,
+explicacao: "Paulo orienta a abandonar amargura e malícia e demonstrar bondade, misericórdia e perdão."
+},
+
+{
+pergunta: "Qual deve ser a primeira referência para reconhecer a direção do Espírito?",
+alternativas: [
+"A opinião da maioria",
+"A verdade das Escrituras",
+"Uma coincidência",
+"A emoção do momento"
+],
+correta: 1,
+explicacao: "A primeira referência deve ser a verdade das Escrituras."
+},
+
+{
+pergunta: "Segundo Tiago 1:5, o que devemos fazer quando precisamos de sabedoria?",
+alternativas: [
+"Agir por impulso",
+"Esperar que outros decidam tudo",
+"Pedir sabedoria a Deus",
+"Desistir da decisão"
+],
+correta: 2,
+explicacao: "Tiago 1:5 orienta aquele que tem falta de sabedoria a pedi-la a Deus."
+},
+
+{
+pergunta: "Como a lição descreve a oração na busca pela direção de Deus?",
+alternativas: [
+"Meio de obrigar Deus a aprovar planos",
+"Fórmula para conseguir tudo",
+"Prática desnecessária",
+"Expressão de dependência e submissão a Deus"
+],
+correta: 3,
+explicacao: "A oração não obriga Deus a aprovar nossos planos; expressa dependência e submissão."
+},
+
+{
+pergunta: "Qual atitude de Jesus no Getsêmani exemplifica submissão ao Pai?",
+alternativas: [
+"Não seja o que eu quero, mas o que tu queres",
+"Exigir aprovação da própria vontade",
+"Abandonar a oração",
+"Decidir apenas pelo medo"
+],
+correta: 0,
+explicacao: "Marcos 14:36 registra a submissão de Jesus à vontade do Pai."
+},
+
+{
+pergunta: "Por que buscar conselhos sábios é importante?",
+alternativas: [
+"Porque substituem a Bíblia",
+"Porque ajudam a avaliar decisões com sabedoria",
+"Porque eliminam a oração",
+"Porque transferem toda responsabilidade a outra pessoa"
+],
+correta: 1,
+explicacao: "Conselhos sábios auxiliam a avaliar decisões, sem substituir as Escrituras."
+},
+
+{
+pergunta: "Toda coincidência ou circunstância deve ser interpretada como mensagem divina?",
+alternativas: [
+"Sim, sempre",
+"Sim, se for uma oportunidade",
+"Não; deve ser avaliada com as Escrituras, oração e sabedoria",
+"Não; circunstâncias nunca importam"
+],
+correta: 2,
+explicacao: "A lição alerta que não devemos transformar toda coincidência em mensagem divina."
+},
+
+{
+pergunta: "Uma oportunidade profissional aberta significa automaticamente aprovação divina de todas as suas condições?",
+alternativas: [
+"Sim, toda oportunidade é aprovação",
+"Sim, se houver benefício financeiro",
+"Não; oportunidades nunca devem ser consideradas",
+"Não; deve ser avaliada biblicamente e com responsabilidade"
+],
+correta: 3,
+explicacao: "Uma oportunidade não significa aprovação automática de todas as suas condições."
+},
+
+{
+pergunta: "Em Atos 8:26-40, quem recebeu orientação para se aproximar do carro do eunuco etíope?",
+alternativas: [
+"Filipe",
+"Pedro",
+"Paulo",
+"Barnabé"
+],
+correta: 0,
+explicacao: "Filipe foi orientado a seguir pelo caminho de Gaza e aproximar-se do carro do eunuco."
+},
+
+{
+pergunta: "Qual foi a resposta de Filipe à direção recebida?",
+alternativas: [
+"Ignorou a orientação",
+"Obedeceu, explicou as Escrituras e anunciou Jesus",
+"Falou somente sobre sua experiência",
+"Mandou o eunuco procurar outra pessoa"
+],
+correta: 1,
+explicacao: "Filipe obedeceu, explicou as Escrituras e anunciou Jesus ao eunuco."
+},
+
+{
+pergunta: "O episódio de Filipe ensina que a evangelização deve ser:",
+alternativas: [
+"Centrada na fama do pregador",
+"Separada do ensino bíblico",
+"Fundamentada nas Escrituras e centrada em Cristo",
+"Conduzida apenas por estratégias humanas"
+],
+correta: 2,
+explicacao: "O relato mostra a direção do Espírito na evangelização, com proclamação fundamentada nas Escrituras e centrada em Cristo."
+},
+
+{
+pergunta: "O que aconteceu em Atos 13:2-4, na igreja de Antioquia?",
+alternativas: [
+"A igreja encerrou suas reuniões",
+"Paulo e Barnabé partiram sem oração",
+"A igreja abandonou a missão",
+"O Espírito orientou separar Barnabé e Saulo para a obra missionária"
+],
+correta: 3,
+explicacao: "Enquanto a igreja adorava e jejuava, o Espírito orientou a separação de Barnabé e Saulo."
+},
+
+{
+pergunta: "Como a igreja de Antioquia participou do envio missionário?",
+alternativas: [
+"Oraram, impuseram as mãos e os enviaram",
+"Impediu a viagem",
+"Substituiu a orientação do Espírito",
+"Apenas comunicou a decisão depois"
+],
+correta: 0,
+explicacao: "A igreja orou, impôs as mãos sobre Barnabé e Saulo e os enviou."
+},
+
+{
+pergunta: "O que ocorreu com Paulo e seus companheiros em Atos 16:6-10?",
+alternativas: [
+"Abandonaram a evangelização",
+"Foram impedidos de anunciar em certas regiões e depois compreenderam o chamado para a Macedônia",
+"Permaneceram sempre no mesmo lugar",
+"Escolheram a Macedônia por interesse financeiro"
+],
+correta: 1,
+explicacao: "O Espírito impediu a pregação em determinadas regiões e, após a visão, eles compreenderam o chamado para a Macedônia."
+},
+
+{
+pergunta: "O episódio de Paulo na Macedônia ensina que:",
+alternativas: [
+"Nunca devemos planejar",
+"Toda mudança de plano é fracasso",
+"Nossos planos devem permanecer submissos à direção de Deus",
+"Preferências pessoais devem prevalecer"
+],
+correta: 2,
+explicacao: "A direção de Deus pode envolver mudanças de planejamento; a missão pertence ao Senhor."
+},
+
+{
+pergunta: "Em Atos 10:19-20, quem foi orientado pelo Espírito a acompanhar os homens enviados por Cornélio?",
+alternativas: [
+"Filipe",
+"Barnabé",
+"Silas",
+"Pedro"
+],
+correta: 3,
+explicacao: "Pedro recebeu orientação do Espírito para acompanhar os homens enviados por Cornélio."
+},
+
+{
+pergunta: "Segundo Atos 5:32, a quem Deus dá o Espírito Santo?",
+alternativas: [
+"Aos que lhe obedecem",
+"Aos que buscam fama",
+"Aos que rejeitam a Palavra",
+"Aos que vivem para interesses pessoais"
+],
+correta: 0,
+explicacao: "Atos 5:32 relaciona o testemunho do Espírito Santo àqueles que obedecem a Deus."
+},
+
+{
+pergunta: "Segundo Tiago 1:22-25, o discípulo deve ser:",
+alternativas: [
+"Ouvinte sem compromisso",
+"Praticante da Palavra, e não somente ouvinte",
+"Alguém que apenas ensina os outros",
+"Alguém que escolhe quais mandamentos obedecer"
+],
+correta: 1,
+explicacao: "Tiago ensina que devemos praticar a Palavra e não ser apenas ouvintes."
+},
+
+{
+pergunta: "Qual conjunto de atitudes deve ser abandonado, conforme Efésios 4:25-32?",
+alternativas: [
+"Bondade, misericórdia e perdão",
+"Verdade, compaixão e amor",
+"Mentira, ira pecaminosa, palavras corruptas, amargura e malícia",
+"Humildade, perdão e integridade"
+],
+correta: 2,
+explicacao: "A passagem orienta abandonar mentira, ira pecaminosa, palavras corruptas, amargura e malícia."
+},
+
+{
+pergunta: "Como a direção do Espírito deve se manifestar na família e no trabalho?",
+alternativas: [
+"Somente por palavras religiosas",
+"Somente por sinais extraordinários",
+"Sem considerar deveres cotidianos",
+"Por amor, respeito, perdão, responsabilidade, honestidade e integridade"
+],
+correta: 3,
+explicacao: "A lição aplica a direção do Espírito às responsabilidades familiares e à integridade no trabalho."
+},
+
+{
+pergunta: "A direção do Espírito elimina a necessidade de planejar e avaliar consequências?",
+alternativas: [
+"Não; devemos agir com sabedoria, responsabilidade e submissão a Deus",
+"Sim, planejar demonstra falta de fé",
+"Sim, basta esperar um sinal",
+"Sim, a responsabilidade pertence somente a Deus"
+],
+correta: 0,
+explicacao: "A direção do Espírito não nos isenta de planejar, avaliar consequências e assumir responsabilidades."
+}
+
+];
+
+/* ==========================================
+   ELEMENTOS E CONTROLE DA AVALIAÇÃO
+========================================== */
+
+const areaPerguntas = document.getElementById("perguntas");
+const barraProgresso = document.getElementById("barraProgresso");
+const textoProgresso = document.getElementById("textoProgresso");
+const resultado = document.getElementById("resultado");
+
+let finalizada = false;
+
+if (questoes.length !== 40) {
+    throw new Error("O questionário deve conter exatamente 40 questões.");
+}
+
+/* ==========================================
+   ATUALIZAR PROGRESSO
+========================================== */
+
+function atualizarProgresso() {
+
+    const respondidas = document.querySelectorAll(
+        '#perguntas input[type="radio"]:checked'
+    ).length;
+
+    barraProgresso.style.width =
+        (respondidas / questoes.length * 100) + "%";
+
+    textoProgresso.textContent =
+        respondidas + " de " + questoes.length + " respondidas";
+}
+
+/* ==========================================
+   EXIBIR QUESTÕES
+========================================== */
+
+function renderizarQuestoes() {
+
+    areaPerguntas.innerHTML = "";
+
+    questoes.forEach((q, i) => {
+
+        const artigo = document.createElement("article");
+        artigo.className = "questao";
+        artigo.dataset.indice = i;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = (i + 1) + ". " + q.pergunta;
+
+        artigo.appendChild(titulo);
+
+        q.alternativas.forEach((alt, j) => {
+
+            const label = document.createElement("label");
+            label.className = "alternativa";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "questao" + i;
+            input.value = j;
+
+            input.addEventListener("change", atualizarProgresso);
+
+            const span = document.createElement("span");
+
+            span.textContent =
+                String.fromCharCode(65 + j) + ") " + alt;
+
+            label.append(input, span);
+
+            artigo.appendChild(label);
+
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = "feedback" + i;
+
+        artigo.appendChild(feedback);
+
+        areaPerguntas.appendChild(artigo);
+
+    });
+
+    atualizarProgresso();
+}
+
+/* ==========================================
+   FINALIZAR E CORRIGIR
+========================================== */
+
+function finalizarAvaliacao() {
+
+    if (finalizada) return;
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Digite seu nome completo antes de finalizar.");
+        document.getElementById("nomeAluno").focus();
+        return;
+    }
+
+    const respondidas = document.querySelectorAll(
+        '#perguntas input[type="radio"]:checked'
+    ).length;
+
+    if (respondidas !== 40) {
+
+        alert(
+            "Responda todas as 40 questões antes de finalizar. " +
+            "Você respondeu " + respondidas + " de 40."
+        );
+
+        return;
+    }
+
+    let acertos = 0;
+
+    questoes.forEach((q, i) => {
+
+        const selecionada = document.querySelector(
+            'input[name="questao' + i + '"]:checked'
+        );
+
+        const resposta = Number(selecionada.value);
+
+        const artigo = document.querySelector(
+            '.questao[data-indice="' + i + '"]'
+        );
+
+        const alternativas = artigo.querySelectorAll(".alternativa");
+
+        const feedback = document.getElementById("feedback" + i);
+
+        alternativas.forEach((label, j) => {
+
+            label.querySelector("input").disabled = true;
+
+            if (j === q.correta) {
+                label.classList.add("correta");
+            }
+
+            if (j === resposta && resposta !== q.correta) {
+                label.classList.add("errada");
+            }
+
+        });
+
+        if (resposta === q.correta) {
+
+            acertos++;
+
+            feedback.className = "feedback certo";
+
+            feedback.textContent =
+                "Resposta correta! " + q.explicacao;
+
+        } else {
+
+            feedback.className = "feedback incorreto";
+
+            feedback.textContent =
+                "Resposta incorreta. Resposta correta: " +
+                q.alternativas[q.correta] + ". " +
+                q.explicacao;
+
+        }
+
+    });
+
+    finalizada = true;
+
+    const percentual = (acertos / 40) * 100;
+    const aprovado = percentual > 70;
+
+    resultado.style.display = "block";
+
+    resultado.className = aprovado ? "aprovado" : "reprovado";
+
+    document.getElementById("notaFinal").textContent =
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("mensagemResultado").textContent =
+        aprovado
+            ? "Parabéns! Você foi aprovado nesta avaliação."
+            : "Você ainda não atingiu a pontuação necessária para aprovação. Revise a lição e tente novamente.";
+
+    document.getElementById("detalhesResultado").textContent =
+        "Você acertou " + acertos + " de 40 questões e errou " +
+        (40 - acertos) + ". " +
+        (aprovado
+            ? "Sua aprovação foi confirmada."
+            : "São necessários pelo menos 29 acertos para aprovação.");
+
+    document.getElementById("btnFinalizar").disabled = true;
+
+    document.getElementById("btnCertificado").style.display =
+        aprovado ? "inline-block" : "none";
+
+    document.getElementById("btnCertificado").disabled = !aprovado;
+
+    resultado.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+/* ==========================================
+   EMITIR CERTIFICADO
+========================================== */
+
+function emitirCertificado() {
+
+    if (!finalizada) {
+        alert("Finalize a avaliação antes de emitir o certificado.");
+        return;
+    }
+
+    const nome = document.getElementById("nomeAluno").value.trim();
+
+    if (!nome) {
+        alert("Nome do aluno não encontrado.");
+        return;
+    }
+
+    const acertos = questoes.reduce((total, q, i) => {
+
+        const resposta = Number(
+            document.querySelector(
+                'input[name="questao' + i + '"]:checked'
+            ).value
+        );
+
+        return total + (resposta === q.correta ? 1 : 0);
+
+    }, 0);
+
+    const percentual = (acertos / 40) * 100;
+
+    if (percentual <= 70) {
+        alert("O certificado está disponível somente para alunos aprovados.");
+        return;
+    }
+
+    document.getElementById("nomeCertificado").textContent = nome;
+
+    document.getElementById("pontuacaoCertificado").textContent =
+        "Resultado: " + acertos + " de 40 acertos — " +
+        percentual.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("dataCertificado").textContent =
+        "Emitido em " + new Date().toLocaleDateString("pt-BR");
+
+    window.print();
+}
+
+/* ==========================================
+   REINICIAR AVALIAÇÃO
+========================================== */
+
+function reiniciarAvaliacao() {
+
+    if (!confirm("Deseja reiniciar a avaliação? Todas as respostas serão apagadas.")) {
+        return;
+    }
+
+    finalizada = false;
+
+    document.getElementById("nomeAluno").value = "";
+
+    resultado.style.display = "none";
+    resultado.className = "";
+
+    document.getElementById("btnFinalizar").disabled = false;
+
+    renderizarQuestoes();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* ==========================================
+   EVENTOS
+========================================== */
+
+document.getElementById("btnFinalizar")
+    .addEventListener("click", finalizarAvaliacao);
+
+document.getElementById("btnReiniciar")
+    .addEventListener("click", reiniciarAvaliacao);
+
+document.getElementById("btnCertificado")
+    .addEventListener("click", emitirCertificado);
+
+/* INICIAR QUESTIONÁRIO */
+
+renderizarQuestoes();
+
+</script>
+
+</body>
+</html>
