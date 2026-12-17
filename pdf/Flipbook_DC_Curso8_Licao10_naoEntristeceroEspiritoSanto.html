@@ -1,0 +1,1587 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lição 10 — Não Entristecer o Espírito Santo | Ministério Atalaia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101d30;
+    --navy2: #1c3048;
+    --gold: #b89a60;
+    --gold-light: #ddc795;
+    --paper: #faf7ef;
+    --paper-dark: #eee7d8;
+    --ink: #30343b;
+    --muted: #77736b;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at center, #29394b 0%, #101a29 75%);
+    color: var(--ink);
+    font-family: "Montserrat", sans-serif;
+    overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+
+.topbar {
+    min-height: 65px;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(221,199,149,.25);
+    background: rgba(8,17,29,.75);
+}
+
+.brand {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.topbar small {
+    color: #c5c0b5;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ÁREA DO LIVRO */
+
+.viewer {
+    width: 100%;
+    min-height: calc(100vh - 125px);
+    padding: 30px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-shell {
+    width: min(900px, 100%);
+    height: min(690px, calc(100vh - 190px));
+    min-height: 480px;
+    position: relative;
+    padding: 12px;
+    border: 1px solid rgba(221,199,149,.5);
+    border-radius: 5px;
+    background: linear-gradient(135deg, #25384d, #0c1726);
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.5),
+        inset 0 0 0 3px rgba(255,255,255,.025),
+        inset 0 0 25px rgba(0,0,0,.5);
+}
+
+.book {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: inset 0 0 25px rgba(74,55,27,.12);
+}
+
+.page {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    position: absolute;
+    inset: 0;
+}
+
+.page.active {
+    display: block;
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: .45;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* CONTEÚDO DAS PÁGINAS */
+
+.page-inner {
+    height: 100%;
+    width: 100%;
+    padding: 42px 62px 35px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+    background:
+        linear-gradient(90deg, rgba(185,154,91,.055), transparent 12%, transparent 88%, rgba(185,154,91,.055)),
+        var(--paper);
+}
+
+.page-inner::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page-inner::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.page-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(184,154,96,.4);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.page-number span:last-child {
+    color: var(--gold);
+}
+
+.page h1,
+.page h2,
+.page h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--navy);
+    line-height: 1.13;
+}
+
+.page h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 600;
+    margin: 0 0 22px;
+}
+
+.page h2 {
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 600;
+    margin: 0 0 23px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(184,154,96,.55);
+}
+
+.page h3 {
+    font-size: 23px;
+    margin: 25px 0 12px;
+}
+
+.page p {
+    color: var(--ink);
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.95;
+    margin: 0 0 17px;
+    text-align: justify;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.page ul,
+.page ol {
+    margin: 15px 0 22px;
+    padding-left: 24px;
+}
+
+.page li {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.page strong {
+    color: var(--navy);
+}
+
+.eyebrow {
+    color: #9b7b40;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 3px;
+    margin: 20px 0 25px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.quote {
+    margin: 25px 0;
+    padding: 20px 24px;
+    background: #f0eadc;
+    border-left: 3px solid var(--gold);
+    color: #33465b;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+.quote small {
+    display: block;
+    margin-top: 12px;
+    color: #8c7041;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 1px;
+}
+
+.ref {
+    color: #92713a;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--gold);
+    cursor: pointer;
+}
+
+.ref:hover {
+    color: var(--navy);
+    border-bottom-style: solid;
+}
+
+.note {
+    margin: 20px 0;
+    padding: 18px 20px;
+    background: #f1ede4;
+    border: 1px solid #e2d7c1;
+    border-radius: 3px;
+}
+
+.note-title {
+    display: block;
+    color: #94733c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.note p {
+    margin: 0;
+}
+
+.number-list {
+    list-style: none;
+    padding: 0 !important;
+    counter-reset: item;
+}
+
+.number-list li {
+    counter-increment: item;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.number-list li::before {
+    content: counter(item, decimal-leading-zero);
+    flex: 0 0 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    color: #94733c;
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.page-footer {
+    margin-top: 30px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(184,154,96,.35);
+    text-align: center;
+    color: #958b79;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* CAPA */
+
+.cover {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px;
+    color: var(--gold-light);
+    background:
+        radial-gradient(circle at center, rgba(48,69,91,.65), transparent 65%),
+        linear-gradient(145deg, #1d3047, #091321);
+    border: 1px solid rgba(221,199,149,.5);
+    outline: 1px solid rgba(221,199,149,.2);
+    outline-offset: -10px;
+}
+
+.cover .ministry {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 55px;
+}
+
+.cover .ornament {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.cover .lesson {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c6b17e;
+}
+
+.cover h1 {
+    max-width: 650px;
+    color: #f3e8cf;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.02;
+    margin: 22px 0;
+    font-weight: 500;
+}
+
+.cover .subtitle {
+    max-width: 460px;
+    color: #d0c6b2;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.cover .bottom {
+    margin-top: 55px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b9a578;
+    text-transform: uppercase;
+}
+
+/* CONTROLES */
+
+.controls {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: rgba(8,17,29,.8);
+    border-top: 1px solid rgba(221,199,149,.2);
+}
+
+.control-btn {
+    border: 1px solid rgba(221,199,149,.5);
+    background: transparent;
+    color: var(--gold-light);
+    min-width: 42px;
+    height: 38px;
+    padding: 0 13px;
+    cursor: pointer;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.control-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.control-btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.counter {
+    color: #d6cbb6;
+    font-size: 10px;
+    letter-spacing: 2px;
+    min-width: 75px;
+    text-align: center;
+}
+
+.progress {
+    width: 110px;
+    height: 3px;
+    background: rgba(255,255,255,.15);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width .3s;
+}
+
+/* MODAL BÍBLICO */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    background: rgba(4,10,18,.85);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    width: min(650px, 100%);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.modal-header {
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--navy);
+    color: var(--gold-light);
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--gold-light);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+}
+
+.close-modal {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.verse-body {
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.verse-body p {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink);
+    margin-bottom: 15px;
+}
+
+.verse-body sup {
+    color: #9b7b40;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.verse-source {
+    padding: 12px 25px;
+    border-top: 1px solid #e3d9c7;
+    color: #8a7b61;
+    font-size: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .topbar small {
+        display: none;
+    }
+
+    .viewer {
+        min-height: calc(100vh - 125px);
+        padding: 12px 8px;
+    }
+
+    .book-shell {
+        height: calc(100vh - 155px);
+        min-height: 420px;
+        padding: 6px;
+    }
+
+    .page-inner {
+        padding: 26px 23px 35px;
+    }
+
+    .page h1 {
+        font-size: 34px;
+    }
+
+    .page h2 {
+        font-size: 29px;
+    }
+
+    .page h3 {
+        font-size: 21px;
+    }
+
+    .page p,
+    .page li {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .quote {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .cover {
+        padding: 25px;
+    }
+
+    .cover .ministry {
+        margin-bottom: 35px;
+        letter-spacing: 3px;
+    }
+
+    .cover h1 {
+        font-size: 39px;
+    }
+
+    .cover .subtitle {
+        font-size: 18px;
+    }
+
+    .controls {
+        gap: 7px;
+        padding: 10px 5px;
+    }
+
+    .control-btn {
+        min-width: 35px;
+        padding: 0 9px;
+    }
+
+    .progress {
+        width: 55px;
+    }
+}
+
+@media (max-height: 600px) and (min-width: 701px) {
+    .book-shell {
+        height: calc(100vh - 145px);
+        min-height: 400px;
+    }
+
+    .page-inner {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">Ministério Atalaia</div>
+    <small>Proclamando a Verdade. Formando Discípulos.</small>
+</header>
+
+<main class="viewer">
+
+<div class="book-shell">
+<div class="book" id="book">
+
+<!-- CAPA -->
+
+<section class="page active">
+    <div class="cover">
+        <div class="ministry">Ministério Atalaia</div>
+        <div class="ornament"></div>
+        <div class="lesson">Discipulado Cristão · Curso 8</div>
+        <h1>Não Entristecer o Espírito Santo</h1>
+        <div class="ornament"></div>
+        <div class="subtitle">
+            Uma vida de comunhão, obediência e sensibilidade à presença de Deus.
+        </div>
+        <div class="bottom">Lição 10 · Fundamentos da Fé</div>
+    </div>
+</section>
+
+<!-- PÁGINA 2 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Apresentação</span><span>02</span>
+    </div>
+
+    <div class="eyebrow">Objetivo da lição</div>
+    <h2>Uma vida sensível ao Espírito</h2>
+    <div class="gold-line"></div>
+
+    <p>
+        Esta lição tem como propósito compreender a advertência bíblica
+        sobre entristecer o Espírito Santo e reconhecer a importância
+        de uma vida conduzida pela Palavra de Deus.
+    </p>
+
+    <p>
+        O discípulo de Cristo não deve tratar sua comunhão com Deus
+        de maneira superficial. A presença do Espírito Santo exige
+        reverência, obediência e disposição para abandonar tudo aquilo
+        que não corresponde à vontade do Senhor.
+    </p>
+
+    <div class="quote">
+        “E não entristeçais o Espírito Santo de Deus...”
+        <small>Efésios 4:30</small>
+    </div>
+
+    <h3>Ao concluir esta lição, você deverá compreender:</h3>
+    <ul>
+        <li>O significado da advertência de Efésios 4:30.</li>
+        <li>A relação entre o comportamento cristão e a comunhão com Deus.</li>
+        <li>A importância da santidade e da obediência.</li>
+        <li>Como desenvolver uma vida sensível à direção do Espírito Santo.</li>
+    </ul>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 3 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Introdução</span><span>03</span>
+    </div>
+
+    <div class="eyebrow">Fundamento bíblico</div>
+    <h2>O Espírito Santo e a vida do discípulo</h2>
+
+    <p>
+        O Espírito Santo não é uma força impessoal. Ele é apresentado
+        nas Escrituras como aquele que ensina, guia, consola e conduz
+        o discípulo na verdade.
+    </p>
+
+    <p>
+        A vida cristã não consiste apenas em conhecer ensinamentos
+        bíblicos, mas em permitir que a Palavra transforme atitudes,
+        pensamentos, palavras e decisões.
+    </p>
+
+    <p>
+        Por isso, a advertência de Paulo em Efésios 4:30 está inserida
+        em um contexto de orientações práticas sobre a nova maneira
+        de viver daqueles que pertencem a Cristo.
+    </p>
+
+    <div class="note">
+        <span class="note-title">Leia nas Escrituras</span>
+        <p>
+            <a class="ref" data-ref="Efésios 4:17-32">Efésios 4:17-32</a>
+            — O apóstolo apresenta orientações sobre a conduta
+            daquele que foi renovado em Cristo.
+        </p>
+    </div>
+
+    <p>
+        A comunhão com Deus deve alcançar todas as áreas da existência.
+        Não há separação entre a fé professada e a maneira como
+        o cristão trata as pessoas, fala, age e escolhe.
+    </p>
+
+    <div class="page-footer">Fundamentos da Fé</div>
+</div>
+</section>
+
+<!-- PÁGINA 4 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Estudo bíblico · 01</span><span>04</span>
+    </div>
+
+    <div class="eyebrow">O texto principal</div>
+    <h2>O que significa entristecer o Espírito Santo?</h2>
+
+    <p>
+        A advertência de Paulo em
+        <a class="ref" data-ref="Efésios 4:30">Efésios 4:30</a>
+        revela que a maneira como o cristão vive possui relação
+        direta com sua comunhão com Deus.
+    </p>
+
+    <p>
+        O verbo entristecer comunica a ideia de causar tristeza.
+        O texto apresenta o Espírito Santo como uma Pessoa divina,
+        e não como uma influência impessoal que possa ser tratada
+        sem reverência.
+    </p>
+
+    <p>
+        O apóstolo não está ensinando que o cristão deve viver
+        dominado pelo medo, mas que precisa compreender a seriedade
+        de sua caminhada com Deus.
+    </p>
+
+    <div class="quote">
+        A presença do Espírito Santo deve produzir em nós reverência,
+        obediência e transformação.
+    </div>
+
+    <h3>Uma advertência dentro de um contexto</h3>
+
+    <p>
+        Nos versículos anteriores, Paulo trata de atitudes como
+        mentira, ira pecaminosa, palavras prejudiciais, amargura,
+        indignação, gritaria, blasfêmia e malícia.
+    </p>
+
+    <p>
+        Portanto, a advertência não deve ser isolada do contexto.
+        Ela está relacionada à maneira como o discípulo deve viver
+        depois de receber uma nova identidade em Cristo.
+    </p>
+
+    <div class="note">
+        <span class="note-title">Referência complementar</span>
+        <p><a class="ref" data-ref="Efésios 4:25-29">Efésios 4:25-29</a></p>
+    </div>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 5 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Estudo bíblico · 02</span><span>05</span>
+    </div>
+
+    <div class="eyebrow">A conduta cristã</div>
+    <h2>As atitudes que entristecem</h2>
+
+    <p>
+        O contexto de Efésios 4 apresenta comportamentos que não
+        correspondem à nova vida em Cristo. O discípulo é chamado
+        a abandonar práticas antigas e desenvolver uma conduta
+        coerente com o Evangelho.
+    </p>
+
+    <h3>1. A mentira</h3>
+    <p>
+        A verdade deve caracterizar os relacionamentos cristãos.
+        Mentir destrói a confiança, prejudica a comunhão e contradiz
+        a nova identidade daquele que pertence a Cristo.
+        <a class="ref" data-ref="Efésios 4:25">Efésios 4:25</a>.
+    </p>
+
+    <h3>2. A ira pecaminosa</h3>
+    <p>
+        O texto ensina que a ira não deve conduzir o cristão ao pecado.
+        A pessoa precisa tratar os conflitos sem permitir que o mal
+        encontre espaço em seu coração.
+        <a class="ref" data-ref="Efésios 4:26-27">Efésios 4:26-27</a>.
+    </p>
+
+    <h3>3. As palavras prejudiciais</h3>
+    <p>
+        A linguagem do discípulo deve contribuir para a edificação.
+        Palavras destrutivas, ofensivas e maliciosas não combinam
+        com a vida transformada por Deus.
+        <a class="ref" data-ref="Efésios 4:29">Efésios 4:29</a>.
+    </p>
+
+    <div class="page-footer">Fundamentos da Fé</div>
+</div>
+</section>
+
+<!-- PÁGINA 6 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Estudo bíblico · 03</span><span>06</span>
+    </div>
+
+    <div class="eyebrow">Transformação interior</div>
+    <h2>Abandonar a velha maneira de viver</h2>
+
+    <p>
+        O Evangelho não chama o ser humano apenas a modificar
+        comportamentos externos. A transformação alcança o interior,
+        renovando a maneira de pensar e de agir.
+    </p>
+
+    <p>
+        Em
+        <a class="ref" data-ref="Efésios 4:22-24">Efésios 4:22-24</a>,
+        Paulo apresenta a necessidade de abandonar o velho homem
+        e revestir-se do novo homem, criado segundo Deus.
+    </p>
+
+    <p>
+        Isso significa que o discípulo não deve justificar atitudes
+        pecaminosas com base em sua personalidade, passado ou
+        circunstâncias. A nova vida exige uma resposta prática
+        à obra de Deus.
+    </p>
+
+    <h3>Renovação da mente</h3>
+
+    <p>
+        A mudança de comportamento começa com a renovação interior.
+        O cristão precisa submeter seus pensamentos, desejos e
+        decisões à verdade das Escrituras.
+    </p>
+
+    <div class="quote">
+        A transformação cristã não é apenas uma aparência religiosa;
+        é uma nova maneira de viver diante de Deus.
+    </div>
+
+    <div class="note">
+        <span class="note-title">Leia também</span>
+        <p>
+            <a class="ref" data-ref="Romanos 12:1-2">Romanos 12:1-2</a>
+            ·
+            <a class="ref" data-ref="Colossenses 3:8-10">Colossenses 3:8-10</a>
+        </p>
+    </div>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 7 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Estudo bíblico · 04</span><span>07</span>
+    </div>
+
+    <div class="eyebrow">Santidade</div>
+    <h2>Uma vida que agrada a Deus</h2>
+
+    <p>
+        A santidade não é uma tentativa de conquistar o amor de Deus.
+        É uma resposta de amor, reverência e obediência daquele que
+        foi alcançado pela graça.
+    </p>
+
+    <p>
+        O discípulo é chamado a viver de maneira diferente,
+        permitindo que os princípios da Palavra orientem suas
+        escolhas e relacionamentos.
+    </p>
+
+    <h3>Santidade nas palavras</h3>
+    <p>
+        O cristão deve cuidar do que fala. A comunicação precisa
+        ser verdadeira, respeitosa e edificante.
+    </p>
+
+    <h3>Santidade nas atitudes</h3>
+    <p>
+        A fé deve ser demonstrada por meio de ações coerentes
+        com o caráter de Cristo.
+    </p>
+
+    <h3>Santidade nos relacionamentos</h3>
+    <p>
+        O perdão, a bondade e a compaixão devem substituir
+        a amargura, a malícia e a hostilidade.
+    </p>
+
+    <div class="quote">
+        “Sede santos, porque eu sou santo.”
+        <small><a class="ref" data-ref="1 Pedro 1:15-16">1 Pedro 1:15-16</a></small>
+    </div>
+
+    <div class="page-footer">Fundamentos da Fé</div>
+</div>
+</section>
+
+<!-- PÁGINA 8 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Estudo bíblico · 05</span><span>08</span>
+    </div>
+
+    <div class="eyebrow">A identidade do discípulo</div>
+    <h2>O selo do Espírito Santo</h2>
+
+    <p>
+        Efésios 4:30 também recorda uma verdade fundamental:
+        os cristãos foram selados para o dia da redenção.
+    </p>
+
+    <p>
+        O selo aponta para pertencimento e identificação.
+        O Espírito Santo está relacionado à segurança da promessa
+        de Deus e à identidade daqueles que estão em Cristo.
+    </p>
+
+    <p>
+        Essa verdade não deve ser usada como justificativa
+        para uma vida de desobediência. Pelo contrário, o fato
+        de pertencermos a Deus deve fortalecer nosso compromisso
+        com uma caminhada coerente com o Evangelho.
+    </p>
+
+    <div class="quote">
+        O pertencimento a Deus deve ser refletido na maneira
+        como vivemos diariamente.
+    </div>
+
+    <h3>Referências para aprofundamento</h3>
+    <ul>
+        <li><a class="ref" data-ref="Efésios 1:13-14">Efésios 1:13-14</a></li>
+        <li><a class="ref" data-ref="2 Coríntios 1:21-22">2 Coríntios 1:21-22</a></li>
+        <li><a class="ref" data-ref="Romanos 8:14-16">Romanos 8:14-16</a></li>
+    </ul>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 9 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Aplicação prática</span><span>09</span>
+    </div>
+
+    <div class="eyebrow">Vivendo a Palavra</div>
+    <h2>Como desenvolver uma vida sensível ao Espírito?</h2>
+
+    <p>
+        A sensibilidade espiritual não deve ser confundida
+        com emoções passageiras. Ela está relacionada a uma
+        disposição constante de ouvir, obedecer e submeter
+        a vida à Palavra de Deus.
+    </p>
+
+    <ol class="number-list">
+        <li>
+            <div>
+                <strong>Examine suas atitudes.</strong>
+                Reconheça comportamentos que precisam ser corrigidos
+                à luz das Escrituras.
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Cuide de suas palavras.</strong>
+                Procure falar aquilo que edifica e promove a verdade.
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Pratique o perdão.</strong>
+                Não alimente amargura, ressentimento ou malícia.
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Permaneça na Palavra.</strong>
+                Conheça as Escrituras e permita que elas orientem
+                suas decisões.
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Obedeça a Deus.</strong>
+                Transforme o conhecimento bíblico em prática diária.
+            </div>
+        </li>
+    </ol>
+
+    <div class="note">
+        <span class="note-title">Para meditar</span>
+        <p>
+            <a class="ref" data-ref="Gálatas 5:16">Gálatas 5:16</a>
+            ·
+            <a class="ref" data-ref="Gálatas 5:22-25">Gálatas 5:22-25</a>
+        </p>
+    </div>
+
+    <div class="page-footer">Fundamentos da Fé</div>
+</div>
+</section>
+
+<!-- PÁGINA 10 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Restauração</span><span>10</span>
+    </div>
+
+    <div class="eyebrow">Arrependimento e perdão</div>
+    <h2>Quando reconhecemos nossos erros</h2>
+
+    <p>
+        O discípulo não é alguém que nunca falha, mas alguém
+        que não deve tratar o pecado com indiferença.
+        Quando reconhece uma atitude contrária à Palavra,
+        precisa responder com arrependimento sincero.
+    </p>
+
+    <p>
+        O arrependimento envolve reconhecer o erro, abandonar
+        a prática pecaminosa e voltar-se para Deus.
+    </p>
+
+    <p>
+        A confissão não é uma formalidade. Ela expressa
+        humildade diante do Senhor e disposição para viver
+        segundo sua vontade.
+    </p>
+
+    <div class="quote">
+        “Se confessarmos os nossos pecados, ele é fiel e justo
+        para nos perdoar os pecados...”
+        <small><a class="ref" data-ref="1 João 1:9">1 João 1:9</a></small>
+    </div>
+
+    <h3>Não permaneça na prática do erro</h3>
+
+    <p>
+        A graça de Deus não deve ser transformada em desculpa
+        para continuar no pecado. Ela nos conduz ao arrependimento
+        e a uma vida de transformação.
+    </p>
+
+    <div class="note">
+        <span class="note-title">Leia também</span>
+        <p>
+            <a class="ref" data-ref="Provérbios 28:13">Provérbios 28:13</a>
+            ·
+            <a class="ref" data-ref="Atos 3:19">Atos 3:19</a>
+        </p>
+    </div>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 11 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Síntese da lição</span><span>11</span>
+    </div>
+
+    <div class="eyebrow">O que aprendemos</div>
+    <h2>Uma caminhada de obediência</h2>
+
+    <p>
+        A advertência de Efésios 4:30 deve conduzir o discípulo
+        a uma reflexão séria sobre sua maneira de viver.
+    </p>
+
+    <p>
+        O Espírito Santo é apresentado nas Escrituras como
+        aquele que habita no cristão e o conduz à verdade.
+        Por isso, a vida do discípulo deve demonstrar coerência
+        com a fé que professa.
+    </p>
+
+    <p>
+        Abandonar a mentira, controlar a ira, cuidar das palavras,
+        rejeitar a malícia e cultivar o perdão são atitudes
+        que fazem parte da nova maneira de viver em Cristo.
+    </p>
+
+    <div class="note">
+        <span class="note-title">Guarde esta verdade</span>
+        <p>
+            Não basta conhecer a vontade de Deus. É necessário
+            permitir que essa verdade transforme nossa conduta.
+        </p>
+    </div>
+
+    <h3>Textos fundamentais da lição</h3>
+    <ul>
+        <li><a class="ref" data-ref="Efésios 4:17-32">Efésios 4:17-32</a></li>
+        <li><a class="ref" data-ref="Romanos 12:1-2">Romanos 12:1-2</a></li>
+        <li><a class="ref" data-ref="Gálatas 5:16-25">Gálatas 5:16-25</a></li>
+        <li><a class="ref" data-ref="1 João 1:9">1 João 1:9</a></li>
+    </ul>
+
+    <div class="page-footer">Fundamentos da Fé</div>
+</div>
+</section>
+
+<!-- PÁGINA 12 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Reflexão pessoal</span><span>12</span>
+    </div>
+
+    <div class="eyebrow">Examine sua caminhada</div>
+    <h2>Aplicação pessoal</h2>
+
+    <p>
+        A Palavra de Deus não foi dada apenas para ser estudada,
+        mas também para orientar a vida. Reserve um momento
+        para refletir honestamente sobre sua caminhada cristã.
+    </p>
+
+    <h3>Perguntas para reflexão</h3>
+
+    <ol>
+        <li>Minhas palavras têm edificado ou prejudicado outras pessoas?</li>
+        <li>Tenho permitido que a ira e a amargura dominem minhas atitudes?</li>
+        <li>Existe alguma prática que preciso abandonar?</li>
+        <li>Tenho buscado obedecer à Palavra de Deus diariamente?</li>
+        <li>Minha conduta demonstra a transformação que professo?</li>
+    </ol>
+
+    <div class="quote">
+        A comunhão com Deus deve ser refletida em uma vida
+        de verdade, amor, santidade e obediência.
+    </div>
+
+    <p>
+        Ore, examine seu coração e coloque diante do Senhor
+        as áreas que precisam de transformação.
+    </p>
+
+    <div class="page-footer">Ministério Atalaia</div>
+</div>
+</section>
+
+<!-- PÁGINA 13 -->
+
+<section class="page">
+<div class="page-inner">
+    <div class="page-number">
+        <span>Encerramento</span><span>13</span>
+    </div>
+
+    <div class="eyebrow">Conclusão</div>
+    <h2>Não entristeçais o Espírito Santo</h2>
+
+    <p>
+        A advertência de Efésios 4:30 nos chama a viver
+        com responsabilidade espiritual. O discípulo pertence
+        a Deus e deve demonstrar essa identidade por meio
+        de atitudes que estejam de acordo com a Palavra.
+    </p>
+
+    <p>
+        Que cada área da nossa vida seja colocada diante
+        do Senhor: pensamentos, palavras, relacionamentos,
+        decisões e comportamentos.
+    </p>
+
+    <p>
+        Que o conhecimento desta lição não permaneça apenas
+        na memória, mas produza uma resposta prática de
+        arrependimento, santidade e obediência.
+    </p>
+
+    <div class="quote">
+        Uma vida conduzida pelo Espírito Santo é uma vida
+        que busca agradar a Deus em todas as coisas.
+    </div>
+
+    <div class="page-footer">Proclamando a Verdade. Formando Discípulos.</div>
+</div>
+</section>
+
+<!-- CONTRACAPA -->
+
+<section class="page">
+    <div class="cover">
+        <div class="ministry">Ministério Atalaia</div>
+        <div class="ornament"></div>
+        <div class="lesson">Discipulado Cristão</div>
+        <h1>Proclamando a Verdade.<br>Formando Discípulos.</h1>
+        <div class="ornament"></div>
+        <div class="subtitle">
+            “E não entristeçais o Espírito Santo de Deus...”
+        </div>
+        <div class="bottom">Efésios 4:30</div>
+    </div>
+</section>
+
+</div>
+</div>
+</main>
+
+<!-- CONTROLES -->
+
+<nav class="controls" aria-label="Navegação do flipbook">
+    <button class="control-btn" id="prev" aria-label="Página anterior">‹</button>
+
+    <span class="counter" id="counter">1 / 14</span>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <button class="control-btn" id="next" aria-label="Próxima página">›</button>
+    <button class="control-btn" id="fullscreen" title="Tela cheia">⛶</button>
+</nav>
+
+<!-- MODAL DAS REFERÊNCIAS -->
+
+<div class="modal" id="verseModal" role="dialog" aria-modal="true" aria-labelledby="verseTitle">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="verseTitle">Referência bíblica</h3>
+            <button class="close-modal" id="closeModal" aria-label="Fechar">×</button>
+        </div>
+
+        <div class="verse-body" id="verseBody">
+            <p>Carregando texto bíblico...</p>
+        </div>
+
+        <div class="verse-source">
+            Texto bíblico — Almeida Revista e Corrigida, ARC 1911.
+        </div>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   NAVEGAÇÃO DO FLIPBOOK
+===================================================== */
+
+const pages = Array.from(document.querySelectorAll(".page"));
+const counter = document.getElementById("counter");
+const progressBar = document.getElementById("progressBar");
+const prevButton = document.getElementById("prev");
+const nextButton = document.getElementById("next");
+
+let currentPage = 0;
+
+function showPage(index) {
+    if (index < 0 || index >= pages.length) return;
+
+    pages.forEach((page, i) => {
+        page.classList.toggle("active", i === index);
+    });
+
+    currentPage = index;
+
+    const current = index + 1;
+    counter.textContent = `${current} / ${pages.length}`;
+
+    progressBar.style.width =
+        `${(current / pages.length) * 100}%`;
+
+    prevButton.disabled = index === 0;
+    nextButton.disabled = index === pages.length - 1;
+
+    const activeContent = pages[index].querySelector(".page-inner");
+    if (activeContent) {
+        activeContent.scrollTop = 0;
+    }
+}
+
+function nextPage() {
+    showPage(currentPage + 1);
+}
+
+function previousPage() {
+    showPage(currentPage - 1);
+}
+
+prevButton.addEventListener("click", previousPage);
+nextButton.addEventListener("click", nextPage);
+
+document.addEventListener("keydown", event => {
+    if (document.getElementById("verseModal").classList.contains("open")) {
+        if (event.key === "Escape") closeVerseModal();
+        return;
+    }
+
+    if (event.key === "ArrowRight" || event.key === "PageDown") {
+        nextPage();
+    }
+
+    if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        previousPage();
+    }
+});
+
+/* GESTO DE TOQUE NO CELULAR */
+
+let touchStartX = 0;
+
+document.getElementById("book").addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+document.getElementById("book").addEventListener("touchend", event => {
+    const touchEndX = event.changedTouches[0].screenX;
+    const difference = touchEndX - touchStartX;
+
+    if (Math.abs(difference) < 65) return;
+
+    if (difference < 0) {
+        nextPage();
+    } else {
+        previousPage();
+    }
+}, { passive: true });
+
+/* TELA CHEIA */
+
+document.getElementById("fullscreen").addEventListener("click", async () => {
+    const element = document.querySelector(".book-shell");
+
+    try {
+        if (!document.fullscreenElement) {
+            await element.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.error("Não foi possível ativar a tela cheia:", error);
+    }
+});
+
+/* =====================================================
+   REFERÊNCIAS BÍBLICAS — API
+===================================================== */
+
+const bookNames = {
+    "Gênesis": "Genesis",
+    "Êxodo": "Exodus",
+    "Levítico": "Leviticus",
+    "Números": "Numbers",
+    "Deuteronômio": "Deuteronomy",
+    "Josué": "Joshua",
+    "Juízes": "Judges",
+    "Rute": "Ruth",
+    "1 Samuel": "1 Samuel",
+    "2 Samuel": "2 Samuel",
+    "1 Reis": "1 Kings",
+    "2 Reis": "2 Kings",
+    "1 Crônicas": "1 Chronicles",
+    "2 Crônicas": "2 Chronicles",
+    "Esdras": "Ezra",
+    "Neemias": "Nehemiah",
+    "Ester": "Esther",
+    "Jó": "Job",
+    "Salmos": "Psalms",
+    "Provérbios": "Proverbs",
+    "Eclesiastes": "Ecclesiastes",
+    "Cânticos": "Song of Solomon",
+    "Isaías": "Isaiah",
+    "Jeremias": "Jeremiah",
+    "Lamentações": "Lamentations",
+    "Ezequiel": "Ezekiel",
+    "Daniel": "Daniel",
+    "Oséias": "Hosea",
+    "Joel": "Joel",
+    "Amós": "Amos",
+    "Obadias": "Obadiah",
+    "Jonas": "Jonah",
+    "Miquéias": "Micah",
+    "Naum": "Nahum",
+    "Habacuque": "Habakkuk",
+    "Sofonias": "Zephaniah",
+    "Ageu": "Haggai",
+    "Zacarias": "Zechariah",
+    "Malaquias": "Malachi",
+    "Mateus": "Matthew",
+    "Marcos": "Mark",
+    "Lucas": "Luke",
+    "João": "John",
+    "Atos": "Acts",
+    "Romanos": "Romans",
+    "1 Coríntios": "1 Corinthians",
+    "2 Coríntios": "2 Corinthians",
+    "Gálatas": "Galatians",
+    "Efésios": "Ephesians",
+    "Filipenses": "Philippians",
+    "Colossenses": "Colossians",
+    "1 Tessalonicenses": "1 Thessalonians",
+    "2 Tessalonicenses": "2 Thessalonians",
+    "1 Timóteo": "1 Timothy",
+    "2 Timóteo": "2 Timothy",
+    "Tito": "Titus",
+    "Filemom": "Philemon",
+    "Hebreus": "Hebrews",
+    "Tiago": "James",
+    "1 Pedro": "1 Peter",
+    "2 Pedro": "2 Peter",
+    "1 João": "1 John",
+    "2 João": "2 John",
+    "3 João": "3 John",
+    "Judas": "Jude",
+    "Apocalipse": "Revelation"
+};
+
+const verseModal = document.getElementById("verseModal");
+const verseTitle = document.getElementById("verseTitle");
+const verseBody = document.getElementById("verseBody");
+
+function normalizeReference(reference) {
+    const names = Object.keys(bookNames)
+        .sort((a, b) => b.length - a.length);
+
+    for (const name of names) {
+        if (reference.startsWith(name + " ")) {
+            const passage = reference.slice(name.length).trim();
+            return `${bookNames[name]} ${passage}`;
+        }
+    }
+
+    return reference;
+}
+
+async function openVerse(reference) {
+    verseModal.classList.add("open");
+    verseTitle.textContent = reference;
+    verseBody.innerHTML = "<p>Carregando texto bíblico...</p>";
+
+    const apiReference = normalizeReference(reference);
+
+    try {
+        const url =
+            "https://bible-api.com/" +
+            encodeURIComponent(apiReference) +
+            "?translation=arc1911";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Não foi possível consultar a referência.");
+        }
+
+        const data = await response.json();
+
+        if (!data.verses || data.verses.length === 0) {
+            throw new Error("Nenhum versículo foi encontrado.");
+        }
+
+        verseBody.innerHTML = "";
+
+        data.verses.forEach(verse => {
+            const paragraph = document.createElement("p");
+            const number = document.createElement("sup");
+
+            number.textContent = verse.verse;
+            paragraph.appendChild(number);
+            paragraph.appendChild(
+                document.createTextNode(" " + verse.text.trim())
+            );
+
+            verseBody.appendChild(paragraph);
+        });
+
+    } catch (error) {
+        verseBody.innerHTML = `
+            <p>Não foi possível carregar o texto bíblico neste momento.</p>
+            <p>Verifique sua conexão com a internet e tente novamente.</p>
+            <p><strong>Referência:</strong> ${reference}</p>
+        `;
+    }
+}
+
+document.addEventListener("click", event => {
+    const reference = event.target.closest(".ref");
+
+    if (!reference) return;
+
+    event.preventDefault();
+
+    const referenceText = reference.dataset.ref;
+
+    if (referenceText) {
+        openVerse(referenceText);
+    }
+});
+
+function closeVerseModal() {
+    verseModal.classList.remove("open");
+}
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeVerseModal);
+
+verseModal.addEventListener("click", event => {
+    if (event.target === verseModal) {
+        closeVerseModal();
+    }
+});
+
+/* INICIALIZAÇÃO */
+
+showPage(0);
+</script>
+
+</body>
+</html>

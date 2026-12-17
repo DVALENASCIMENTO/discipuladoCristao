@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Avaliação — Lição 10 | Ministério Atalaia</title>
+
+<style>
+:root {
+    --navy: #12233e;
+    --navy-light: #203958;
+    --gold: #b6975c;
+    --cream: #f7f3e9;
+    --text: #283449;
+    --muted: #748093;
+    --border: #e5e0d5;
+    --green: #276449;
+    --red: #a13d3d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf0f4;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+header {
+    background: linear-gradient(135deg, #101e35, #263f60);
+    color: white;
+    text-align: center;
+    padding: 38px 20px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.brand {
+    color: #dfc58f;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+header h1 {
+    font: bold clamp(27px, 4vw, 39px) Georgia, serif;
+    margin: 13px 0 7px;
+}
+
+header p {
+    margin: 0;
+    color: #dce4ed;
+}
+
+.container {
+    width: min(920px, calc(100% - 30px));
+    margin: 30px auto;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e0e4e9;
+    border-radius: 12px;
+    padding: clamp(20px, 4vw, 36px);
+    box-shadow: 0 12px 35px #14253d0d;
+}
+
+.lesson-title {
+    font: bold 27px Georgia, serif;
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+
+.description {
+    color: #5e6877;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.metric {
+    text-align: center;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 15px 8px;
+    border-radius: 8px;
+}
+
+.metric strong {
+    display: block;
+    color: var(--navy);
+    font: bold 27px Georgia, serif;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.name-label {
+    display: block;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+#studentName {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd2dc;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+}
+
+#studentName:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px #b6975c22;
+}
+
+.progress-area {
+    margin: 25px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #e9edf1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    transition: width .25s;
+}
+
+.question {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question:last-child {
+    border-bottom: none;
+}
+
+.question-title {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 13px;
+}
+
+.question-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-right: 7px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 14px;
+    border: 1px solid #e3e7ec;
+    border-radius: 7px;
+    margin: 7px 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover {
+    background: #faf8f2;
+    border-color: var(--gold);
+}
+
+.option input {
+    margin-top: 5px;
+    accent-color: var(--navy);
+}
+
+.option span {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--navy-light);
+}
+
+.btn-secondary {
+    background: #e9edf2;
+    color: var(--navy);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#result {
+    display: none;
+    margin-top: 28px;
+}
+
+.result-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.result-box h2 {
+    color: var(--navy);
+    font: bold 27px Georgia, serif;
+    margin: 0;
+}
+
+.score {
+    font: bold 42px Georgia, serif;
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.approved {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.failed {
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* CERTIFICADO */
+
+#certificate {
+    display: none;
+    max-width: 900px;
+    min-height: 530px;
+    margin: 30px auto;
+    padding: 45px;
+    text-align: center;
+    position: relative;
+    background: #fffdf7;
+    color: var(--navy);
+    border: 10px double var(--gold);
+}
+
+#certificate::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #d8c69e;
+    pointer-events: none;
+}
+
+.cert-brand {
+    color: #947440;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 5px;
+}
+
+.cert-title {
+    font: bold 43px Georgia, serif;
+    margin: 35px 0 5px;
+}
+
+.cert-subtitle {
+    color: #947440;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.cert-text {
+    font: 18px/1.8 Georgia, serif;
+    max-width: 650px;
+    margin: 18px auto;
+}
+
+.cert-name {
+    display: inline-block;
+    font: italic bold 35px Georgia, serif;
+    border-bottom: 1px solid var(--gold);
+    padding: 8px 35px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.cert-course {
+    font-weight: bold;
+    color: #947440;
+}
+
+.cert-score {
+    font: bold 19px Georgia, serif;
+    margin-top: 20px;
+}
+
+.cert-signatures {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 65px;
+}
+
+.signature {
+    width: 260px;
+    border-top: 1px solid #a99978;
+    padding-top: 10px;
+    font: 14px Georgia, serif;
+}
+
+.signature strong {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7d8794;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+    #certificate {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .cert-title {
+        font-size: 30px;
+    }
+
+    .cert-name {
+        font-size: 25px;
+        padding: 8px;
+    }
+
+    .cert-signatures {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 35px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    header,
+    .container,
+    footer {
+        display: none !important;
+    }
+
+    #certificate {
+        display: block !important;
+        width: 100%;
+        max-width: none;
+        min-height: 180mm;
+        margin: 0;
+        border: 10px double var(--gold);
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Ministério Atalaia</div>
+    <h1>Questionário de Avaliação</h1>
+    <p>Discipulado Cristão · O Espírito Santo na Vida do Discípulo</p>
+</header>
+
+<main class="container">
+
+<section class="panel">
+
+    <h2 class="lesson-title">
+        Lição 10 — Não Entristecer o Espírito Santo
+    </h2>
+
+    <p class="description">
+        Avaliação de aprendizagem. Responda às 40 questões.
+        É necessário alcançar pelo menos 70% de aproveitamento
+        para receber o certificado.
+    </p>
+
+    <div class="metrics">
+        <div class="metric">
+            <strong>40</strong>
+            <span>Questões</span>
+        </div>
+
+        <div class="metric">
+            <strong>70%</strong>
+            <span>Aprovação</span>
+        </div>
+
+        <div class="metric">
+            <strong>28</strong>
+            <span>Acertos mínimos</span>
+        </div>
+    </div>
+
+    <label class="name-label" for="studentName">
+        Nome completo do aluno
+    </label>
+
+    <input
+        type="text"
+        id="studentName"
+        placeholder="Digite seu nome completo"
+        maxlength="100"
+        autocomplete="name"
+        required
+    >
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span>Progresso</span>
+            <span id="progressText">0 de 40 respondidas</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <form id="quizForm">
+
+        <div id="questions"></div>
+
+        <div class="actions">
+            <button class="btn-primary" type="submit">
+                Finalizar avaliação
+            </button>
+
+            <button class="btn-secondary" type="button" id="clearBtn">
+                Reiniciar questionário
+            </button>
+        </div>
+
+    </form>
+
+    <div id="result" aria-live="polite">
+
+        <div class="result-box">
+
+            <h2>Resultado da avaliação</h2>
+
+            <div class="score" id="scoreText"></div>
+
+            <p id="statusText"></p>
+
+            <p id="resultDetail"></p>
+
+            <div class="actions">
+
+                <button
+                    class="btn-primary"
+                    type="button"
+                    id="printCertBtn"
+                    style="display:none"
+                >
+                    Imprimir certificado
+                </button>
+
+                <button
+                    class="btn-secondary"
+                    type="button"
+                    id="reviewBtn"
+                >
+                    Ver questionário
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="certificate">
+
+    <div class="cert-brand">MINISTÉRIO ATALAIA</div>
+
+    <h1 class="cert-title">Certificado</h1>
+
+    <div class="cert-subtitle">De conclusão de avaliação</div>
+
+    <p class="cert-text" style="margin-top:40px">
+        Certificamos que
+    </p>
+
+    <div class="cert-name" id="certStudentName"></div>
+
+    <p class="cert-text">
+        concluiu com aproveitamento satisfatório a avaliação da
+        lição:
+    </p>
+
+    <p class="cert-text cert-course">
+        NÃO ENTRISTECER O ESPÍRITO SANTO
+    </p>
+
+    <p class="cert-text">
+        integrante do curso
+        <strong>O Espírito Santo na Vida do Discípulo</strong>,
+        demonstrando aproveitamento igual ou superior a 70%.
+    </p>
+
+    <div class="cert-score" id="certScore"></div>
+
+    <div class="cert-signatures">
+
+        <div class="signature">
+            <strong>Ministério Atalaia</strong>
+            Proclamando a Verdade. Formando Discípulos.
+        </div>
+
+        <div class="signature">
+            <strong>Diego Nascimento</strong>
+            Pastor Evangelista
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    MINISTÉRIO ATALAIA · Proclamando a Verdade. Formando Discípulos.
+</footer>
+
+<script>
+
+/* =====================================================
+   BANCO DE QUESTÕES — EXATAMENTE 40 QUESTÕES
+===================================================== */
+
+const questions = [
+
+{
+q:"Qual é a orientação de Efésios 4:30?",
+a:[
+"Não entristecer o Espírito Santo de Deus",
+"Não falar com outras pessoas",
+"Não trabalhar aos sábados",
+"Não fazer perguntas"
+],
+c:0
+},
+
+{
+q:"Segundo Efésios 4:30, os cristãos foram selados para:",
+a:[
+"Uma posição de destaque",
+"O dia da redenção",
+"Uma vida sem dificuldades",
+"Receber reconhecimento humano"
+],
+c:1
+},
+
+{
+q:"O que significa entristecer o Espírito Santo no contexto da vida cristã?",
+a:[
+"Sentir tristeza diante de uma dificuldade",
+"Viver de modo contrário à vontade e ao caráter de Deus",
+"Ter dúvidas sinceras",
+"Sentir cansaço físico"
+],
+c:1
+},
+
+{
+q:"Qual prática Efésios 4:25 orienta abandonar?",
+a:[
+"A mentira",
+"A oração",
+"A gratidão",
+"A bondade"
+],
+c:0
+},
+
+{
+q:"De acordo com Efésios 4:25, devemos:",
+a:[
+"Falar a verdade uns com os outros",
+"Esconder sempre nossos sentimentos",
+"Evitar toda conversa",
+"Responder com ira"
+],
+c:0
+},
+
+{
+q:"Efésios 4:26 ensina que podemos irar-nos, mas não devemos:",
+a:[
+"Conversar",
+"Pecar",
+"Orar",
+"Pedir perdão"
+],
+c:1
+},
+
+{
+q:"Segundo Efésios 4:27, não devemos dar lugar a:",
+a:[
+"Deus",
+"O próximo",
+"O diabo",
+"A esperança"
+],
+c:2
+},
+
+{
+q:"Qual orientação de Efésios 4:28 substitui a prática do furto?",
+a:[
+"Trabalhar honestamente e repartir com quem necessita",
+"Acumular tudo para si",
+"Evitar qualquer trabalho",
+"Tomar emprestado sem devolver"
+],
+c:0
+},
+
+{
+q:"Que tipo de palavra Efésios 4:29 orienta a evitar?",
+a:[
+"A palavra que edifica",
+"A palavra de gratidão",
+"A palavra torpe",
+"A palavra verdadeira"
+],
+c:2
+},
+
+{
+q:"De acordo com Efésios 4:29, nossas palavras devem:",
+a:[
+"Destruir a reputação",
+"Transmitir graça aos que ouvem",
+"Provocar discussões",
+"Exaltar quem fala"
+],
+c:1
+},
+
+{
+q:"Qual atitude é incompatível com Efésios 4:31?",
+a:[
+"Bondade",
+"Misericórdia",
+"Amargura",
+"Perdão"
+],
+c:2
+},
+
+{
+q:"Efésios 4:31 orienta afastar:",
+a:[
+"Amargura, ira, gritaria e malícia",
+"Toda alegria",
+"Toda comunhão",
+"Toda esperança"
+],
+c:0
+},
+
+{
+q:"Segundo Efésios 4:32, devemos ser uns para com os outros:",
+a:[
+"Indiferentes e distantes",
+"Benignos, compassivos e perdoados",
+"Competitivos e orgulhosos",
+"Rigorosos e vingativos"
+],
+c:1
+},
+
+{
+q:"Qual é o modelo de perdão apresentado em Efésios 4:32?",
+a:[
+"Perdoar como Deus nos perdoou em Cristo",
+"Perdoar somente quando houver recompensa",
+"Perdoar apenas pessoas próximas",
+"Perdoar mantendo a vingança"
+],
+c:0
+},
+
+{
+q:"O selo do Espírito Santo aponta para:",
+a:[
+"Uma posição social",
+"A pertença a Deus e o dia da redenção",
+"A ausência de dificuldades",
+"Um título ministerial"
+],
+c:1
+},
+
+{
+q:"Qual passagem apresenta o fruto do Espírito?",
+a:[
+"Gálatas 5:22–23",
+"Gênesis 1:1",
+"Êxodo 20:1–3",
+"Josué 1:9"
+],
+c:0
+},
+
+{
+q:"Qual destas atitudes faz parte do fruto do Espírito?",
+a:[
+"Inveja",
+"Paz",
+"Vingança",
+"Vaidade"
+],
+c:1
+},
+
+{
+q:"Em Gálatas 5:16, a orientação é:",
+a:[
+"Andar no Espírito",
+"Viver segundo a própria vontade",
+"Buscar reconhecimento",
+"Evitar a Palavra"
+],
+c:0
+},
+
+{
+q:"Qual prática contribui para uma vida sensível à direção do Espírito Santo?",
+a:[
+"Negligenciar a Palavra",
+"Cultivar oração e obediência",
+"Alimentar ressentimentos",
+"Justificar o pecado"
+],
+c:1
+},
+
+{
+q:"Quando o discípulo percebe que pecou, deve:",
+a:[
+"Esconder e persistir no erro",
+"Arrepender-se e buscar a Deus",
+"Culpar outras pessoas",
+"Desistir imediatamente da fé"
+],
+c:1
+},
+
+{
+q:"O arrependimento bíblico envolve:",
+a:[
+"Apenas remorso momentâneo",
+"Mudança de mente e direção, voltando-se para Deus",
+"Somente sentir vergonha",
+"Transferir a responsabilidade"
+],
+c:1
+},
+
+{
+q:"Qual atitude é coerente com uma vida que busca agradar ao Espírito Santo?",
+a:[
+"Perdoar e buscar reconciliação",
+"Guardar mágoa",
+"Mentir para evitar consequências",
+"Falar para ferir"
+],
+c:0
+},
+
+{
+q:"Por que o cuidado com as palavras é importante?",
+a:[
+"Porque palavras podem edificar ou ferir",
+"Porque toda opinião deve ser imposta",
+"Porque o silêncio resolve todos os conflitos",
+"Porque palavras não têm consequências"
+],
+c:0
+},
+
+{
+q:"Qual atitude contraria Efésios 4:25–32?",
+a:[
+"Verdade",
+"Generosidade",
+"Maledicência e ira persistente",
+"Compaixão"
+],
+c:2
+},
+
+{
+q:"O que significa praticar a verdade em amor?",
+a:[
+"Falar com honestidade e consideração",
+"Dizer tudo sem pensar no próximo",
+"Evitar qualquer correção",
+"Concordar com tudo"
+],
+c:0
+},
+
+{
+q:"Qual deve ser a resposta cristã diante de uma ofensa?",
+a:[
+"Vingança imediata",
+"Amargura permanente",
+"Agir com perdão e graça",
+"Espalhar a ofensa"
+],
+c:2
+},
+
+{
+q:"Qual atitude promove a edificação da comunidade?",
+a:[
+"Gritaria e insultos",
+"Palavras que comunicam graça",
+"Mentira conveniente",
+"Ressentimento cultivado"
+],
+c:1
+},
+
+{
+q:"A orientação de não entristecer o Espírito Santo ensina que:",
+a:[
+"A conduta diária do cristão importa diante de Deus",
+"A fé não tem relação com comportamento",
+"Somente líderes precisam obedecer",
+"O perdão não é necessário"
+],
+c:0
+},
+
+{
+q:"Qual é a relação entre santidade e a ação do Espírito Santo?",
+a:[
+"A santidade é uma resposta de vida à obra de Deus",
+"Santidade significa nunca precisar de arrependimento",
+"Santidade é apenas aparência exterior",
+"Santidade dispensa a graça"
+],
+c:0
+},
+
+{
+q:"Qual atitude demonstra humildade diante de uma correção bíblica?",
+a:[
+"Rejeitar toda orientação",
+"Ouvir, examinar as Escrituras e corrigir a conduta",
+"Atacar quem aconselhou",
+"Fingir que nada aconteceu"
+],
+c:1
+},
+
+{
+q:"Em vez de usar palavras destrutivas, o discípulo deve:",
+a:[
+"Falar o que edifica conforme a necessidade",
+"Responder sempre com ironia",
+"Humilhar quem discorda",
+"Espalhar comentários"
+],
+c:0
+},
+
+{
+q:"Qual é uma consequência de alimentar a amargura?",
+a:[
+"Favorecer relacionamentos saudáveis",
+"Prejudicar a comunhão e as atitudes",
+"Produzir automaticamente perdão",
+"Tornar a pessoa mais compassiva"
+],
+c:1
+},
+
+{
+q:"O que a lembrança do perdão recebido de Deus deve produzir?",
+a:[
+"Disposição para perdoar o próximo",
+"Orgulho espiritual",
+"Indiferença ao sofrimento alheio",
+"Desejo de vingança"
+],
+c:0
+},
+
+{
+q:"Qual atitude demonstra obediência diária ao Espírito?",
+a:[
+"Examinar atitudes à luz da Palavra e obedecer",
+"Agir por impulso",
+"Ignorar a consciência",
+"Adiar sempre o arrependimento"
+],
+c:0
+},
+
+{
+q:"Efésios 4:30 está ligado ao contexto de:",
+a:[
+"Renovação da conduta e dos relacionamentos",
+"Regras de alimentação",
+"Construção do templo",
+"Viagens missionárias de Paulo"
+],
+c:0
+},
+
+{
+q:"Qual é a atitude correta quando nossas palavras ferem alguém?",
+a:[
+"Negar o ocorrido",
+"Reconhecer o erro, pedir perdão e reparar o dano",
+"Culpar quem ouviu",
+"Repetir a ofensa"
+],
+c:1
+},
+
+{
+q:"O discípulo deve tratar o próximo com:",
+a:[
+"Bondade e compaixão",
+"Desprezo e hostilidade",
+"Inveja e competição",
+"Indiferença deliberada"
+],
+c:0
+},
+
+{
+q:"Qual opção resume melhor a aplicação prática desta lição?",
+a:[
+"Viver de modo coerente com a presença do Espírito, abandonando práticas que ferem e edificando o próximo",
+"Separar a fé da vida diária",
+"Buscar apenas conhecimento sem mudança",
+"Obedecer somente quando for conveniente"
+],
+c:0
+},
+
+{
+q:"Qual deve ser o propósito de avaliar a própria conduta à luz desta lição?",
+a:[
+"Acumular méritos humanos",
+"Crescer em obediência, santidade e comunhão com Deus",
+"Comparar-se com outros cristãos",
+"Buscar aprovação pública"
+],
+c:1
+}
+
+];
+
+
+/* =====================================================
+   RENDERIZAÇÃO DAS QUESTÕES
+===================================================== */
+
+const form = document.getElementById("quizForm");
+const questionsContainer = document.getElementById("questions");
+
+function renderQuestions() {
+
+    questionsContainer.innerHTML = questions.map((question, index) => {
+
+        return `
+            <div class="question">
+
+                <p class="question-title">
+                    <span class="question-number">
+                        QUESTÃO ${String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    ${question.q}
+                </p>
+
+                ${question.a.map((answer, alternative) => {
+
+                    return `
+                        <label class="option">
+
+                            <input
+                                type="radio"
+                                name="q${index}"
+                                value="${alternative}"
+                            >
+
+                            <span>
+                                <strong>${String.fromCharCode(65 + alternative)})</strong>
+                                ${answer}
+                            </span>
+
+                        </label>
+                    `;
+
+                }).join("")}
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+renderQuestions();
+
+
+/* =====================================================
+   CONTROLE DE PROGRESSO
+===================================================== */
+
+function updateProgress() {
+
+    const answered = questions.filter((question, index) => {
+
+        return form.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+    }).length;
+
+    document.getElementById("progressText").textContent =
+        `${answered} de 40 respondidas`;
+
+    document.getElementById("progressBar").style.width =
+        `${answered / 40 * 100}%`;
+
+}
+
+form.addEventListener("change", updateProgress);
+
+
+/* =====================================================
+   CORREÇÃO DA AVALIAÇÃO
+===================================================== */
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const studentName = document
+        .getElementById("studentName")
+        .value.trim();
+
+    if (!studentName) {
+
+        alert("Informe seu nome completo.");
+
+        document.getElementById("studentName").focus();
+
+        return;
+    }
+
+    if (questions.length !== 40) {
+
+        alert("Erro: o questionário precisa conter exatamente 40 questões.");
+
+        return;
+    }
+
+    const unanswered = questions.findIndex((question, index) => {
+
+        return !form.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+    });
+
+    if (unanswered !== -1) {
+
+        alert(
+            `Você ainda não respondeu à questão ${unanswered + 1}.`
+        );
+
+        questionsContainer.children[unanswered].scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return;
+    }
+
+    let correct = 0;
+
+    questions.forEach((question, index) => {
+
+        const selected = Number(
+            form.querySelector(
+                `input[name="q${index}"]:checked`
+            ).value
+        );
+
+        if (selected === question.c) {
+            correct++;
+        }
+
+    });
+
+    const total = questions.length;
+    const percentage = correct / total * 100;
+
+    const approved = correct >= 28;
+
+    document.getElementById("scoreText").textContent =
+        `${correct} de ${total} — ${percentage.toFixed(0)}%`;
+
+    const status = document.getElementById("statusText");
+
+    status.textContent = approved
+        ? "APROVADO — PARABÉNS!"
+        : "NÃO APROVADO — CONTINUE ESTUDANDO";
+
+    status.className = approved
+        ? "approved"
+        : "failed";
+
+    document.getElementById("resultDetail").textContent = approved
+
+        ? "Você alcançou a nota mínima de 70%. Seu certificado está liberado para impressão."
+
+        : `Você precisa de pelo menos 28 acertos. Sua pontuação foi de ${correct} acertos.`;
+
+    document.getElementById("result").style.display = "block";
+
+    const certificate = document.getElementById("certificate");
+
+    const printButton = document.getElementById("printCertBtn");
+
+    if (approved) {
+
+        document.getElementById("certStudentName").textContent =
+            studentName;
+
+        document.getElementById("certScore").textContent =
+            `Aproveitamento: ${correct}/40 questões — ${percentage.toFixed(0)}%`;
+
+        certificate.style.display = "block";
+
+        printButton.style.display = "inline-block";
+
+    } else {
+
+        certificate.style.display = "none";
+
+        printButton.style.display = "none";
+
+    }
+
+    form.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+    });
+
+    form.querySelector('button[type="submit"]').disabled = true;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+
+/* =====================================================
+   IMPRESSÃO DO CERTIFICADO
+===================================================== */
+
+document.getElementById("printCertBtn")
+.addEventListener("click", function() {
+
+    window.print();
+
+});
+
+
+/* =====================================================
+   REVISAR RESPOSTAS
+===================================================== */
+
+document.getElementById("reviewBtn")
+.addEventListener("click", function() {
+
+    document.getElementById("result").style.display = "none";
+
+    questionsContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+
+/* =====================================================
+   REINICIAR QUESTIONÁRIO
+===================================================== */
+
+document.getElementById("clearBtn")
+.addEventListener("click", function() {
+
+    const confirmReset = confirm(
+        "Deseja apagar todas as respostas e começar novamente?"
+    );
+
+    if (!confirmReset) return;
+
+    form.reset();
+
+    form.querySelectorAll("input").forEach(input => {
+        input.disabled = false;
+    });
+
+    form.querySelector('button[type="submit"]').disabled = false;
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("certificate").style.display = "none";
+
+    document.getElementById("printCertBtn").style.display = "none";
+
+    updateProgress();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
